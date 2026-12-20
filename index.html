@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường lên đỉnh Édito A2</title>
+<meta name="claude:search" content="Trang ôn từ vựng tiếng Pháp theo giáo trình Édito A2, thiết kế như một hành trình leo núi: 24 chủ đề của 12 bài là 24 trạm trên đường mòn lên đỉnh. Người học chọn trạm trên bản đồ núi rồi chơi thẻ ghi nhớ, trắc nghiệm, ghép cặp, gõ từ, đoán le/la và điền vào câu; mỗi từ thuộc làm người leo núi lên cao hơn và thuộc 80% một trạm thì cắm cờ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0e1424);--card:light-dark(#fff,#182139);--ink:light-dark(#121a2e,#eef1f8);--mute:light-dark(#5b6479,#a3acc2);--blue:light-dark(#1f3fa8,#6f8cff);--deep:light-dark(#16307f,#111c3d);--red:#e5383b;--ok:light-dark(#1b8a4a,#4ccb7e);--line:light-dark(#dde2ee,#2a3553)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+:root{--sky1:light-dark(#7fb6e8,#0b1330);--sky2:light-dark(#d9ecfa,#1d2a55);--far:light-dark(#9db4cf,#24325e);--rock:light-dark(#4d6382,#33436e);--rock2:light-dark(#3a4d6a,#28365c);--snow:light-dark(#ffffff,#dfe7ff);--pine:light-dark(#2f6b4f,#1f4a3a);--trail:#ff7a3d}
+header{background:linear-gradient(var(--sky1),var(--sky2));color:light-dark(#0f1f3d,#eef1f8);padding:22px 0 0;position:relative;overflow:hidden}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.05}
+header p{margin:6px 0 0;max-width:56ch;opacity:.85}
+.stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.stats div{opacity:.9}
+.stats strong{display:block;font:700 26px Sora,sans-serif}
+.alt strong{color:light-dark(#c2410c,#ff9b6a)}
+.mapwrap{overflow-x:auto;margin:10px -16px 0;scrollbar-width:thin}
+#mtn{display:block;width:100%;min-width:760px;height:auto;max-height:min(640px,66vh)}
+#mtn .cp{cursor:pointer}
+#mtn .cp:focus{outline:none}
+#mtn .cp:focus-visible .ring{stroke:var(--red);stroke-width:5}
+#mtn text{font:700 15px Sora,sans-serif;pointer-events:none}
+.camp{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;margin-top:-6px;padding:16px clamp(16px,3vw,26px) 6px;position:relative}
+.ctop{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:center}
+.camp small{color:var(--mute);font-weight:600;font-size:14px}
+.camp h2{font-size:clamp(20px,3vw,26px);margin-top:2px}
+.cnav{display:flex;gap:8px;flex-wrap:wrap}
+.cbar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:12px 0 4px;position:relative}
+.cbar i{display:block;height:100%;background:var(--trail);transition:width .4s}
+.cbar b{position:absolute;top:0;bottom:0;left:80%;width:2px;background:var(--ink);opacity:.5}
+.cnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--card);padding:6px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--trail);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;box-shadow:0 8px 24px #0004;z-index:9;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+.gain{color:var(--trail);font-weight:700}
+#mtn .bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+</style>
+<header>
+ <div class="wrap">
+  <div class="hrow">
+   <div><h1>Đường lên đỉnh Édito A2</h1>
+   <p>24 chủ đề của 12 bài là 24 trạm trên đường leo núi. Mỗi từ bạn thuộc đưa bạn lên cao hơn. Thuộc 80% một trạm để cắm cờ.</p></div>
+   <div class="stats"><div class="alt"><strong id="sAlt">0 m</strong>độ cao / 4 806 m</div><div><strong id="sFlags">0/24</strong>trạm đã cắm cờ</div><div><strong id="sBest">0</strong>điểm cao nhất</div></div>
+  </div>
+  <div class="mapwrap" id="mapwrap"><svg id="mtn" viewBox="0 0 1000 600" role="group" aria-label="Bản đồ đường lên đỉnh núi, mỗi trạm là một chủ đề">
+   <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rock)"/><stop offset="1" style="stop-color:var(--rock2)"/></linearGradient></defs>
+   <g id="stars"></g>
+   <circle cx="880" cy="90" r="38" style="fill:light-dark(#fff3c4,#f2f4ff)" opacity=".9"/>
+   <polygon points="0,600 0,330 120,250 230,340 330,230 420,330 470,300 520,600" style="fill:var(--far)" opacity=".7"/>
+   <polygon points="560,600 700,300 760,350 840,220 930,320 1000,280 1000,600" style="fill:var(--far)" opacity=".7"/>
+   <polygon points="40,600 540,60 980,600" style="fill:url(#gm)"/>
+   <polygon points="540,60 431,178 470,170 495,195 525,165 560,190 590,165 625,180 637,179" style="fill:var(--snow)"/>
+   <polygon points="540,60 637,179 625,180 590,165 560,190 560,90" style="fill:light-dark(#dce6f2,#b9c5ea)"/>
+   <g id="pines"></g>
+   <path id="trailBg" fill="none" style="stroke:light-dark(#ffffffaa,#ffffff55)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>
+   <path id="trailDone" fill="none" style="stroke:var(--trail)" stroke-width="6" stroke-linecap="butt" stroke-linejoin="round"/>
+   <g id="camps"></g>
+   <g id="climber"></g>
+  </svg></div>
+  <section class="camp" id="campInfo">
+   <div class="ctop"><div><small id="cKicker">Trạm 1 / 24</small><h2 id="cName">…</h2></div>
+    <div class="cnav"><button class="btn ghost" id="prevC" aria-label="Trạm trước">← Trạm trước</button><button class="btn ghost" id="nextC" aria-label="Trạm sau">Trạm sau →</button><select id="topic" aria-label="Chọn trạm"></select></div></div>
+   <div class="cbar"><i id="cBar"></i><b title="Mốc cắm cờ 80%"></b></div>
+   <p class="cnote" id="cNote"></p>
+  </section>
+ </div>
+</header>
+<div class="toast" id="toast" role="status" hidden></div>
+<nav class="wrap tabs" id="tabs" role="tablist"></nav>
+
+<style>
+.btn{padding:10px 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;min-height:44px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px);margin:16px 0 28px;min-height:420px}
+.stage h2{font-size:22px;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score{font:700 18px Sora,sans-serif;color:var(--blue)}
+.speak{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:18px;flex:none}
+</style>
+<main class="wrap">
+ <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="restart">Chơi lại</button></div>
+ <section class="stage" id="stage" aria-live="polite"></section>
+</main>
+
+
+<style>
+/* flashcard */
+.fc{perspective:1200px;max-width:560px;margin:0 auto}
+.fc-in{position:relative;height:260px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:var(--deep);color:#fff}
+.back{background:var(--red);color:#fff;transform:rotateY(180deg)}
+.face .w{font:700 clamp(24px,5vw,36px) Sora,sans-serif;line-height:1.15}
+.face small{display:block;margin-top:10px;opacity:.8;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+/* quiz */
+.q{font:700 clamp(24px,4.5vw,34px) Sora,sans-serif;margin:10px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:56px;font-size:16px}
+.opt:hover{border-color:var(--blue)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.dir{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:grid;gap:10px;align-content:start}
+.tile{padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:56px;font-size:15px;text-align:center;transition:opacity .3s}
+.tile.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.tile.done{opacity:.25;pointer-events:none;border-color:var(--ok)}
+.tile.bad{border-color:var(--red);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* type */
+.tin{display:flex;gap:8px;flex-wrap:wrap}
+.tin input{flex:1 1 220px;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.acc button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:500}
+.fb.good{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--red) 14%,transparent)}
+/* gender */
+.gw{font:700 clamp(30px,6vw,48px) Sora,sans-serif;text-align:center;margin:24px 0 6px}
+.gv{text-align:center;color:var(--mute);margin-bottom:20px}
+.gbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:0 auto}
+.gbtn button{padding:22px;border-radius:16px;font:700 26px Sora,sans-serif;color:#fff;min-height:80px}
+.gbtn .m{background:var(--blue)}.gbtn .f{background:var(--red)}
+/* cloze */
+.cs{font-size:clamp(19px,3.4vw,24px);line-height:1.5;margin:10px 0 18px;font-weight:500}
+.cs .gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--red);text-align:center;color:var(--red);font-weight:700}
+/* list */
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.li div{flex:1}
+.li b{display:block;font-weight:600}
+.li span{color:var(--mute);font-size:14px}
+.li.known{border-color:var(--ok)}
+.tick{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);flex:none}
+.li.known .tick{background:var(--ok);color:#fff;border-color:var(--ok)}
+.end{text-align:center;padding:30px 0}
+.end .big{font:700 56px Sora,sans-serif;color:var(--red)}
+.miss{max-width:560px;margin:16px auto 0;text-align:left}
+.miss li{margin:4px 0}
+footer{color:var(--mute);font-size:13px;padding:0 0 30px}
+</style>
+<footer class="wrap">Từ vựng lấy từ các trang Vocabulaire trong file Édito A2 của bạn (bài 1–12). Một từ được tính là đã thuộc khi bạn bấm "Đã thuộc", đánh dấu ✓ trong danh sách, hoặc trả lời đúng trong trắc nghiệm, ghép cặp, gõ từ và le/la. Bấm 🔊 để nghe phát âm, nếu trình duyệt có giọng tiếng Pháp.</footer>
+
+<script>
+{
+const RAW = [
+["Unité 1 · Parcours de vie",`
+avoir un coup de foudre = yêu từ cái nhìn đầu tiên
+avoir un enfant = có con
+déménager = chuyển nhà (rời khỏi nơi đang sống)
+être célibataire = độc thân
+être en couple = đang có đôi
+faire connaissance = làm quen
+grandir = lớn lên
+naître = sinh ra
+rencontrer quelqu’un = gặp ai đó
+se rencontrer = gặp nhau
+se faire des amis = kết bạn
+se marier (avec quelqu’un) = kết hôn (với ai đó)
+se séparer (de quelqu’un) = chia tay, ly thân
+s’installer = chuyển vào chỗ ở mới
+emménager = dọn vào nhà mới
+tomber amoureux (de quelqu’un) = phải lòng (ai đó)
+tomber enceinte = có bầu
+le conjoint, la conjointe = chồng / vợ (người phối ngẫu)
+le couple = cặp đôi
+la femme = người vợ, phụ nữ
+le mari = người chồng
+le meilleur ami, la meilleure amie = bạn thân
+la rencontre = cuộc gặp gỡ
+la vie de famille = cuộc sống gia đình
+chercher du travail = tìm việc làm
+faire ses études = đi học (đại học)
+finir ses études = học xong
+faire un stage = thực tập
+obtenir un diplôme = nhận bằng
+travailler dans une entreprise = làm việc trong một công ty
+l’acteur, l’actrice = diễn viên
+le chanteur, la chanteuse = ca sĩ
+le compositeur, la compositrice = nhà soạn nhạc, nhạc sĩ
+l’écrivain(e) = nhà văn
+l’interprète = người phiên dịch, người trình diễn
+le scénariste = nhà biên kịch
+l’humoriste = diễn viên hài
+le musicien, la musicienne = nhạc công
+`],
+["Unité 1 · Les loisirs",`
+le château = lâu đài
+le monument = công trình, tượng đài
+le cirque = rạp xiếc
+le musée = bảo tàng
+le théâtre = nhà hát
+un endroit = nơi, địa điểm
+faire une balade = đi dạo
+la promenade = cuộc đi dạo
+faire une visite guidée = tham quan có hướng dẫn viên
+visiter une exposition = xem triển lãm
+voir une pièce de théâtre = xem một vở kịch
+voir un spectacle = xem một buổi biểu diễn
+l’accrobranche (f.) = leo cây mạo hiểm
+la randonnée = đi bộ đường dài
+l’escalade (f.) = leo núi
+le jardinage = làm vườn
+le stand-up paddle = chèo ván đứng
+les sports aquatiques = thể thao dưới nước
+le vélo = xe đạp
+le bricolage = tự làm, tự sửa đồ (DIY)
+les jeux de société = trò chơi bàn cờ (board game)
+les jeux vidéo = trò chơi điện tử
+la peinture = hội họa, vẽ tranh
+bricoler = sửa chữa lặt vặt
+être amateur, amatrice = là người nghiệp dư
+jardiner = làm vườn
+peindre = vẽ tranh
+faire une compétition = tham gia thi đấu
+`],
+["Unité 2 · Le souvenir",`
+la mémoire = trí nhớ
+l’album photos (m.) = album ảnh
+oublier = quên
+raconter un souvenir = kể một kỷ niệm
+replonger dans son enfance = quay về tuổi thơ
+se rappeler = nhớ lại (có gì đó gợi lại)
+se souvenir de = nhớ (điều có trong trí nhớ)
+le souvenir d’enfance = kỷ niệm thơ ấu
+le souvenir de jeunesse = kỷ niệm tuổi trẻ
+le souvenir de vacances = kỷ niệm kỳ nghỉ
+agréable = dễ chịu, vui vẻ
+inoubliable = không thể quên
+joyeux, joyeuse = vui tươi
+mauvais, mauvaise = tệ, xấu
+heureux, heureuse = hạnh phúc
+triste = buồn
+le bruit = tiếng ồn
+le chant des oiseaux = tiếng chim hót
+le goût = vị giác, vị
+goûter = nếm thử
+l’odeur (f.) = mùi
+l’odorat (m.) = khứu giác
+le parfum = nước hoa, hương thơm
+la saveur = mùi vị (flavour)
+sentir bon = có mùi thơm
+sentir mauvais = có mùi khó chịu
+se sentir fatigué = cảm thấy mệt
+tenir la main = nắm tay
+la vue = thị giác, cảnh (view)
+savoureux, savoureuse = ngon (tasty)
+`],
+["Unité 2 · Paysages et météo",`
+à marée basse = khi thủy triều xuống
+à marée haute = khi thủy triều lên
+la barrière de corail = rạn san hô
+la côte = bờ biển
+la dune = cồn cát
+l’île (f.) = hòn đảo
+la mouette = chim mòng biển
+la plage = bãi biển
+le port = cảng
+le sable = cát
+le champ = cánh đồng
+la ferme = nông trại
+la prairie = đồng cỏ
+le chalet = nhà gỗ trên núi
+le lac = cái hồ
+le sommet = đỉnh núi
+la canicule = đợt nắng nóng
+la chaleur = sự nóng bức
+la fraîcheur = sự mát mẻ
+le ciel = bầu trời
+le climat = khí hậu
+l’orage (m.) = bão có sấm sét
+la pluie = cơn mưa
+le soleil = mặt trời, nắng
+la température = nhiệt độ
+un temps humide = thời tiết ẩm
+un temps sec = thời tiết khô
+le vent = gió
+`],
+["Unité 3 · Logement et location",`
+l’appartement (m.) = căn hộ
+la maison = ngôi nhà
+le foyer = nơi cư trú
+la résidence universitaire = ký túc xá
+le studio = căn hộ một phòng
+l’immeuble (m.) = tòa chung cư
+le balcon = ban công
+la buanderie = phòng giặt là
+la chambre = phòng ngủ
+le couloir = hành lang
+la cuisine = nhà bếp
+la salle à manger = phòng ăn
+la salle de bain = phòng tắm
+le salon = phòng khách
+la véranda = hiên nhà
+l’escalier (m.) = cầu thang
+l’ascenseur (m.) = thang máy
+le grenier = gác mái
+la cave = tầng hầm
+le sous-sol = tầng hầm
+le jardin = khu vườn
+l’étage (m.) = tầng lầu
+le rez-de-chaussée = tầng trệt
+ancien, ancienne = cũ
+neuf, neuve = mới
+calme = yên tĩnh
+bruyant, bruyante = ồn ào
+clair, claire = sáng sủa
+sombre = tối
+disponible = có sẵn, còn trống
+meublé, meublée = có sẵn nội thất
+rénové, rénovée = được cải tạo
+la superficie = diện tích
+le bail = hợp đồng thuê nhà
+l’assurance (f.) = bảo hiểm
+les charges = chi phí (điện, nước…)
+le loyer = tiền thuê nhà
+le chauffage = hệ thống sưởi
+le ménage = việc nhà
+la colocation = ở ghép
+le colocataire = bạn ở ghép
+le locataire = người thuê nhà
+le propriétaire = chủ nhà
+vivre seul = sống một mình
+`],
+["Unité 3 · Mobilier et cadre de vie",`
+le bureau = bàn làm việc
+le canapé = ghế sofa
+le canapé-lit = sofa giường
+la chaise = cái ghế
+l’étagère (f.) = kệ sách
+le lit = cái giường
+le placard = tủ âm tường
+l’armoire (f.) = tủ quần áo
+les rangements = chỗ cất đồ
+la table basse = bàn thấp
+la table de chevet = bàn đầu giường
+le tabouret = ghế đẩu
+le téléviseur = ti vi
+le cadre = khung ảnh
+le coussin = gối tựa
+l’horloge (f.) = đồng hồ treo tường
+la montre = đồng hồ đeo tay
+la lampe = đèn
+la plante = cây cảnh
+le rideau = rèm cửa
+la couette = chăn, mền
+la douche = vòi sen
+l’évier (m.) = bồn rửa chén
+le four = lò nướng
+le lavabo = bồn rửa mặt
+le lave-linge = máy giặt
+le lave-vaisselle = máy rửa chén
+le réfrigérateur = tủ lạnh
+le ventilateur = quạt
+le climatiseur = máy lạnh
+le bâtiment = tòa nhà
+les espaces verts = không gian xanh
+le magasin = cửa hàng
+animé, animée = náo nhiệt
+chic = sang trọng, thanh lịch
+commerçant, commerçante = buôn bán sầm uất
+tranquille = yên bình
+vivant, vivante = sôi động
+`],
+["Unité 4 · L’apparence physique",`
+barbu, barbue = có râu
+chauve = hói
+la fossette = lúm đồng tiền
+le menton = cằm
+le sourire = nụ cười
+âgé, âgée = lớn tuổi
+jeune = trẻ
+corpulent, corpulente = to béo
+costaud, costaude = vạm vỡ
+être de grande taille = cao lớn
+mesurer 1,60 m = cao 1m60
+musclé, musclée = cơ bắp
+sec, sèche = gầy
+avoir bonne mine = trông khỏe mạnh, tươi tắn
+les canons de beauté = tiêu chuẩn sắc đẹp
+se sentir bien dans sa peau = thấy tự tin, hài lòng với bản thân
+avoir la tête de l’emploi = có ngoại hình hợp với công việc
+être le sosie de = giống hệt ai đó
+ressembler à = giống với
+le créateur, la créatrice = nhà thiết kế
+défiler = trình diễn catwalk
+le mannequin = người mẫu
+porter des vêtements = mặc quần áo
+poser = tạo dáng
+`],
+["Unité 4 · Traits de caractère",`
+chaleureux, chaleureuse = ấm áp, nồng nhiệt
+curieux, curieuse = tò mò
+discret, discrète = kín đáo
+doux, douce = hiền lành, dịu dàng
+extraverti, extravertie = hướng ngoại
+fidèle = trung thành
+honnête = trung thực
+indépendant, indépendante = độc lập
+optimiste = lạc quan
+ordonné, ordonnée = ngăn nắp
+prudent, prudente = cẩn thận
+réfléchi, réfléchie = chín chắn, suy nghĩ kỹ
+spontané, spontanée = tự nhiên, bộc phát
+travailleur, travailleuse = chăm chỉ
+autoritaire = độc đoán
+cruel, cruelle = tàn nhẫn
+envieux, envieuse = đố kỵ
+inquiet, inquiète = lo lắng
+maniaque = ám ảnh (ngăn nắp, sạch sẽ)
+menteur, menteuse = hay nói dối
+paresseux, paresseuse = lười biếng
+pessimiste = bi quan
+peureux, peureuse = nhát, sợ sệt
+prétentieux, prétentieuse = tự phụ, kiêu ngạo
+sans gêne = vô duyên, không biết ngại
+superficiel, superficielle = hời hợt
+têtu, têtue = bướng bỉnh
+indifférent, indifférente = thờ ơ
+avoir des yeux de lynx = có mắt rất tinh
+avoir une mémoire d’éléphant = có trí nhớ cực tốt
+être têtu comme une mule = cứng đầu như lừa
+`],
+["Unité 5 · Sciences et techniques",`
+le progrès = sự tiến bộ
+le chercheur, la chercheuse = nhà nghiên cứu
+la découverte = sự khám phá
+l’énergie solaire (f.) = năng lượng mặt trời
+l’évolution (f.) = sự phát triển, tiến hóa
+fabriquer = chế tạo
+l’innovation (f.) = sự đổi mới
+inventer = phát minh
+l’inventeur, l’inventrice = nhà phát minh
+l’invention (f.) = phát minh
+la nouveauté = sự mới lạ, cái mới
+la technologie = công nghệ
+l’hologramme (m.) = ảnh ba chiều
+l’imprimante 3D (f.) = máy in 3D
+l’intelligence artificielle (f.) = trí tuệ nhân tạo
+le logiciel = phần mềm
+la reconnaissance faciale = nhận diện khuôn mặt
+la tablette = máy tính bảng
+la soucoupe volante = đĩa bay
+la téléportation = dịch chuyển tức thời
+l’appareil (m.) = thiết bị
+la navette = tàu con thoi
+le moteur = động cơ
+le robot = rô-bốt
+être en panne = bị hỏng
+fonctionner = marcher = chạy, hoạt động
+automatique = tự động
+autonome = tự vận hành
+futuriste = mang tính tương lai
+indispensable = không thể thiếu
+pratique = tiện dụng
+robotisé, robotisée = được rô-bốt hóa
+utile = có ích
+inutile = vô ích
+`],
+["Unité 5 · Technologies de la communication",`
+l’appel (m.) = cuộc gọi
+la batterie = pin
+le texto = tin nhắn SMS
+le téléphone fixe = điện thoại bàn
+le téléphone portable = điện thoại di động
+contacter quelqu’un = liên lạc với ai đó
+décrocher = nhấc máy
+raccrocher = cúp máy
+éteindre = tắt
+allumer = bật
+être joignable = có thể liên lạc được
+répondre au téléphone = trả lời điện thoại
+le clavier = bàn phím
+la clé USB = USB
+l’écran (m.) = màn hình
+l’imprimante (f.) = máy in
+imprimer = in
+l’ordinateur (m.) = máy tính
+la souris = con chuột
+l’application (f.) = ứng dụng
+se connecter = đăng nhập
+se déconnecter = ngắt kết nối, đăng xuất
+se désabonner = hủy đăng ký
+en ligne = trực tuyến
+le courriel = thư điện tử, e-mail
+le réseau social = mạng xã hội
+le site Internet = trang web
+télécharger = tải về
+faire une visio = gọi video
+`],
+["Unité 6 · Les aliments",`
+l’aubergine (f.) = cà tím
+l’avocat (m.) = quả bơ
+la betterave = củ dền
+le céleri = cần tây
+la courge = bí
+l’endive (f.) = rau diếp xoăn Bỉ
+le navet = củ cải trắng
+l’oignon (m.) = hành tây
+le poireau = tỏi tây (hành paro)
+le radis = củ cải đỏ
+le concombre = dưa leo
+la farine = bột mì
+les lentilles = đậu lăng
+les pois chiches = đậu gà
+le riz = gạo, cơm
+le saumon = cá hồi
+les crevettes = tôm
+le crabe = cua
+la cannelle = quế
+la coriandre = ngò, rau mùi
+le gingembre = gừng
+la menthe = bạc hà
+le curcuma = nghệ
+le safran = nhụy hoa nghệ tây
+une pincée de sel = một nhúm muối
+une botte d’oignons = một bó hành
+une boule de glace = một viên kem
+une tablette de chocolat = một thanh sô-cô-la
+l’amande (f.) = hạnh nhân
+la framboise = mâm xôi đỏ
+la mûre = mâm xôi đen
+la myrtille = việt quất
+la poire = quả lê
+la prune = quả mận
+les raisins secs = nho khô
+ajouter = thêm vào
+couper en morceaux = cắt thành miếng
+faire cuire = nấu chín
+laisser refroidir = để nguội
+laver = rửa
+mélanger = trộn
+préchauffer le four = làm nóng lò trước
+servir = dọn ra, phục vụ
+verser = rót, đổ
+enfourner = cho vào lò nướng
+faire sauter = xào
+cuire à la vapeur = hấp
+bouillir = luộc, đun sôi
+griller = nướng
+frire = chiên, rán
+`],
+["Unité 6 · La restauration",`
+le bistrot = quán ăn bình dân
+le restaurant étoilé = nhà hàng có sao Michelin
+le restaurant végétarien = nhà hàng chay
+le traiteur = cửa hàng đồ ăn sẵn, dịch vụ tiệc
+à emporter = mang đi
+sur place = ăn tại chỗ
+l’ambiance (f.) = bầu không khí
+commander des plats = gọi món
+fait maison = nhà làm
+la nappe = khăn trải bàn
+le pourboire = tiền boa
+le serveur, la serveuse = người phục vụ
+le tablier = tạp dề
+acide = chua
+amer, amère = đắng
+épicé, épicée = cay
+fade = nhạt
+goûteux, goûteuse = đậm đà, ngon
+gras, grasse = béo
+salé, salée = mặn
+sucré, sucrée = ngọt
+déguster = thưởng thức
+grignoter = ăn vặt, nhâm nhi
+se régaler = ăn rất ngon miệng
+le bouillon = nước dùng
+la purée = khoai tây nghiền
+la ratatouille = món rau củ hầm
+les saucisses = xúc xích
+allergique = dị ứng
+gourmand, gourmande = ham ăn
+le gourmet = người sành ăn
+à point = chín vừa
+bien cuit = chín kỹ
+saignant = tái
+`],
+["Unité 7 · Le corps et la santé",`
+le bras = cánh tay
+le cerveau = não
+la cheville = mắt cá chân
+la colonne vertébrale = cột sống
+le cou = cổ
+la cuisse = đùi
+le dos = lưng
+l’épaule (f.) = vai
+le genou = đầu gối
+la jambe = cái chân
+le pied = bàn chân
+la tête = đầu
+le ventre = bụng
+le bâillement = cái ngáp
+la fatigue = sự mệt mỏi
+manquer de sommeil = thiếu ngủ
+le repos = sự nghỉ ngơi
+la respiration = sự hít thở
+le rêve = giấc mơ
+le réveil = sự thức dậy
+le rythme cardiaque = nhịp tim
+s’endormir = chìm vào giấc ngủ
+se réveiller = thức dậy
+la sieste = giấc ngủ trưa
+allongé, allongée = nằm dài
+assis, assise = ngồi
+debout = đứng
+s’étirer = vươn vai
+se lever = đứng dậy, ra khỏi giường
+avoir mal = bị đau
+la courbature = sự đau nhức cơ
+soulager = làm dịu, giảm đau
+souffrir = chịu đau
+la tension = sự căng thẳng
+adopter de bonnes habitudes = áp dụng thói quen tốt
+apaisé, apaisée = được xoa dịu, an tâm
+être en pleine forme = khỏe khoắn
+masser = xoa bóp
+récupérer = hồi phục
+relâcher ses muscles = thả lỏng cơ bắp
+relaxé, relaxée = thư giãn
+reposé, reposée = được nghỉ ngơi
+la sérénité = sự thanh thản
+`],
+["Unité 7 · Médecine et urgences",`
+l’allergie (f.) = dị ứng
+l’anxiété (f.) = sự lo âu
+l’asthme (m.) = bệnh hen suyễn
+la fièvre = cơn sốt
+l’indigestion (f.) = chứng khó tiêu
+l’infection (f.) = nhiễm trùng
+l’insomnie (f.) = chứng mất ngủ
+le mal de gorge = đau họng
+la migraine = đau nửa đầu
+le nez bouché = nghẹt mũi
+le rhume = cảm lạnh
+la toux = cơn ho
+tousser = ho
+l’antibiotique (m.) = thuốc kháng sinh
+l’antiseptique (m.) = thuốc sát trùng
+calmer une douleur = làm dịu cơn đau
+consulter un médecin = đi khám bác sĩ
+les gouttes = thuốc nhỏ giọt
+le remède = phương thuốc
+le sirop = si-rô (thuốc ho)
+le traitement = việc điều trị
+l’accident (m.) = tai nạn
+l’ambulance (f.) = xe cấp cứu
+l’ambulancier, l’ambulancière = nhân viên cấp cứu
+le blessé = người bị thương
+le numéro d’urgence = số điện thoại khẩn cấp
+le policier, la policière = cảnh sát
+le pompier = lính cứu hỏa
+la victime = nạn nhân
+donner du tonus = tiếp thêm sức sống
+être patraque = hơi uể oải, hơi mệt
+faire du bien = có lợi, làm cho dễ chịu
+`],
+["Unité 8 · L’info, la presse, la télé",`
+la diffusion en direct = phát sóng trực tiếp
+le documentaire = phim tài liệu
+l’enquête (f.) = cuộc điều tra
+le reportage = phóng sự
+le journalisme numérique = báo chí số
+le journaliste = nhà báo
+les médias = phương tiện truyền thông
+la plateforme = nền tảng
+le point de vue = quan điểm
+publier un article = đăng bài báo
+la revue de presse = điểm báo
+l’abonnement (m.) = sự đăng ký, gói thuê bao
+être au courant = nắm được tin tức
+regarder les informations = xem thời sự
+s’abonner = đăng ký theo dõi
+suivre l’actualité = theo dõi thời sự
+l’article (m.) = bài báo
+le dessinateur, la dessinatrice = họa sĩ tranh minh họa
+le journal = tờ báo
+le magazine = tạp chí
+le numéro = số báo
+la presse en ligne = báo điện tử
+la presse papier = báo giấy
+le titre = tiêu đề
+la chaîne = kênh truyền hình
+le direct = chương trình trực tiếp
+l’émission (f.) = chương trình truyền hình
+le journal télévisé = bản tin truyền hình
+`],
+["Unité 8 · Médias audio et réseaux sociaux",`
+l’auditeur, l’auditrice = thính giả
+les contenus sonores = nội dung âm thanh
+l’écoute (f.) = việc nghe
+écouter des podcasts = nghe podcast
+l’émission de radio (f.) = chương trình phát thanh
+l’épisode (m.) = tập
+raconter = kể chuyện
+la voix = giọng nói
+diffuser une information = phát đi một thông tin
+un moyen de communication = phương tiện giao tiếp
+sensibiliser un public = nâng cao nhận thức công chúng
+transmettre des connaissances = truyền đạt kiến thức
+commenter = bình luận
+être connecté = đang trực tuyến
+être en contact avec = giữ liên lạc với
+les fausses nouvelles = tin giả
+les infox = tin giả
+l’internaute = người dùng internet
+s’inscrire sur un réseau social = đăng ký mạng xã hội
+fermer son compte = đóng tài khoản
+quitter un réseau social = rời bỏ mạng xã hội
+poster des photos = đăng ảnh
+suivre quelqu’un = theo dõi ai đó
+`],
+["Unité 9 · La consommation",`
+acheter = mua
+l’argent (m.) = tiền bạc
+dépenser = chi tiêu
+donner = cho, tặng
+économiser = tiết kiệm
+emprunter = vay, mượn
+jeter = vứt bỏ
+louer = thuê
+négocier = thương lượng
+partager = chia sẻ
+payer = thanh toán
+vendre = bán
+cher, chère = đắt
+la couleur = màu sắc
+gratuit, gratuite = miễn phí
+la marque = thương hiệu
+neuf = mới
+d’occasion = đã qua sử dụng
+le prix = giá cả
+en promotion = đang giảm giá
+la taille = kích cỡ
+l’acheteur, l’acheteuse = người mua
+le client, la cliente = khách hàng
+le consommateur, la consommatrice = người tiêu dùng
+le particulier = cá nhân
+l’utilisateur, l’utilisatrice = người dùng
+le vendeur, la vendeuse = người bán hàng
+l’alimentation (f.) = thực phẩm
+l’électroménager (m.) = đồ điện gia dụng
+le matériel de sport = dụng cụ thể thao
+le meuble = đồ nội thất
+le produit de beauté = sản phẩm làm đẹp
+le vêtement = quần áo
+`],
+["Unité 9 · Le travail manuel",`
+l’atelier (m.) = xưởng
+la couture = may vá
+créer = sáng tạo
+la décoration = trang trí
+la mécanique = cơ khí
+monter un meuble = lắp ráp đồ nội thất
+le tricot = đan len
+le tutoriel = bài hướng dẫn
+l’échelle (f.) = cái thang
+l’outil (m.) = dụng cụ
+la ponceuse = máy chà nhám
+la scie = cái cưa
+la tondeuse = máy cắt cỏ
+en bois = bằng gỗ
+en carton = bằng bìa các-tông
+en coton = bằng cô-tông
+en cuir = bằng da
+en fer = bằng sắt
+en laine = bằng len
+en papier = bằng giấy
+en plastique = bằng nhựa
+en tissu = bằng vải
+en verre = bằng thủy tinh
+abîmé, abîmée = hư hỏng (do cũ)
+cassé, cassée = bị vỡ, bị gãy
+changer une pièce = thay một linh kiện
+la panne = sự hỏng hóc
+la pièce = linh kiện
+poncer = chà nhám
+réparer = sửa chữa
+le technicien, la technicienne = kỹ thuật viên
+`],
+["Unité 10 · Le voyage",`
+l’auberge de jeunesse (f.) = nhà nghỉ cho thanh niên
+le camping = khu cắm trại
+chez l’habitant = ở nhà người dân
+l’hôtel (m.) = khách sạn
+passer la nuit = qua đêm
+le circuit = chuyến du lịch theo tuyến
+la croisière = chuyến du thuyền
+le départ = sự khởi hành
+l’arrivée (f.) = sự đến nơi
+la destination = điểm đến
+la direction = hướng đi
+faire le tour du monde = đi vòng quanh thế giới
+l’itinéraire (m.) = lộ trình
+le touriste = khách du lịch
+l’aéroport (m.) = sân bay
+atterrir = hạ cánh
+décoller = cất cánh
+les bagages = hành lý
+le billet = vé
+la compagnie aérienne = hãng hàng không
+le vol direct = chuyến bay thẳng
+la chambre double = phòng đôi
+la chambre simple = phòng đơn
+compris = inclus = đã bao gồm
+la demi-pension = gói ăn sáng + một bữa
+la pension complète = gói trọn các bữa ăn
+le petit déjeuner = bữa sáng
+le repas = bữa ăn
+`],
+["Unité 10 · Le tourisme",`
+l’audioguide (m.) = máy thuyết minh tự động
+la brochure touristique = sách giới thiệu du lịch
+le bus touristique = xe buýt du lịch
+l’excursion (f.) = chuyến tham quan
+le guide = hướng dẫn viên
+l’histoire (f.) = lịch sử
+les informations pratiques = thông tin hữu ích
+l’office de tourisme (m.) = văn phòng du lịch
+la visite guidée = tham quan có hướng dẫn
+la cascade = thác nước
+la falaise = vách đá
+la fontaine = đài phun nước
+la grotte = hang động
+le pont = cây cầu
+les ruines = phế tích
+le volcan = núi lửa
+le tourisme local = du lịch địa phương
+le tourisme lent = du lịch chậm
+le tourisme durable = du lịch bền vững
+deviner = đoán
+`],
+["Unité 11 · Les études",`
+l’école primaire (f.) = trường tiểu học
+le collège = trường cấp 2
+le lycée = trường cấp 3
+l’université (f.) = trường đại học
+l’année de césure (f.) = năm nghỉ giữa chừng (gap year)
+avoir bac +4 = có bằng 4 năm sau tú tài
+commencer ses études = bắt đầu đi học
+arrêter ses études = bỏ học
+être en 1re année = học năm nhất
+la fac de droit = khoa luật
+faire des études littéraires = học ngành văn
+la formation en alternance = đào tạo vừa học vừa làm
+avoir une bonne note = được điểm tốt
+la mention = xếp loại (khá, giỏi…)
+noter = chấm điểm
+passer un examen = đi thi
+rater un examen = thi trượt
+redoubler une année = học lại một năm
+réussir un examen = thi đỗ
+le baccalauréat = bằng tú tài (tốt nghiệp cấp 3)
+la licence = bằng cử nhân (bac +3)
+le master = bằng thạc sĩ
+apprendre = học
+le cours = buổi học, bài học
+enseigner = dạy học
+la matière = môn học
+la salle de classe = phòng học
+l’élève = học sinh
+l’étudiant, l’étudiante = sinh viên
+l’enseignant, l’enseignante = giáo viên
+`],
+["Unité 11 · Le monde du travail",`
+la beauté = ngành làm đẹp
+le bien-être = ngành chăm sóc sức khỏe
+la communication = ngành truyền thông
+la formation = ngành đào tạo
+l’informatique (f.) = công nghệ thông tin
+le management = ngành quản lý
+le nettoyage = ngành vệ sinh
+le numérique = ngành số hóa
+la restauration = ngành nhà hàng, ăn uống
+l’agent d’entretien = nhân viên bảo trì, vệ sinh
+le chef d’entreprise = chủ doanh nghiệp
+le coiffeur, la coiffeuse = thợ làm tóc
+l’esthéticien, l’esthéticienne = chuyên viên thẩm mỹ
+le formateur, la formatrice = giảng viên đào tạo
+l’ingénieur, l’ingénieure = kỹ sư
+le masseur, la masseuse = thợ mát-xa
+le secrétaire = thư ký
+le tatoueur, la tatoueuse = thợ xăm
+l’ambiance de travail (f.) = không khí làm việc
+le coworking = làm việc chung
+le télétravail = làm việc từ xa
+l’emploi (m.) = việc làm
+l’employé, l’employée = nhân viên
+le salarié = người làm công
+l’entreprise (f.) = công ty
+les horaires = giờ làm việc
+le matériel = trang thiết bị
+le tarif = mức giá
+le travail en équipe = làm việc nhóm
+le travailleur indépendant = người làm tự do
+les centres d’intérêt = sở thích
+le candidat = ứng viên
+la compétence = năng lực
+le CV = sơ yếu lý lịch
+l’entretien d’embauche (m.) = phỏng vấn xin việc
+l’expérience (f.) = kinh nghiệm
+l’offre d’emploi (f.) = tin tuyển dụng
+le parcours = quá trình
+la recherche d’emploi = tìm việc
+le recrutement = tuyển dụng
+`],
+["Unité 12 · Géographie et environnement",`
+l’archipel (m.) = quần đảo
+le désert = sa mạc
+la forêt tropicale = rừng nhiệt đới
+le lagon = đầm phá
+le milieu naturel = môi trường tự nhiên
+la nature = thiên nhiên
+l’océan (m.) = đại dương
+le parc naturel = vườn quốc gia
+la planète = hành tinh
+la rivière = con sông
+le site naturel = danh thắng tự nhiên
+la biodiversité = đa dạng sinh học
+l’écologie (f.) = sinh thái học
+écologique = thuộc sinh thái
+l’espèce protégée (f.) = loài được bảo vệ
+se mobiliser = chung tay hành động
+préserver = bảo tồn
+protéger l’environnement = bảo vệ môi trường
+recycler = tái chế
+sauver la planète = cứu hành tinh
+trier = phân loại (rác)
+valoriser = tôn vinh, đề cao
+le changement climatique = biến đổi khí hậu
+le déchet = rác thải
+la destruction = sự phá hủy
+disparaître = biến mất
+être en danger = gặp nguy hiểm
+le gaspillage = sự lãng phí
+les pesticides = thuốc trừ sâu
+le plastique = nhựa
+polluant, polluante = gây ô nhiễm
+la poubelle = thùng rác
+le recyclage = sự tái chế
+la surexploitation des ressources = khai thác quá mức tài nguyên
+`],
+["Unité 12 · Les animaux",`
+le chat = con mèo
+le cheval = con ngựa
+la chèvre = con dê
+le chien = con chó
+le lapin = con thỏ
+le mouton = con cừu
+le poisson = con cá
+la vache = con bò
+l’abeille (f.) = con ong
+l’araignée (f.) = con nhện
+le caméléon = con tắc kè hoa
+l’escargot (m.) = con ốc sên
+la libellule = con chuồn chuồn
+le serpent = con rắn
+la tortue = con rùa
+le dauphin = cá heo
+l’hippopotame (m.) = hà mã
+la panthère = con báo
+le rat = con chuột cống
+le singe = con khỉ
+le tigre = con hổ
+l’aigle (m.) = đại bàng
+le canard = con vịt
+le canari = chim hoàng yến
+la chouette = con cú
+le coq = gà trống
+la poule = gà mái
+se coucher avec les poules = đi ngủ sớm
+poser un lapin = cho leo cây
+avancer comme une tortue = chậm như rùa
+`]
+];
+
+const CLOZE = [
+["Ma sœur et son ___ ont eu un enfant l’année dernière.","mari",0],
+["Ils sont tombés ___ en 2019.","amoureux",0],
+["Elle n’est pas célibataire, elle vit en ___.","couple",0],
+["Je suis allé au théâtre et j’ai vu une ___ très drôle.","pièce",1],
+["Cet après-midi, nous avons fait une ___ au parc.","balade",1],
+["En ce moment, il y a une ___ de tableaux du XIXe siècle.","exposition",1],
+["Ce ___ fait partie du patrimoine historique.","château",1],
+["Les enfants ont adoré le ___ de cirque !","spectacle",1],
+["Il ne veut pas ___ son anniversaire.","oublier",2],
+["Elle se souvient toujours de son ___.","enfance",2],
+["C’est la ___ ! Il fait très chaud la journée et la nuit aussi !","canicule",3],
+["La météo annonce des ___. Rentre le chien, il va avoir peur.","orages",3],
+["Je déteste le ___, parfois il souffle à 80 kilomètres par heure.","vent",3],
+["L’été, je cherche la ___ ! Entre 18 et 20 degrés, c’est parfait.","fraîcheur",3],
+["Le ___ n’est pas cher : 400 euros par personne et par mois.","loyer",4],
+["Nous cherchons un troisième ___ pour partager notre appartement.","colocataire",4],
+["On y met la viande, le fromage, les jus : c’est le ___.","réfrigérateur",5],
+["On dort avec pour ne pas avoir froid la nuit : c’est la ___.","couette",5],
+["Elle se sent très bien dans sa ___.","peau",6],
+["Il est ___ comme une mule.","têtu",7],
+["Qui ne dit pas toujours la vérité : il est ___.","menteur",7],
+["Cet avion fonctionne avec un ___ électrique.","moteur",8],
+["Pour aller dans l’espace, il faut prendre une ___ spatiale.","navette",8],
+["Nous avons acheté un nouveau ___ qui fait le ménage à notre place.","robot",8],
+["Mon téléphone n’a plus de ___, il va s’éteindre.","batterie",9],
+["Je t’ai appelé trois fois mais tu n’as pas ___.","décroché",9],
+["Il était très énervé, il m’a ___ au nez.","raccroché",9],
+["Il fait des achats ___, il n’aime pas les magasins.","en ligne",9],
+["Faites ___ le four à 180 degrés.","préchauffer",10],
+["Ici, tous les plats sont à ___ ou sur place.","emporter",11],
+["Laissez un ___ au serveur, il a été très gentil.","pourboire",11],
+["J’ai fait trop de sport, j’ai des ___ dans tout le corps.","courbatures",12],
+["Ces tisanes permettent de ___ mes douleurs.","soulager",12],
+["Si vous toussez, prenez ce ___.","sirop",13],
+["Une ___ est arrivée rapidement pour transporter les blessés.","ambulance",13],
+["Je ne me sens pas très bien, je suis un peu ___.","patraque",13],
+["Je regarde toujours le ___ de 20 h.","journal télévisé",14],
+["Elle suit l’___, elle veut savoir tout ce qui se passe.","actualité",14],
+["Les radios ___ de l’information.","diffusent",15],
+["Des émissions essayent de ___ les jeunes aux dangers des réseaux sociaux.","sensibiliser",15],
+["Nous dépensons trop. Nous devons ___ pour partir en voyage.","économiser",16],
+["Le prix n’est pas fixe, tu peux le ___.","négocier",16],
+["Excusez-moi, est-ce que je pourrais ___ votre stylo ?","emprunter",16],
+["Je vais demander à un ___ de faire cette réparation.","technicien",17],
+["Pour couper du bois, on utilise une ___.","scie",17],
+["Cet été, on va faire une ___. Une semaine sur un bateau !","croisière",18],
+["J’ai réfléchi à un ___ pour notre voyage au Japon.","itinéraire",18],
+["Ce sont mes sacs, mes valises : ce sont mes ___.","bagages",18],
+["Du haut de la ___, on peut voir toute la ville.","falaise",19],
+["On est passés sur le ___ pour traverser la rivière.","pont",19],
+["Si j’étudie bien, j’aurai peut-être une ___ très bien !","mention",20],
+["L’année de ___, c’est important pour découvrir d’autres choses.","césure",20],
+["Si vous êtes intéressant pour l’entreprise, elle va vous proposer un ___ d’embauche.","entretien",21],
+["Il faut ___ les déchets pour les recycler.","trier",22],
+["Il m’a posé un ___ : il n’est pas venu au rendez-vous.","lapin",23],
+["Elle fait du miel : c’est l’___.","abeille",23]
+];
+
+const ALL = [];
+const TOPICS = RAW.map(([name,txt],ti)=>{
+  const items = txt.trim().split('\n').map(l=>{const i=l.lastIndexOf(' = ');const fr=l.slice(0,i).trim(), vi=l.slice(i+3).trim();return {fr,vi,t:ti,id:ti+':'+fr};});
+  items.forEach(x=>ALL.push(x));
+  return {name,items};
+});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").replace(/œ/g,'oe').replace(/\s+/g,' ').trim();
+const strip=s=>s.replace(/\(.*?\)/g,'').replace(/^(le |la |les |l’|l'|un |une |des )/i,'').trim();
+
+let store={known:{},best:0};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('editoA2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('editoA2',JSON.stringify(store))}catch(e){}};
+
+let frVoice=null;
+function loadVoice(){try{frVoice=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>`<button class="speak" data-say="${esc(t)}" aria-label="Nghe phát âm">🔊</button>`;
+
+const MODES=[["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["list","Danh sách"]];
+let state={mode:'flash',topic:'all',dir:'fv'};
+
+const tabs=$('#tabs');
+tabs.innerHTML=MODES.map(([k,n])=>`<button role="tab" data-mode="${k}">${n}</button>`).join('');
+const sel=$('#topic');
+sel.innerHTML=`<option value="all">Đỉnh · toàn bộ ${ALL.length} từ</option>`+TOPICS.map((t,i)=>`<option value="${i}">Trạm ${i+1} · ${esc(t.name)}</option>`).join('');
+
+const pool=()=>state.topic==='all'?ALL:TOPICS[+state.topic].items;
+function stats(){const k=knownN();$('#sAlt').textContent=fmt(alt(k))+' m';$('#sFlags').textContent=TOPICS.filter((t,i)=>pct(i)>=FLAG).length+'/'+TOPICS.length;$('#sBest').textContent=store.best||0;drawMap();campPanel()}
+function setBest(n){if(n>(store.best||0)){store.best=n;save()}stats()}
+
+/* ---------- Mountain map ---------- */
+const PEAK=4806, NS='http://www.w3.org/2000/svg', FLAG=.8;
+const svg=$('#mtn'), trailBg=$('#trailBg'), trailDone=$('#trailDone');
+const TRAIL=[[100,578],[900,572],[860,505],[170,505],[230,435],[800,435],[740,365],[300,365],[360,295],[690,295],[640,225],[420,225],[470,160],[590,160],[540,64]];
+const tpath=TRAIL.map((p,i)=>{if(!i||i===TRAIL.length-1)return (i?'L':'M')+p.join(',');const a=TRAIL[i-1],b=TRAIL[i+1],r=26,u=(q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy),k=Math.min(r,d/2)/d;return[p[0]+dx*k,p[1]+dy*k]},s1=u(a),s2=u(b);return `L${s1} Q${p} ${s2}`}).join(' ');
+trailBg.setAttribute('d',tpath);trailDone.setAttribute('d',tpath);
+const TL=trailBg.getTotalLength();
+const CAMPS=TOPICS.map((t,i)=>{const p=trailBg.getPointAtLength(TL*(i+1)/(TOPICS.length+1.2));return{x:p.x,y:p.y}});
+const SUMMIT={x:540,y:62};
+// scenery
+{let r=7,rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ $('#stars').innerHTML=Array.from({length:40},()=>`<circle cx="${(rnd()*1000)|0}" cy="${(rnd()*260)|0}" r="${(rnd()*1.6+.5).toFixed(1)}" style="fill:light-dark(transparent,#fff)" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+ $('#pines').innerHTML=Array.from({length:34},()=>{const x=(rnd()*1000)|0,y=560+((rnd()*40)|0),h=18+((rnd()*16)|0);return `<polygon points="${x},${y-h} ${x-h*.35},${y} ${x+h*.35},${y}" style="fill:var(--pine)"/>`}).join('');}
+
+const pct=i=>{const it=TOPICS[i].items;return it.filter(x=>store.known[x.id]).length/it.length};
+const knownN=()=>ALL.filter(x=>store.known[x.id]).length;
+const alt=n=>Math.round(n/ALL.length*PEAK);
+const fmt=n=>n.toLocaleString('vi-VN');
+
+function drawMap(){
+  const cur=state.topic==='all'?-1:+state.topic, C=2*Math.PI*17;
+  $('#camps').innerHTML=CAMPS.map((c,i)=>{const p=pct(i),won=p>=FLAG,sel=i===cur;
+    return `<g class="cp" tabindex="0" role="button" data-c="${i}" aria-label="Trạm ${i+1}: ${esc(TOPICS[i].name)}, đã thuộc ${Math.round(p*100)}%${won?', đã cắm cờ':''}" aria-pressed="${sel}">
+    <circle cx="${c.x}" cy="${c.y}" r="25" fill="transparent"/>
+    ${won?`<line x1="${c.x}" y1="${c.y-16}" x2="${c.x}" y2="${c.y-46}" stroke="#fff" stroke-width="2.5"/><polygon points="${c.x},${c.y-46} ${c.x+20},${c.y-40} ${c.x},${c.y-33}" fill="#e5383b"/>`:''}
+    <circle class="ring" cx="${c.x}" cy="${c.y}" r="17" style="fill:${won?'var(--trail)':'var(--card)'};stroke:${sel?'var(--ink)':'var(--line)'}" stroke-width="${sel?4:2}"/>
+    ${!won&&p>0?`<circle cx="${c.x}" cy="${c.y}" r="17" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 ${c.x} ${c.y})"/>`:''}
+    <text x="${c.x}" y="${c.y+5}" text-anchor="middle" style="fill:${won?'#fff':'var(--ink)'}">${i+1}</text></g>`}).join('')+
+   `<g class="cp" tabindex="0" role="button" data-c="all" aria-label="Đỉnh núi: ôn toàn bộ ${ALL.length} từ" aria-pressed="${cur<0}">
+    <circle cx="${SUMMIT.x}" cy="${SUMMIT.y-10}" r="28" fill="transparent"/>
+    <line x1="${SUMMIT.x}" y1="${SUMMIT.y}" x2="${SUMMIT.x}" y2="${SUMMIT.y-44}" stroke="#13233f" stroke-width="3"/>
+    <polygon points="${SUMMIT.x},${SUMMIT.y-44} ${SUMMIT.x+30},${SUMMIT.y-36} ${SUMMIT.x},${SUMMIT.y-27}" fill="${cur<0?'#e5383b':'#ff7a3d'}"/>
+    <text x="${SUMMIT.x-10}" y="${SUMMIT.y-50}" text-anchor="end" style="fill:light-dark(#13233f,#fff)">Đỉnh · ${fmt(PEAK)} m</text></g>`;
+  const k=knownN();
+  const at_=i=>i<0?0:i>=CAMPS.length?TL:TL*(i+1)/(TOPICS.length+1.2);let da=[0],pos=0;
+  CAMPS.forEach((c,i)=>{if(pct(i)>=FLAG){const a=at_(i-1),b=at_(i);da.push(a-pos,b-a);pos=b}});
+  if(CAMPS.every((c,i)=>pct(i)>=FLAG)){da.push(0,TL-pos);pos=TL}
+  trailDone.setAttribute('stroke-dasharray',da.length>1?[...da,TL].map(v=>v.toFixed(1)).join(' '):`0 ${TL}`);
+  const at=cur<0?{x:SUMMIT.x+4,y:SUMMIT.y+6}:CAMPS[cur];
+  $('#climber').innerHTML=`<g transform="translate(${at.x-30},${at.y+2})"><g class="bob">
+    <line x1="9" y1="-30" x2="14" y2="2" stroke="#13233f" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-9" y="-30" width="8" height="15" rx="3" fill="#ffb020"/>
+    <rect x="-3" y="-31" width="11" height="18" rx="4" fill="#e5383b"/>
+    <line x1="0" y1="-14" x2="-3" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="-14" x2="8" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="3" cy="-37" r="6" fill="#ffd2a8"/><path d="M-3,-39 a6,6 0 0 1 12,0 z" fill="#1f3fa8"/></g></g>`;
+}
+function campPanel(){
+  const cur=state.topic==='all'?-1:+state.topic;
+  if(cur<0){const k=knownN();$('#cKicker').textContent='Đỉnh núi';$('#cName').textContent=`Toàn bộ ngọn núi · ${ALL.length} từ`;
+    $('#cBar').style.width=k/ALL.length*100+'%';$('#cNote').textContent=`Đã thuộc ${k}/${ALL.length} từ. Các trò chơi sẽ lấy từ của cả 24 trạm.`}
+  else{const it=TOPICS[cur].items,k=it.filter(x=>store.known[x.id]).length,need=Math.ceil(it.length*FLAG);
+    $('#cKicker').textContent=`Trạm ${cur+1} / ${TOPICS.length}`;$('#cName').textContent=TOPICS[cur].name;
+    $('#cBar').style.width=k/it.length*100+'%';
+    $('#cNote').textContent=k>=need?`Đã cắm cờ! Thuộc ${k}/${it.length} từ.`:`Đã thuộc ${k}/${it.length} từ. Thuộc thêm ${need-k} từ để cắm cờ ở trạm này.`}
+  $('#prevC').disabled=cur===0;$('#nextC').disabled=cur<0;
+}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function learn(x){
+  if(store.known[x.id])return;
+  const before=pct(x.t);store.known[x.id]=1;save();G.gain=(G.gain||0)+1;
+  if(before<FLAG&&pct(x.t)>=FLAG)toast(`Đã cắm cờ ở trạm ${x.t+1}: ${TOPICS[x.t].name}!`);
+  stats();
+}
+function centerCamp(){const w=$('#mapwrap');if(w.scrollWidth<=w.clientWidth)return;const cur=state.topic==='all'?SUMMIT:CAMPS[+state.topic];w.scrollLeft=cur.x/1000*w.scrollWidth-w.clientWidth/2}
+function pickCamp(v){state.topic=v;G={};render();centerCamp()}
+$('#camps').onclick=e=>{const g=e.target.closest('[data-c]');if(g)pickCamp(g.dataset.c)};
+$('#camps').onkeydown=e=>{const g=e.target.closest('[data-c]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCamp(g.dataset.c)}};
+$('#prevC').onclick=()=>pickCamp(state.topic==='all'?String(TOPICS.length-1):String(Math.max(0,+state.topic-1)));
+$('#nextC').onclick=()=>pickCamp(+state.topic>=TOPICS.length-1?'all':String(+state.topic+1));
+
+
+const stage=$('#stage');
+let G={};
+
+function render(){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===state.mode));
+  sel.value=state.topic; stats();
+  ({flash,quiz,match,type:typing,gender,cloze,list})[state.mode]();
+  try{window.claude?.hot?.snapshot(()=>state)}catch(e){}
+}
+
+function endScreen(score,total,missed,again){
+  setBest(score);
+  stage.innerHTML=`<div class="end"><h2>Xong rồi!</h2><div class="big">${score}/${total}</div><p class="hint">${score===total?'Tuyệt vời, không sai câu nào.':'Ôn lại những từ dưới đây nhé.'}</p>${G.gain?`<p class="gain">Bạn đã leo thêm ${fmt(Math.round(G.gain/ALL.length*PEAK))} m với ${G.gain} từ mới thuộc.</p>`:''}
+  ${missed.length?`<ul class="miss">${missed.map(x=>`<li><b>${esc(x.fr)}</b> — ${esc(x.vi)}</li>`).join('')}</ul>`:''}
+  <div class="row"><button class="btn red" id="again">Chơi lượt mới</button></div></div>`;
+  $('#again').onclick=again;
+}
+
+/* ---------- Flashcards ---------- */
+function flash(){
+  const p=pool();
+  if(!G.deck||G.mode!=='flash'){G={mode:'flash',deck:shuf(p.filter(x=>!store.known[x.id])),i:0};if(!G.deck.length)G.deck=shuf(p)}
+  const c=G.deck[G.i];
+  if(!c){stage.innerHTML=`<div class="end"><h2>Hết thẻ rồi!</h2><p class="hint">Bạn đã lướt hết các thẻ chưa thuộc trong chủ đề này.</p><div class="row"><button class="btn red" id="again">Xáo lại</button></div></div>`;$('#again').onclick=()=>{G={};flash()};return}
+  const front=state.dir==='fv'?c.fr:c.vi, back=state.dir==='fv'?c.vi:c.fr;
+  stage.innerHTML=`<div class="top"><div><h2>Thẻ ghi nhớ</h2><p class="hint">Chạm vào thẻ để lật. Phím cách: lật · → : đã thuộc · ← : chưa thuộc</p></div><div class="score">${G.i+1} / ${G.deck.length}</div></div>
+  ${dirChips()}
+  <div class="bar"><i style="width:${G.i/G.deck.length*100}%"></i></div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="w">${esc(front)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="w">${esc(back)}</div></div></div></div></div>
+  <div class="row">${spk(c.fr)}<button class="btn ghost" id="no">Chưa thuộc</button><button class="btn" id="yes">Đã thuộc ✓</button></div>`;
+  bindDir();
+  const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
+  $('#yes').onclick=()=>{learn(c);G.i++;flash()};
+  $('#no').onclick=()=>{delete store.known[c.id];save();G.deck.push(c);G.i++;flash();stats()};
+}
+function dirChips(){return `<div class="dir"><button class="chip" data-dir="fv" aria-pressed="${state.dir==='fv'}">Pháp → Việt</button><button class="chip" data-dir="vf" aria-pressed="${state.dir==='vf'}">Việt → Pháp</button></div>`}
+function bindDir(){stage.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{state.dir=b.dataset.dir;render()})}
+
+/* ---------- Quiz ---------- */
+function quiz(){
+  if(G.mode!=='quiz'){const p=pool();G={mode:'quiz',qs:shuf(p).slice(0,Math.min(10,p.length)),i:0,score:0,missed:[],lock:false}}
+  const c=G.qs[G.i];
+  if(!c){endScreen(G.score,G.qs.length,G.missed,()=>{G={};quiz()});return}
+  const fv=state.dir==='fv';
+  const near=TOPICS[c.t].items.filter(x=>x!==c), far=ALL.filter(x=>x!==c&&x.t!==c.t);
+  const wrong=shuf(near).slice(0,3); while(wrong.length<3)wrong.push(shuf(far)[0]);
+  const opts=shuf([c,...wrong]);
+  stage.innerHTML=`<div class="top"><div><h2>Trắc nghiệm</h2><p class="hint">Chọn nghĩa đúng. 10 câu mỗi lượt.</p></div><div class="score">Điểm: ${G.score}</div></div>
+  ${dirChips()}<div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+  <div class="q">${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):''}</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(fv?o.vi:o.fr)}</button>`).join('')}</div>`;
+  bindDir();
+  if(fv)say(c.fr);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(G.lock)return;G.lock=true;
+    const o=opts[+b.dataset.k];
+    const ri=opts.indexOf(c);
+    stage.querySelectorAll('.opt')[ri].classList.add('good');
+    if(o===c){G.score++;learn(c)}else{b.classList.add('bad');G.missed.push(c)}
+    if(!fv)say(c.fr);
+    setTimeout(()=>{G.i++;G.lock=false;quiz()},o===c?700:1500);
+  });
+}
+
+/* ---------- Match ---------- */
+function match(){
+  if(G.mode!=='match'){const p=pool();G={mode:'match',set:shuf(p).slice(0,Math.min(6,p.length)),done:0,errs:0,pick:null,t0:Date.now(),round:(G.round||0)}}
+  const L=shuf(G.set), R=shuf(G.set);
+  stage.innerHTML=`<div class="top"><div><h2>Ghép cặp</h2><p class="hint">Chạm một từ tiếng Pháp rồi chạm nghĩa tiếng Việt của nó.</p></div><div class="score" id="mscore">0 / ${G.set.length} · sai 0</div></div>
+  <div class="bar"><i id="mbar" style="width:0"></i></div>
+  <div class="mgrid"><div class="mcol">${L.map(x=>`<button class="tile" data-side="L" data-id="${esc(x.id)}">${esc(x.fr)}</button>`).join('')}</div>
+  <div class="mcol">${R.map(x=>`<button class="tile" data-side="R" data-id="${esc(x.id)}">${esc(x.vi)}</button>`).join('')}</div></div>`;
+  stage.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    if(!G.pick||G.pick.dataset.side===b.dataset.side){if(G.pick)G.pick.classList.remove('sel');G.pick=b;b.classList.add('sel');if(b.dataset.side==='L')say(b.textContent);return}
+    const a=G.pick;G.pick=null;a.classList.remove('sel');
+    if(a.dataset.id===b.dataset.id){a.classList.add('done');b.classList.add('done');G.done++;const w=ALL.find(x=>x.id===a.dataset.id);if(w)learn(w)}
+    else{G.errs++;[a,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)})}
+    $('#mscore').textContent=`${G.done} / ${G.set.length} · sai ${G.errs}`;$('#mbar').style.width=G.done/G.set.length*100+'%';
+    if(G.done===G.set.length){const s=Math.round((Date.now()-G.t0)/1000);setTimeout(()=>{stage.innerHTML=`<div class="end"><h2>Ghép xong!</h2><div class="big">${s}s</div><p class="hint">Sai ${G.errs} lần.</p><div class="row"><button class="btn red" id="again">Bộ mới</button></div></div>`;$('#again').onclick=()=>{G={};match()}},400)}
+  });
+}
+
+/* ---------- Typing ---------- */
+const alts=fr=>fr.split(/\s*(?:=|\/|,)\s*/).map(s=>norm(strip(s))).filter(Boolean).concat([norm(strip(fr.replace(/\(.*?\)/g,'')))]);
+function typing(){
+  if(G.mode!=='type'){const p=pool().filter(x=>!/≠/.test(x.fr));G={mode:'type',qs:shuf(p).slice(0,Math.min(10,p.length)),i:0,score:0,missed:[],answered:false,hint:0}}
+  const c=G.qs[G.i];
+  if(!c){endScreen(G.score,G.qs.length,G.missed,()=>{G={};typing()});return}
+  const core=strip(c.fr.split(/\s*(?:=|,)\s*/)[0]);
+  stage.innerHTML=`<div class="top"><div><h2>Gõ từ</h2><p class="hint">Đọc nghĩa tiếng Việt, gõ từ tiếng Pháp. Không cần gõ le/la, thiếu dấu vẫn tính đúng.</p></div><div class="score">Điểm: ${G.score}</div></div>
+  <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+  <div class="q">${esc(c.vi)}</div>
+  <form id="tf" class="tin"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Pháp…" aria-label="Câu trả lời"><button class="btn">Kiểm tra</button><button type="button" class="btn ghost" id="hb">Gợi ý</button></form>
+  <div class="acc">${'é è ê à â ç ô î ù û ë ï œ ’'.split(' ').map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('')}</div>
+  <div id="fb"></div>`;
+  const inp=$('#ti');inp.focus();
+  stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.a;inp.focus()});
+  $('#hb').onclick=()=>{G.hint=Math.min(core.length,G.hint+2);$('#fb').innerHTML=`<div class="fb">Bắt đầu bằng: <b>${esc(core.slice(0,G.hint))}…</b> (${core.length} ký tự)</div>`;inp.focus()};
+  $('#tf').onsubmit=e=>{e.preventDefault();
+    if(G.answered){G.i++;G.answered=false;G.hint=0;typing();return}
+    const v=norm(strip(inp.value));if(!v)return;
+    const ok=alts(c.fr).includes(v);
+    G.answered=true;if(ok){G.score++;learn(c)}else G.missed.push(c);
+    say(c.fr);
+    $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'Đúng rồi!':'Chưa đúng.'} Đáp án: <b>${esc(c.fr)}</b> — nhấn Enter để sang câu tiếp.</div>`;
+  };
+}
+
+/* ---------- Gender ---------- */
+function genderOf(x){
+  const f=x.fr;
+  if(/,/.test(f)||/^les /.test(f)||/(iste|aire|guide|candidat|salarié|blessé)$/.test(f))return null;
+  if(/^le /.test(f))return{w:f.slice(3),g:'m'};
+  if(/^la /.test(f))return{w:f.slice(3),g:'f'};
+  const m=f.match(/^l’(.+?) \((m|f)\.\)$/);if(m)return{w:m[1],g:m[2]};
+  return null;
+}
+function gender(){
+  if(G.mode!=='gender'){let p=pool().map(x=>({x,g:genderOf(x)})).filter(o=>o.g);if(p.length<5)p=ALL.map(x=>({x,g:genderOf(x)})).filter(o=>o.g);G={mode:'gender',qs:shuf(p).slice(0,15),i:0,score:0,missed:[],streak:0,lock:false}}
+  const o=G.qs[G.i];
+  if(!o){endScreen(G.score,G.qs.length,G.missed,()=>{G={};gender()});return}
+  stage.innerHTML=`<div class="top"><div><h2>Le ou la ?</h2><p class="hint">Danh từ này giống đực (le) hay giống cái (la)? Phím ← le · → la</p></div><div class="score">Điểm: ${G.score} · chuỗi ${G.streak}🔥</div></div>
+  <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+  <div class="gw">${esc(o.g.w)}</div><div class="gv">${esc(o.x.vi)}</div>
+  <div class="gbtn"><button class="m" data-g="m">le</button><button class="f" data-g="f">la</button></div><div id="fb"></div>`;
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answerG(b.dataset.g));
+}
+function answerG(g){
+  if(G.lock)return;G.lock=true;const o=G.qs[G.i],ok=g===o.g.g;
+  if(ok){G.score++;G.streak++;learn(o.x)}else{G.streak=0;G.missed.push(o.x)}
+  say(o.x.fr.replace(/ \((m|f)\.\)/,''));
+  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'Đúng!':'Sai rồi.'} <b>${esc(o.x.fr.replace(/ \((m|f)\.\)/,''))}</b> là giống ${o.g.g==='m'?'đực':'cái'}.</div>`;
+  setTimeout(()=>{G.i++;G.lock=false;gender()},ok?700:1600);
+}
+
+/* ---------- Cloze ---------- */
+function cloze(){
+  if(G.mode!=='cloze'){let p=state.topic==='all'?CLOZE:CLOZE.filter(c=>c[2]===+state.topic);const partial=p.length<4;if(partial)p=CLOZE;G={mode:'cloze',qs:shuf(p).slice(0,10),i:0,score:0,missed:[],lock:false,partial}}
+  const c=G.qs[G.i];
+  if(!c){endScreen(G.score,G.qs.length,G.missed,()=>{G={};cloze()});return}
+  const others=shuf(CLOZE.filter(x=>x[1]!==c[1]).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3);
+  const opts=shuf([c[1],...others]);
+  stage.innerHTML=`<div class="top"><div><h2>Điền vào câu</h2><p class="hint">Câu ví dụ lấy từ bài tập trong sách. Chọn từ phù hợp.${G.partial?' (Chủ đề này ít câu, nên trộn thêm câu của chủ đề khác.)':''}</p></div><div class="score">Điểm: ${G.score}</div></div>
+  <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+  <p class="hint">${esc(TOPICS[c[2]].name)}</p>
+  <div class="cs" id="cs">${esc(c[0]).replace('___','<span class="gap">?</span>')}</div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(G.lock)return;G.lock=true;const ok=b.dataset.o===c[1];
+    stage.querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===c[1])x.classList.add('good')});
+    if(ok)G.score++;else{b.classList.add('bad');G.missed.push({fr:c[0].replace('___',c[1]),vi:'đáp án: '+c[1]})}
+    $('#cs .gap').textContent=c[1];
+    say(c[0].replace('___',c[1]));
+    setTimeout(()=>{G.i++;G.lock=false;cloze()},ok?1400:2400);
+  });
+}
+
+/* ---------- List ---------- */
+function list(){
+  G={mode:'list'};
+  stage.innerHTML=`<div class="top"><div><h2>Danh sách từ</h2><p class="hint">Tìm theo tiếng Pháp hoặc tiếng Việt. Chạm ✓ để đánh dấu đã thuộc.</p></div></div>
+  <input class="search" id="q" placeholder="Tìm từ…" aria-label="Tìm từ"><div class="lst" id="lst"></div>`;
+  const draw=()=>{const q=norm($('#q').value);const p=pool().filter(x=>!q||norm(x.fr).includes(q)||norm(x.vi).includes(q));
+    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><div><b>${esc(x.fr)}</b><span>${esc(x.vi)}</span></div>${spk(x.fr)}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
+  $('#q').oninput=draw;draw();
+  $('#lst').onclick=e=>{const t=e.target.closest('.tick');if(!t)return;const id=t.dataset.id;if(store.known[id])delete store.known[id];else store.known[id]=1;save();t.parentElement.classList.toggle('known');stats()};
+}
+
+/* ---------- wiring ---------- */
+stage.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say)}},true);
+tabs.onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;state.mode=b.dataset.mode;G={};render()};
+sel.onchange=()=>pickCamp(sel.value);
+$('#restart').onclick=()=>{G={};render()};
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.closest?.('.cp'))return;
+  if(state.mode==='flash'){if(e.key===' '){e.preventDefault();$('#fc')?.classList.toggle('flip')}else if(e.key==='ArrowRight')$('#yes')?.click();else if(e.key==='ArrowLeft')$('#no')?.click()}
+  if(state.mode==='gender'){if(e.key==='ArrowLeft')answerG('m');else if(e.key==='ArrowRight')answerG('f')}
+});
+addEventListener('claude:export',e=>e.detail.setRows('#stage',ALL.map(x=>({'Chủ đề':TOPICS[x.t].name,'Tiếng Pháp':x.fr,'Tiếng Việt':x.vi,'Đã thuộc':store.known[x.id]?'có':''}))));
+
+const start=d=>{if(d&&d.mode)state=Object.assign(state,d);else{const i=TOPICS.findIndex((t,i)=>pct(i)<FLAG);state.topic=i<0?'all':String(i)}render();centerCamp()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
