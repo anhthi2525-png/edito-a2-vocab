@@ -172,6 +172,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .miss li{margin:4px 0}
 footer{color:var(--mute);font-size:13px;padding:0 0 30px}
 .emo{font-size:clamp(56px,10vw,84px);line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 6px #0003)}.qemo{font-size:1.3em;margin-right:12px}.qemo2{font-size:clamp(52px,9vw,72px);line-height:1;margin:6px 0 2px;filter:drop-shadow(0 4px 6px #0004)}.lemo{font-size:28px;width:36px;text-align:center;flex:none}
+.btn:disabled{opacity:.4;cursor:default}
 .tr{margin:14px auto 0;max-width:640px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}.tr p{margin:4px 0;display:flex;gap:10px}.tr b{flex:none;font:700 12px Sora,sans-serif;background:var(--blue);color:#fff;border-radius:6px;padding:3px 6px;height:fit-content;margin-top:2px}
 .cmap{display:block;width:100%;height:auto;max-height:170px;color:var(--ink)}
 .cm-far{fill:color-mix(in srgb,var(--blue) 18%,transparent)}
@@ -1299,7 +1300,7 @@ function quiz(){
     stage.querySelectorAll('.opt')[ri].classList.add('good');
     if(o===c){G.score++;learn(c)}else{b.classList.add('bad');G.missed.push(c)}
     if(!fv)say(c.fr);
-    setTimeout(()=>{G.i++;G.lock=false;quiz()},o===c?700:1500);
+    setTimeout(()=>{G.i++;G.lock=false;quiz()},o===c?1500:3000);
   });
 }
 
@@ -1371,29 +1372,32 @@ function answerG(g){
   if(ok){G.score++;G.streak++;learn(o.x)}else{G.streak=0;G.missed.push(o.x)}
   say(o.x.fr.replace(/ \((m|f)\.\)/,''));
   $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'Đúng!':'Sai rồi.'} <b>${esc(o.x.fr.replace(/ \((m|f)\.\)/,''))}</b> là giống ${o.g.g==='m'?'đực':'cái'}.</div>`;
-  setTimeout(()=>{G.i++;G.lock=false;gender()},ok?700:1600);
+  setTimeout(()=>{G.i++;G.lock=false;gender()},ok?1500:3000);
 }
 
 /* ---------- Cloze ---------- */
 function cloze(){
-  if(G.mode!=='cloze'){let p=state.topic==='all'?CLOZE:CLOZE.filter(c=>c[2]===+state.topic);const partial=p.length<4;if(partial)p=CLOZE;G={mode:'cloze',qs:shuf(p).slice(0,10),i:0,score:0,missed:[],lock:false,partial}}
+  if(G.mode!=='cloze'){let p=state.topic==='all'?CLOZE:CLOZE.filter(c=>c[2]===+state.topic);const partial=p.length<4;if(partial)p=CLOZE;
+    const qs=shuf(p).slice(0,10);
+    G={mode:'cloze',qs,opts:qs.map(c=>shuf([c[1],...shuf(CLOZE.filter(x=>x[1]!==c[1]).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3)])),ans:[],i:0,score:0,missed:[],partial}}
   const c=G.qs[G.i];
   if(!c){endScreen(G.score,G.qs.length,G.missed,()=>{G={};cloze()});return}
-  const others=shuf(CLOZE.filter(x=>x[1]!==c[1]).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3);
-  const opts=shuf([c[1],...others]);
-  stage.innerHTML=`<div class="top"><div><h2>Điền vào câu</h2><p class="hint">Câu ví dụ lấy từ bài tập trong sách. Chọn từ phù hợp.${G.partial?' (Chủ đề này ít câu, nên trộn thêm câu của chủ đề khác.)':''}</p></div><div class="score">Điểm: ${G.score}</div></div>
-  <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+  const opts=G.opts[G.i],done=G.ans[G.i]!=null,pick=G.ans[G.i];
+  stage.innerHTML=`<div class="top"><div><h2>Điền vào câu</h2><p class="hint">Câu ví dụ lấy từ bài tập trong sách. Chọn từ phù hợp, rồi đọc bản dịch tiếng Anh và tiếng Việt.${G.partial?' (Chủ đề này ít câu, nên trộn thêm câu của chủ đề khác.)':''}</p></div><div class="score">Câu ${G.i+1}/${G.qs.length} · Điểm: ${G.score}</div></div>
+  <div class="bar"><i style="width:${G.ans.filter(x=>x!=null).length/G.qs.length*100}%"></i></div>
   <p class="hint">${esc(TOPICS[c[2]].name)}</p>
-  <div class="cs" id="cs">${esc(c[0]).replace('___','<span class="gap">?</span>')}</div>
-  <div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="cfb"></div>`;
+  <div class="cs" id="cs">${esc(c[0]).replace('___',`<span class="gap">${done?esc(c[1]):'?'}</span>`)} ${spk(c[0].replace('___',c[1]))}</div>
+  <div class="opts">${opts.map(o=>`<button class="opt ${done&&o===c[1]?'good':''} ${done&&o===pick&&o!==c[1]?'bad':''}" data-o="${esc(o)}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  <div id="cfb">${done?`<div class="fb ${pick===c[1]?'good':'bad'}">${pick===c[1]?'Đúng rồi!':'Chưa đúng. Đáp án: <b>'+esc(c[1])+'</b>'}</div>${trHTML(c)}`:''}</div>
+  <div class="row cnav2"><button class="btn ghost" id="cprev" ${G.i?'':'disabled'}>← Câu trước</button><button class="btn" id="cnext" ${done?'':'disabled'}>${G.i===G.qs.length-1?'Xem kết quả →':'Câu tiếp →'}</button></div>`;
+  if(!done)stage.querySelector('.speak').style.visibility='hidden';
+  $('#cprev').onclick=()=>{if(G.i>0){G.i--;cloze()}};
+  $('#cnext').onclick=()=>{if(G.ans[G.i]!=null){G.i++;cloze()}};
+  if(done)$('#cnext').focus();
   stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(G.lock)return;G.lock=true;const ok=b.dataset.o===c[1];
-    stage.querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===c[1])x.classList.add('good')});
-    if(ok)G.score++;else{b.classList.add('bad');G.missed.push({fr:c[0].replace('___',c[1]),vi:'đáp án: '+c[1]})}
-    $('#cs .gap').textContent=c[1];
-    say(c[0].replace('___',c[1]));
-    $('#cfb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'Đúng rồi!':'Chưa đúng. Đáp án: <b>'+esc(c[1])+'</b>'}</div>${trHTML(c)}<div class="row"><button class="btn" id="cnext">Câu tiếp →</button></div>`;
-    $('#cnext').onclick=()=>{G.i++;G.lock=false;cloze()};$('#cnext').focus();
+    if(G.ans[G.i]!=null)return;const o=b.dataset.o;G.ans[G.i]=o;
+    if(o===c[1])G.score++;else G.missed.push({fr:c[0].replace('___',c[1]),vi:'đáp án: '+c[1]});
+    say(c[0].replace('___',c[1]));cloze();
   });
 }
 
@@ -1490,7 +1494,7 @@ function climbAnswer(i){
   const next=()=>{if(G.mode!=='climb'||G.q!==q)return;G.anim='';
     if(G.step>=STEPS||G.hearts<=0){G.phase="end";stats()}else G.q=makeQ();climb()};
   if(q.cloze){stage.querySelector('.copts').insertAdjacentHTML('afterend',`${trHTML(q.src)}<div class="row"><button class="btn" id="cnext">Tiếp tục →</button></div>`);$('#cnext').onclick=next;$('#cnext').focus()}
-  else setTimeout(next,ok?900:1900);
+  else setTimeout(next,ok?1500:3000);
 }
 
 /* ---------- List ---------- */
