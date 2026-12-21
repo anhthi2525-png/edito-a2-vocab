@@ -175,6 +175,18 @@ footer{color:var(--mute);font-size:13px;padding:0 0 30px}
 .emo{font-size:clamp(56px,10vw,84px);line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 6px #0003)}.qemo{font-size:1.3em;margin-right:12px}.qemo2{font-size:clamp(52px,9vw,72px);line-height:1;margin:6px 0 2px;filter:drop-shadow(0 4px 6px #0004)}.lemo{font-size:28px;width:36px;text-align:center;flex:none}
 .btn:disabled{opacity:.4;cursor:default}
 
+
+/* tap feedback */
+button,.cp{-webkit-tap-highlight-color:transparent}
+button{position:relative;overflow:hidden}
+.speak,.tabs button{overflow:hidden}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.28;transform:translate(-50%,-50%) scale(0);animation:ripple .55s ease-out forwards}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.picked{outline:3px solid #ffb020;outline-offset:2px;transform:scale(.97)}
+.tile.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 35%,transparent);transform:scale(1.03)}
+.chip[aria-pressed=true],.tabs button[aria-selected=true]{animation:goodpop .35s}
+#mtn .cp.tap{animation:tapc .4s}
+@keyframes tapc{40%{transform:scale(1.3)}}
 /* ---------- effects ---------- */
 #clouds{fill:light-dark(#ffffffd9,#c9d3f526)}
 .cloud{animation:drift linear infinite}
@@ -1570,6 +1582,16 @@ addEventListener('keydown',e=>{
   if(state.mode==='gender'){if(e.key==='ArrowLeft')answerG('m');else if(e.key==='ArrowRight')answerG('f')}
 });
 
+
+/* tap feedback: ripple on every button, highlight the answer just chosen */
+addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button');
+  if(b&&!b.disabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');
+    sp.className='ripple';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)}
+  const o=e.target.closest('.opt,.copt');if(o&&!o.disabled){stage.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'));o.classList.add('picked')}
+  const c=e.target.closest('#mtn .cp');if(c){c.classList.remove('tap');void c.getBoundingClientRect();c.classList.add('tap')}
+},true);
+addEventListener('touchstart',()=>{},{passive:true});
 /* ---------- effects: bursts on right answers ---------- */
 let lastAct=0;
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>lastAct=Date.now(),true));
