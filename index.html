@@ -98,7 +98,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .score{font:700 18px Sora,sans-serif;color:var(--blue)}
-.speak{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:18px;flex:none}
+.speak small{font:700 10px Inter,sans-serif;margin-left:1px}.speak{width:auto;min-width:56px;padding:0 10px;height:44px;border-radius:22px;display:inline-flex;gap:2px;align-items:center;justify-content:center;border:1px solid var(--line);font-size:18px;flex:none}
 </style>
 <main class="wrap">
  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="restart">Chơi lại</button></div>
@@ -1079,11 +1079,16 @@ let store={known:{},best:0};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('editoA2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('editoA2',JSON.stringify(store))}catch(e){}};
 
-let frVoice=null;
-function loadVoice(){try{frVoice=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}catch(e){}}
+const LANGS={fr:{tag:'fr-FR',name:'tiếng Pháp'},vi:{tag:'vi-VN',name:'tiếng Việt'}};
+let voices=[];const warned={};
+function loadVoice(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-const spk=t=>`<button class="speak" data-say="${esc(t)}" aria-label="Nghe phát âm">🔊</button>`;
+function pickVoice(l){loadVoice();const tag=LANGS[l].tag,low=v=>(v.lang||'').toLowerCase().replace('_','-');
+  return voices.find(v=>low(v)===tag.toLowerCase())||voices.find(v=>low(v).startsWith(l))||null}
+function say(t,l='fr'){try{speechSynthesis.cancel();const v=pickVoice(l);
+  if(!v&&voices.length){if(!warned[l]){warned[l]=1;toast(`Máy bạn chưa có giọng đọc ${LANGS[l].name}, nên trang không đọc để tránh đọc sai giọng. Bạn có thể cài thêm giọng ${LANGS[l].name} trong phần cài đặt giọng nói của máy.`,7000)}return}
+  const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\s*(=|≠|\/)\s*/g,', '));u.lang=v?v.lang:LANGS[l].tag;if(v)u.voice=v;u.rate=l==='fr'?.9:1;speechSynthesis.speak(u)}catch(e){}}
+const spk=(t,l='fr')=>`<button class="speak" data-say="${esc(t)}" data-lang="${l}" aria-label="Nghe đọc ${LANGS[l].name}">🔊<small>${l.toUpperCase()}</small></button>`;
 
 const MODES=[["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["list","Danh sách"]];
 let state={mode:'flash',topic:'all',dir:'fv'};
@@ -1154,7 +1159,7 @@ function campPanel(){
   $('#prevC').disabled=cur===0;$('#nextC').disabled=cur<0;
 }
 let toastT;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function toast(msg,ms=3200){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms)}
 function learn(x){
   if(store.known[x.id])return;
   const before=pct(x.t);store.known[x.id]=1;save();G.gain=(G.gain||0)+1;
@@ -1198,7 +1203,7 @@ function flash(){
   ${dirChips()}
   <div class="bar"><i style="width:${G.i/G.deck.length*100}%"></i></div>
   <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="w">${esc(front)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="w">${esc(back)}</div></div></div></div></div>
-  <div class="row">${spk(c.fr)}<button class="btn ghost" id="no">Chưa thuộc</button><button class="btn" id="yes">Đã thuộc ✓</button></div>`;
+  <div class="row">${spk(c.fr)}${spk(c.vi,'vi')}<button class="btn ghost" id="no">Chưa thuộc</button><button class="btn" id="yes">Đã thuộc ✓</button></div>`;
   bindDir();
   const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
   $('#yes').onclick=()=>{learn(c);G.i++;flash()};
@@ -1218,7 +1223,7 @@ function quiz(){
   const opts=shuf([c,...wrong]);
   stage.innerHTML=`<div class="top"><div><h2>Trắc nghiệm</h2><p class="hint">Chọn nghĩa đúng. 10 câu mỗi lượt.</p></div><div class="score">Điểm: ${G.score}</div></div>
   ${dirChips()}<div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="q">${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):''}</div>
+  <div class="q">${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):spk(c.vi,'vi')}</div>
   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(fv?o.vi:o.fr)}</button>`).join('')}</div>`;
   bindDir();
   if(fv)say(c.fr);
@@ -1332,13 +1337,13 @@ function list(){
   stage.innerHTML=`<div class="top"><div><h2>Danh sách từ</h2><p class="hint">Tìm theo tiếng Pháp hoặc tiếng Việt. Chạm ✓ để đánh dấu đã thuộc.</p></div></div>
   <input class="search" id="q" placeholder="Tìm từ…" aria-label="Tìm từ"><div class="lst" id="lst"></div>`;
   const draw=()=>{const q=norm($('#q').value);const p=pool().filter(x=>!q||norm(x.fr).includes(q)||norm(x.vi).includes(q));
-    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><div><b>${esc(x.fr)}</b><span>${esc(x.vi)}</span></div>${spk(x.fr)}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
+    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><div><b>${esc(x.fr)}</b><span>${esc(x.vi)}</span></div>${spk(x.fr)}${spk(x.vi,'vi')}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
   $('#q').oninput=draw;draw();
   $('#lst').onclick=e=>{const t=e.target.closest('.tick');if(!t)return;const id=t.dataset.id;if(store.known[id])delete store.known[id];else store.known[id]=1;save();t.parentElement.classList.toggle('known');stats()};
 }
 
 /* ---------- wiring ---------- */
-stage.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say)}},true);
+stage.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say,s.dataset.lang||'fr')}},true);
 tabs.onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;state.mode=b.dataset.mode;G={};render()};
 sel.onchange=()=>pickCamp(sel.value);
 $('#restart').onclick=()=>{G={};render()};
