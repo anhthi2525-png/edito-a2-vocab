@@ -98,10 +98,14 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .score{font:700 18px Sora,sans-serif;color:var(--blue)}
+.tools{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:14px}.vsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vsel label{font-size:14px;font-weight:600;color:var(--mute)}.vsel select{max-width:230px}.vtip{font-size:13px;color:var(--mute);margin:6px 0 0;text-align:right}.vtip:empty{display:none}
 .speak small{font:700 10px Inter,sans-serif;margin-left:1px}.speak{width:auto;min-width:56px;padding:0 10px;height:44px;border-radius:22px;display:inline-flex;gap:2px;align-items:center;justify-content:center;border:1px solid var(--line);font-size:18px;flex:none}
 </style>
 <main class="wrap">
- <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="restart">Chơi lại</button></div>
+ <div class="tools"><div class="vsel"><label for="vFr">Giọng Pháp</label><select id="vFr"></select><button class="btn ghost" id="tFr">Nghe thử</button></div>
+  <div class="vsel"><label for="vVi">Giọng Việt</label><select id="vVi"></select><button class="btn ghost" id="tVi">Nghe thử</button></div>
+  <button class="btn ghost" id="restart">Chơi lại</button></div>
+ <p class="vtip" id="vTip"></p>
  <section class="stage" id="stage" aria-live="polite"></section>
 </main>
 
@@ -1082,9 +1086,20 @@ const save=()=>{try{localStorage.setItem('editoA2',JSON.stringify(store))}catch(
 const LANGS={fr:{tag:'fr-FR',name:'tiếng Pháp'},vi:{tag:'vi-VN',name:'tiếng Việt'}};
 let voices=[];const warned={};
 function loadVoice(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
-try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
-function pickVoice(l){loadVoice();const tag=LANGS[l].tag,low=v=>(v.lang||'').toLowerCase().replace('_','-');
-  return voices.find(v=>low(v)===tag.toLowerCase())||voices.find(v=>low(v).startsWith(l))||null}
+try{loadVoice();speechSynthesis.onvoiceschanged=()=>{loadVoice();voiceUI()}}catch(e){}
+const low=v=>(v.lang||'').toLowerCase().replace('_','-');
+// natural-sounding voices first: Edge "Natural/Online", Chrome "Google", Apple "Premium/Enhanced/Siri"
+const vScore=(v,l)=>{const n=v.name;let sc=low(v)===LANGS[l].tag.toLowerCase()?5:0;
+  if(/natural|neural/i.test(n))sc+=40;if(/online/i.test(n))sc+=20;if(/^google/i.test(n))sc+=30;if(/premium/i.test(n))sc+=25;if(/enhanced|siri/i.test(n))sc+=15;if(/compact|eloquence|espeak/i.test(n))sc-=20;
+  if(!v.localService)sc+=3;return sc};
+const vList=l=>voices.filter(v=>low(v).startsWith(l)).sort((a,b)=>vScore(b,l)-vScore(a,l));
+function pickVoice(l){loadVoice();const L=vList(l),want=(store.voice||{})[l];return L.find(v=>v.name===want)||L[0]||null}
+function voiceUI(){
+  [['fr','#vFr'],['vi','#vVi']].forEach(([l,id])=>{const el=$(id);if(!el)return;const L=vList(l),cur=pickVoice(l);
+    el.innerHTML=L.length?L.map(v=>`<option${cur&&v.name===cur.name?' selected':''}>${esc(v.name)}</option>`).join(''):`<option>Máy chưa có giọng ${LANGS[l].name}</option>`;el.disabled=!L.length});
+  const all=[...vList('fr'),...vList('vi')];
+  $('#vTip').textContent=all.length&&!all.some(v=>vScore(v,low(v).slice(0,2))>=15)?'Giọng tự nhiên nhất có sẵn trong Microsoft Edge (giọng "Natural") và Google Chrome (giọng "Google français"). Trên iPhone/Mac, tải giọng "Nâng cao" trong Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói.':'';
+}
 function say(t,l='fr'){try{speechSynthesis.cancel();const v=pickVoice(l);
   if(!v&&voices.length){if(!warned[l]){warned[l]=1;toast(`Máy bạn chưa có giọng đọc ${LANGS[l].name}, nên trang không đọc để tránh đọc sai giọng. Bạn có thể cài thêm giọng ${LANGS[l].name} trong phần cài đặt giọng nói của máy.`,7000)}return}
   const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\s*(=|≠|\/)\s*/g,', '));u.lang=v?v.lang:LANGS[l].tag;if(v)u.voice=v;u.rate=l==='fr'?.9:1;speechSynthesis.speak(u)}catch(e){}}
@@ -1346,6 +1361,9 @@ function list(){
 stage.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say,s.dataset.lang||'fr')}},true);
 tabs.onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;state.mode=b.dataset.mode;G={};render()};
 sel.onchange=()=>pickCamp(sel.value);
+[['fr','#vFr','#tFr','Bonjour ! On monte ensemble jusqu’au sommet ?'],['vi','#vVi','#tVi','Xin chào, chúc bạn học tiếng Pháp thật vui.']].forEach(([l,s_,t,demo])=>{
+  $(s_).onchange=()=>{store.voice=Object.assign({},store.voice,{[l]:$(s_).value});save();say(demo,l)};$(t).onclick=()=>say(demo,l)});
+voiceUI();
 $('#restart').onclick=()=>{G={};render()};
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.closest?.('.cp'))return;
