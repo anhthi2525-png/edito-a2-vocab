@@ -113,7 +113,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 <style>
 /* flashcard */
 .fc{perspective:1200px;max-width:560px;margin:0 auto}
-.fc-in{position:relative;height:260px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc-in{position:relative;height:330px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .front{background:var(--deep);color:#fff}
@@ -171,6 +171,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .miss{max-width:560px;margin:16px auto 0;text-align:left}
 .miss li{margin:4px 0}
 footer{color:var(--mute);font-size:13px;padding:0 0 30px}
+.emo{font-size:clamp(56px,10vw,84px);line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 6px #0003)}.qemo{font-size:1.3em;margin-right:12px}.qemo2{font-size:clamp(52px,9vw,72px);line-height:1;margin:6px 0 2px;filter:drop-shadow(0 4px 6px #0004)}.lemo{font-size:28px;width:36px;text-align:center;flex:none}
 .cmap{display:block;width:100%;height:auto;max-height:170px;color:var(--ink)}
 .cm-far{fill:color-mix(in srgb,var(--blue) 18%,transparent)}
 .cm-hill{fill:color-mix(in srgb,var(--blue) 30%,var(--card))}
@@ -1110,10 +1111,11 @@ const CLOZE = [
 ["Elle fait du miel : c’est l’___.","abeille",23]
 ];
 
+const EMO = [["😍", "👶", "📦", "🙋", "💑", "🤝", "🌱", "🍼", "👋", "🤝", "🧑‍🤝‍🧑", "💍", "💔", "🔑", "🏡", "💘", "🤰", "💏", "👫", "👩", "👨", "🫂", "☕", "👨‍👩‍👧", "🔎", "📚", "🎓", "🧑‍💻", "📜", "🏢", "🎭", "🎤", "🎼", "✍️", "🗣️", "🎬", "🤡", "🎻"], ["🏰", "🗽", "🎪", "🏛️", "🎭", "📍", "🚶", "🚶‍♀️", "🧑‍🏫", "🖼️", "🎭", "🎟️", "🌳", "🥾", "🧗", "🌻", "🏄", "🏊", "🚲", "🔨", "🎲", "🎮", "🎨", "🔧", "🙋", "🌷", "🖌️", "🏆"], ["🧠", "📸", "🤷", "💬", "🧸", "💭", "💭", "🧒", "🧑", "🏖️", "😊", "✨", "😄", "👎", "😃", "😢", "🔊", "🐦", "👅", "🥄", "👃", "👃", "🌸", "🍲", "🌹", "🤢", "😩", "🤝", "👀", "😋"], ["🌊", "🌊", "🪸", "🏝️", "🏜️", "🏝️", "🕊️", "🏖️", "⚓", "⏳", "🌾", "🐄", "🌿", "🛖", "🏞️", "🏔️", "🥵", "🔥", "🍃", "☁️", "🌍", "⛈️", "🌧️", "☀️", "🌡️", "💧", "🌵", "💨"], ["🏢", "🏠", "🏘️", "🏫", "🛏️", "🏬", "🌇", "🧺", "🛏️", "🚪", "🍳", "🍽️", "🛁", "🛋️", "🪟", "🪜", "🛗", "🏚️", "🍷", "⬇️", "🌳", "🔢", "1️⃣", "🏚️", "✨", "🤫", "📢", "💡", "🌑", "✅", "🪑", "🛠️", "📐", "📝", "🛡️", "🧾", "💶", "🔥", "🧹", "👯", "🧑‍🤝‍🧑", "🧳", "🔑", "🧍"], ["🖥️", "🛋️", "🛌", "🪑", "📚", "🛏️", "🚪", "👗", "📦", "☕", "🕯️", "🪑", "📺", "🖼️", "🛋️", "🕰️", "⌚", "💡", "🪴", "🪟", "🛌", "🚿", "🚰", "♨️", "🧼", "🧺", "🍽️", "🧊", "🌀", "❄️", "🏢", "🌳", "🏪", "🎉", "💎", "🛍️", "😌", "🎶"], ["🧔", "👨‍🦲", "😊", "👤", "😁", "👴", "🧒", "🐻", "💪", "🦒", "📏", "🏋️", "🦴", "🌞", "💄", "😌", "🎯", "👯", "🪞", "✂️", "🚶‍♀️", "💃", "👕", "📸"], ["🤗", "🧐", "🤫", "🧸", "🥳", "🐶", "😇", "🦅", "🌈", "🗂️", "⚠️", "🤔", "⚡", "🐝", "👮", "😈", "😒", "😟", "🧽", "🤥", "🦥", "🌧️", "😱", "🦚", "😜", "🪞", "🐐", "😐", "🐱", "🐘", "🐴"], ["📈", "🔬", "🔍", "☀️", "🧬", "🏭", "💡", "🛠️", "🧑‍🔬", "⚙️", "🆕", "📱", "👻", "🖨️", "🤖", "💾", "📷", "📲", "🛸", "🌀", "📟", "🚀", "⚙️", "🤖", "🔧", "✅", "🔁", "🔋", "🔮", "⭐", "👍", "🦾", "✔️", "❌"], ["📞", "🔋", "💬", "☎️", "📱", "📇", "📲", "📵", "🌑", "💡", "📶", "🗣️", "⌨️", "💾", "🖥️", "🖨️", "📄", "💻", "🖱️", "📲", "🌐", "🚪", "🔕", "🟢", "📧", "👥", "🌐", "⬇️", "🎥"], ["🍆", "🥑", "🟣", "🥬", "🎃", "🥬", "🥔", "🧅", "🥬", "🔴", "🥒", "🌾", "🫘", "🫘", "🍚", "🐟", "🦐", "🦀", "🟫", "🌿", "🌱", "🌿", "🟡", "🌸", "🧂", "🧅", "🍨", "🍫", "🌰", "🍓", "🫐", "🫐", "🍐", "🟣", "🍇", "➕", "🔪", "🍳", "🧊", "💦", "🥄", "♨️", "🍽️", "🥛", "🥧", "🥘", "🥟", "♨️", "🍢", "🍟"], ["🍷", "⭐", "🥗", "🥘", "🥡", "🪑", "🎶", "📋", "🏠", "🍽️", "💶", "🤵", "👨‍🍳", "🍋", "☕", "🌶️", "😐", "😋", "🧈", "🧂", "🍬", "🍷", "🍿", "🤤", "🍲", "🥔", "🍅", "🌭", "🤧", "🍰", "🧑‍🍳", "🥩", "🍖", "🥩"], ["💪", "🧠", "🦶", "🦴", "🦒", "🦵", "🔙", "🤷", "🦵", "🦵", "🦶", "🙂", "👕", "🥱", "😩", "😴", "🛋️", "🌬️", "💭", "⏰", "💓", "😴", "🌅", "💤", "🛌", "🪑", "🧍", "🙆", "⬆️", "🤕", "😣", "💆", "😖", "🩺", "✅", "😌", "💯", "💆", "🔋", "🧘", "😎", "🛌", "🕊️"], ["🤧", "😰", "🫁", "🤒", "🤢", "🦠", "🌙", "🧣", "🤕", "👃", "🤧", "😷", "😷", "💊", "🧴", "💊", "👨‍⚕️", "💧", "🌿", "🍯", "📋", "💥", "🚑", "🧑‍⚕️", "🤕", "☎️", "👮", "🚒", "😞", "⚡", "🥴", "😊"], ["🔴", "🎞️", "🕵️", "🎙️", "💻", "🧑‍💼", "📺", "🖥️", "👁️", "✍️", "🗞️", "🎫", "💡", "📺", "📩", "👀", "📄", "✏️", "📰", "📖", "#️⃣", "🌐", "🗞️", "🔠", "📡", "🔴", "🎬", "📺"], ["👂", "🔊", "🎧", "🎧", "📻", "🎬", "💬", "🗣️", "📢", "📡", "📣", "🧑‍🏫", "💬", "🟢", "🤝", "🤥", "❌", "🧑‍💻", "📝", "🔒", "🚪", "📸", "👣"], ["🛒", "💶", "💸", "🎁", "🐷", "🤲", "🗑️", "🔑", "🤝", "🍰", "💳", "🏷️", "💰", "🎨", "🆓", "™️", "✨", "♻️", "🏷️", "🔖", "📏", "🛍️", "🧑", "🛒", "🧍", "👤", "🧑‍💼", "🍎", "🔌", "🎾", "🪑", "💄", "👕"], ["🛠️", "🧵", "🎨", "🎀", "🔧", "🪛", "🧶", "📹", "🪜", "🧰", "🪚", "🪚", "🌱", "🪵", "📦", "👕", "👜", "⛓️", "🐑", "📄", "🥤", "🧣", "🥃", "💔", "💥", "🔩", "⚠️", "🧩", "🪚", "🔧", "👷"], ["🎒", "⛺", "🏡", "🏨", "🌙", "🗺️", "🛳️", "🛫", "🏁", "📍", "🧭", "🌍", "🗺️", "📸", "✈️", "🛬", "🛫", "🧳", "🎫", "✈️", "➡️", "🛏️", "🛏️", "✅", "🍽️", "🍱", "🥐", "🍲"], ["🎧", "📄", "🚌", "🚐", "🧑‍🏫", "📜", "ℹ️", "🏢", "🚶", "💦", "🪨", "⛲", "🕳️", "🌉", "🏛️", "🌋", "📍", "🐌", "🌿", "🤔"], ["🏫", "🏫", "🏫", "🎓", "🌍", "🎓", "📚", "🛑", "1️⃣", "⚖️", "📖", "🔄", "💯", "🏅", "✍️", "📝", "❌", "🔁", "✅", "🎓", "📜", "🎓", "🧠", "📖", "🧑‍🏫", "📐", "🪑", "🧒", "🧑‍🎓", "🧑‍🏫"], ["💄", "🧖", "📢", "📚", "💻", "📊", "🧹", "📱", "🍽️", "🧹", "👔", "💇", "💅", "🧑‍🏫", "👷", "💆", "📝", "🖋️", "😊", "🏢", "🏠", "💼", "👩‍💼", "🧑‍💼", "🏢", "🕘", "🧰", "💶", "🤝", "🧑‍💻", "⭐", "🙋", "🏆", "📄", "🗣️", "📈", "📢", "🧭", "🔎", "📋"], ["🏝️", "🏜️", "🌴", "🐠", "🌳", "🍃", "🌊", "🏞️", "🌍", "💧", "🏞️", "🦋", "🌱", "♻️", "🐼", "✊", "🛡️", "🌳", "♻️", "🌎", "🗂️", "⭐", "🌡️", "🗑️", "💥", "💨", "⚠️", "🚮", "☠️", "🥤", "🏭", "🗑️", "♻️", "⛏️"], ["🐱", "🐴", "🐐", "🐶", "🐰", "🐑", "🐟", "🐄", "🐝", "🕷️", "🦎", "🐌", "🦋", "🐍", "🐢", "🐬", "🦛", "🐆", "🐀", "🐒", "🐅", "🦅", "🦆", "🐤", "🦉", "🐓", "🐔", "🛌", "🐰", "🐢"]];
 const ALL = [];
 const TOPICS = RAW.map(([name,txt],ti)=>{
   const items = txt.trim().split('\n').map(l=>{const i=l.lastIndexOf(' = ');const fr=l.slice(0,i).trim(), vi=l.slice(i+3).trim();return {fr,vi,t:ti,id:ti+':'+fr};});
-  items.forEach(x=>ALL.push(x));
+  items.forEach((x,i)=>{x.em=(EMO[ti]||[])[i]||'';ALL.push(x)});
   return {name,items};
 });
 
@@ -1261,7 +1263,7 @@ function flash(){
   stage.innerHTML=`<div class="top"><div><h2>Thẻ ghi nhớ</h2><p class="hint">Chạm vào thẻ để lật. Phím cách: lật · → : đã thuộc · ← : chưa thuộc</p></div><div class="score">${G.i+1} / ${G.deck.length}</div></div>
   ${dirChips()}
   <div class="bar"><i style="width:${G.i/G.deck.length*100}%"></i></div>
-  <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="w">${esc(front)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="w">${esc(back)}</div></div></div></div></div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="emo">${c.em}</div><div class="w">${esc(front)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="emo">${c.em}</div><div class="w">${esc(back)}</div></div></div></div></div>
   <div class="row">${spk(c.fr)}${spk(c.vi,'vi')}<button class="btn ghost" id="no">Chưa thuộc</button><button class="btn" id="yes">Đã thuộc ✓</button></div>`;
   bindDir();
   const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
@@ -1282,7 +1284,7 @@ function quiz(){
   const opts=shuf([c,...wrong]);
   stage.innerHTML=`<div class="top"><div><h2>Trắc nghiệm</h2><p class="hint">Chọn nghĩa đúng. 10 câu mỗi lượt.</p></div><div class="score">Điểm: ${G.score}</div></div>
   ${dirChips()}<div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="q">${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):spk(c.vi,'vi')}</div>
+  <div class="q"><span class="qemo">${c.em}</span>${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):spk(c.vi,'vi')}</div>
   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(fv?o.vi:o.fr)}</button>`).join('')}</div>`;
   bindDir();
   if(fv)say(c.fr);
@@ -1324,7 +1326,7 @@ function typing(){
   const core=strip(c.fr.split(/\s*(?:=|,)\s*/)[0]);
   stage.innerHTML=`<div class="top"><div><h2>Gõ từ</h2><p class="hint">Đọc nghĩa tiếng Việt, gõ từ tiếng Pháp. Không cần gõ le/la, thiếu dấu vẫn tính đúng.</p></div><div class="score">Điểm: ${G.score}</div></div>
   <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="q">${esc(c.vi)}</div>
+  <div class="q"><span class="qemo">${c.em}</span>${esc(c.vi)}</div>
   <form id="tf" class="tin"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Pháp…" aria-label="Câu trả lời"><button class="btn">Kiểm tra</button><button type="button" class="btn ghost" id="hb">Gợi ý</button></form>
   <div class="acc">${'é è ê à â ç ô î ù û ë ï œ ’'.split(' ').map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('')}</div>
   <div id="fb"></div>`;
@@ -1356,7 +1358,7 @@ function gender(){
   if(!o){endScreen(G.score,G.qs.length,G.missed,()=>{G={};gender()});return}
   stage.innerHTML=`<div class="top"><div><h2>Le ou la ?</h2><p class="hint">Danh từ này giống đực (le) hay giống cái (la)? Phím ← le · → la</p></div><div class="score">Điểm: ${G.score} · chuỗi ${G.streak}🔥</div></div>
   <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="gw">${esc(o.g.w)}</div><div class="gv">${esc(o.x.vi)}</div>
+  <div class="gw"><span class="qemo">${o.x.em}</span>${esc(o.g.w)}</div><div class="gv">${esc(o.x.vi)}</div>
   <div class="gbtn"><button class="m" data-g="m">le</button><button class="f" data-g="f">la</button></div><div id="fb"></div>`;
   stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answerG(b.dataset.g));
 }
@@ -1460,7 +1462,7 @@ function climb(){
    <div class="qcard"><small>${q.label} · câu ${G.step+1}/${STEPS}</small>
     ${q.listen?`<div class="qprompt"><button class="bigspeak" id="replay" aria-label="Nghe lại">🔊</button></div>`:
       q.cloze?`<div class="qprompt cz">${esc(q.prompt).replace('___','<span class="gap">?</span>')}</div>`:
-      `<div class="qprompt">${esc(q.prompt)}</div>${q.sub?`<div class="qsub">${esc(q.sub)}</div>`:''}`}
+      `${q.word&&q.word.em?`<div class="qemo2">${q.word.em}</div>`:''}<div class="qprompt">${esc(q.prompt)}</div>${q.sub?`<div class="qsub">${esc(q.sub)}</div>`:''}`}
    </div>
    <div class="copts ${q.opts.length===2?'two':''}">${q.opts.map((o,i)=>`<button class="copt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   if(q.listen){say(q.speak);$('#replay').onclick=()=>say(q.speak)}
@@ -1490,7 +1492,7 @@ function list(){
   stage.innerHTML=`<div class="top"><div><h2>Danh sách từ</h2><p class="hint">Tìm theo tiếng Pháp hoặc tiếng Việt. Chạm ✓ để đánh dấu đã thuộc.</p></div></div>
   <input class="search" id="q" placeholder="Tìm từ…" aria-label="Tìm từ"><div class="lst" id="lst"></div>`;
   const draw=()=>{const q=norm($('#q').value);const p=pool().filter(x=>!q||norm(x.fr).includes(q)||norm(x.vi).includes(q));
-    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><div><b>${esc(x.fr)}</b><span>${esc(x.vi)}</span></div>${spk(x.fr)}${spk(x.vi,'vi')}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
+    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><span class="lemo" aria-hidden="true">${x.em}</span><div><b>${esc(x.fr)}</b><span>${esc(x.vi)}</span></div>${spk(x.fr)}${spk(x.vi,'vi')}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
   $('#q').oninput=draw;draw();
   $('#lst').onclick=e=>{const t=e.target.closest('.tick');if(!t)return;const id=t.dataset.id;if(store.known[id])delete store.known[id];else store.known[id]=1;save();t.parentElement.classList.toggle('known');stats()};
 }
