@@ -139,7 +139,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
 .dir{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:40px}
-.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip[aria-pressed=true]{background:#e3d7f1;color:#2b2d42;border-color:#cdbbe6}
 /* match */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcol{display:grid;gap:10px;align-content:start}
@@ -200,7 +200,7 @@ header .wrap{position:relative;z-index:2}
 .camp{box-shadow:0 -8px 24px #0f1f3d14}
 .tabs{gap:6px;padding:10px 12px;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 10px 24px #0f1f3d12}
 .tabs button{border-radius:999px;padding:10px 18px;min-height:44px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+.tabs button[aria-selected=true]{background:#e3d7f1;color:#2b2d42;box-shadow:inset 0 0 0 1px #cdbbe6}
 .tabs button:not([aria-selected=true]):hover{background:var(--bg);color:var(--ink)}
 .tabs button::after{display:none}
 .tools{justify-content:space-between;align-items:flex-start}
@@ -232,6 +232,23 @@ footer{border-top:1px solid var(--line);padding-top:16px!important}
 .qemo2.hasimg{animation:none;filter:none}.qemo2.hasimg img{height:130px;max-width:240px;width:auto;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px #0004}
 .li span.lemo.hasimg{width:48px}.lemo.hasimg img{width:48px;height:48px;object-fit:cover;border-radius:12px}
 .fc-in{height:360px}
+/* dialogue & paragraph exercises */
+.tbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,3vw,22px);margin:6px 0 14px}
+.tline{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.tline.b{flex-direction:row-reverse}
+.tline b{flex:none;font:700 13px Sora,sans-serif;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fde6d4;color:#7a3e12}
+.tline.b b{background:#e3f2f4;color:#1d5560}
+.tline p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;max-width:80%;line-height:1.9;font-size:17px}
+.tline.a p{border-top-left-radius:4px}.tline.b p{border-top-right-radius:4px}
+.tpara{font-size:18px;line-height:2.1;margin:0}
+.tgap{display:inline-block;min-width:90px;min-height:34px;padding:2px 10px;margin:0 2px;border-radius:10px;border:2px dashed #b7a6d6;background:#f6f1fb;color:#2b2d42;font-weight:600;vertical-align:middle;line-height:1.4}
+.tgap.full{border-style:solid;background:#ece3f3}
+.tgap.ok{border-color:#2fb36b;background:color-mix(in srgb,#2fb36b 15%,var(--card))}
+.tgap.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card));text-decoration:line-through}
+.tfix{color:#1b8a4a;font-weight:700;margin-right:4px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bw{padding:10px 16px;border-radius:999px;background:#ece3f3;color:#2b2d42;font-weight:600;min-height:44px;border:1px solid #d9c9ea}
+.bw:disabled{opacity:.3}
+#tUnit{margin-left:auto}
 /* word class + review */
 .wt{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;vertical-align:middle;margin:2px 0}
 .li span.wt,.wt{font-size:12px}span.wt.wt-n{background:#dbe6ff;color:#1f3fa8}span.wt.wt-v{background:#d6f5e3;color:#14703d}span.wt.wt-adj{background:#ffe7cc;color:#9a4a00}span.wt.wt-adv{background:#efdcff;color:#6b2fa3}.li span.lemo{font-size:28px;color:inherit}
@@ -1303,7 +1320,7 @@ function say(t,l='fr'){try{speechSynthesis.cancel();const v=pickVoice(l,true);
   const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\s*(=|≠|\/)\s*/g,', '));u.lang=v?v.lang:LANGS[l].tag;if(v)u.voice=v;u.rate=l==='fr'?.9:1;speechSynthesis.speak(u)}catch(e){}}
 const spk=(t,l='fr')=>`<button class="speak" data-say="${esc(t)}" data-lang="${l}" aria-label="Nghe đọc ${LANGS[l].name}">🔊<small>${l.toUpperCase()}</small></button>`;
 
-const MODES=[["climb","⛰ Leo núi"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["list","Danh sách"]];
+const MODES=[["climb","⛰ Leo núi"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["text","Hội thoại & đoạn văn"],["list","Danh sách"]];
 let state={mode:'climb',topic:'all',dir:'fv'};
 
 const tabs=$('#tabs');
@@ -1409,7 +1426,7 @@ let G={};
 function render(){
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===state.mode));
   sel.value=state.topic; stats();
-  ({climb,flash,quiz,match,type:typing,gender,cloze,list})[state.mode]();
+  ({climb,flash,quiz,match,type:typing,gender,cloze,text,list})[state.mode]();
   try{window.claude?.hot?.snapshot(()=>state)}catch(e){}
 }
 
@@ -1669,6 +1686,178 @@ function climbAnswer(i){
     if(G.step>=STEPS||G.hearts<=0){G.phase="end";stats()}else G.q=makeQ();climb()};
   if(q.cloze){stage.querySelector('.copts').insertAdjacentHTML('afterend',`${trHTML(q.src)}<div class="row"><button class="btn" id="cnext">Tiếp tục →</button></div>`);$('#cnext').onclick=next;$('#cnext').focus()}
   else setTimeout(next,ok?DELAY_OK:DELAY_BAD);
+}
+
+/* ---------- Dialogues & paragraphs: one of each per unit. {word} = gap ---------- */
+const TEXTS=[
+{u:0,k:'d',title:'Des nouvelles des amis',lines:[
+ ['A','Tu connais Paul et Marie ? Ils se sont rencontrés il y a deux ans.'],
+ ['B','Oui ! C’était un vrai {coup de foudre} !'],
+ ['A','Ils vont se {marier} en juin, et Marie est {enceinte}.'],
+ ['B','Super ! Et toi, tu fais quoi ce week-end ?'],
+ ['A','Je vais faire une {randonnée} en montagne. Et toi ?'],
+ ['B','Moi, je vais voir une {pièce} de théâtre avec ma sœur.']],
+ en:'Do you know Paul and Marie? They met two years ago. — Yes! It was real love at first sight! — They are getting married in June, and Marie is pregnant. — Great! And you, what are you doing this weekend? — I’m going hiking in the mountains. And you? — I’m going to see a play with my sister.',
+ vi:'Cậu biết Paul và Marie không? Họ gặp nhau hai năm trước. — Có chứ! Đúng là yêu từ cái nhìn đầu tiên! — Họ sẽ cưới vào tháng Sáu, và Marie đang có bầu. — Tuyệt quá! Còn cậu, cuối tuần này làm gì? — Mình sẽ đi bộ đường dài trên núi. Còn cậu? — Mình sẽ đi xem một vở kịch với chị gái.'},
+{u:0,k:'p',title:'La vie de Julien',lines:[
+ ['','Après ses {études} à Lyon, Julien a fait un {stage} dans une entreprise de jeux vidéo. Aujourd’hui, il habite à Paris avec sa {femme}. Le week-end, ils adorent le {jardinage} et les {jeux de société} avec leurs amis.']],
+ en:'After his studies in Lyon, Julien did an internship in a video game company. Today he lives in Paris with his wife. At weekends, they love gardening and board games with their friends.',
+ vi:'Sau khi học xong ở Lyon, Julien đi thực tập ở một công ty trò chơi điện tử. Bây giờ anh sống ở Paris với vợ. Cuối tuần, họ rất thích làm vườn và chơi board game với bạn bè.'},
+{u:1,k:'d',title:'Souvenirs de vacances',lines:[
+ ['A','Tu te {souviens} de nos vacances en Bretagne ?'],
+ ['B','Bien sûr ! C’était {inoubliable}. On allait à la {plage} tous les jours.'],
+ ['A','Et le soir, il y avait un {orage} presque tous les jours !'],
+ ['B','Oui, mais j’adorais l’{odeur} de la pluie.']],
+ en:'Do you remember our holiday in Brittany? — Of course! It was unforgettable. We went to the beach every day. — And in the evening there was a thunderstorm almost every day! — Yes, but I loved the smell of the rain.',
+ vi:'Cậu còn nhớ kỳ nghỉ ở Bretagne của tụi mình không? — Tất nhiên! Không thể nào quên được. Ngày nào tụi mình cũng ra biển. — Và buổi tối gần như ngày nào cũng có giông! — Ừ, nhưng mình rất thích mùi của mưa.'},
+{u:1,k:'p',title:'L’été à la ferme',lines:[
+ ['','Quand j’étais petite, je passais l’été dans la {ferme} de mes grands-parents. Il faisait très chaud, c’était la {canicule}. L’après-midi, je cherchais la {fraîcheur} près du {lac}. Le soir, j’écoutais le {chant des oiseaux}.']],
+ en:'When I was little, I spent the summer on my grandparents’ farm. It was very hot, it was a heatwave. In the afternoon, I looked for somewhere cool near the lake. In the evening, I listened to the birds singing.',
+ vi:'Hồi nhỏ, tôi thường nghỉ hè ở nông trại của ông bà. Trời rất nóng, đang có đợt nắng nóng. Buổi chiều, tôi tìm chỗ mát mẻ gần hồ. Buổi tối, tôi nghe tiếng chim hót.'},
+{u:2,k:'d',title:'Un appartement à louer',lines:[
+ ['A','Bonjour, je vous appelle pour l’{appartement} à louer.'],
+ ['B','Oui, il est au troisième {étage}, avec un petit {balcon}.'],
+ ['A','Il est {meublé} ?'],
+ ['B','Oui, il y a un lit, un {canapé} et une table. Le {loyer} est de 650 euros, {charges} comprises.']],
+ en:'Hello, I’m calling about the apartment for rent. — Yes, it’s on the third floor, with a small balcony. — Is it furnished? — Yes, there’s a bed, a sofa and a table. The rent is 650 euros, bills included.',
+ vi:'Xin chào, tôi gọi về căn hộ cho thuê. — Vâng, căn hộ ở tầng ba, có một ban công nhỏ. — Có sẵn nội thất không ạ? — Có, có giường, ghế sofa và bàn. Tiền thuê là 650 euro, đã gồm các chi phí.'},
+{u:2,k:'p',title:'Ma colocation',lines:[
+ ['','Je vis en {colocation} avec deux amis. Notre appartement est {ancien} mais très {clair}. Dans le {salon}, il y a beaucoup de {plantes}. Le seul problème : la rue est un peu {bruyante}.']],
+ en:'I share a flat with two friends. Our apartment is old but very bright. In the living room there are lots of plants. The only problem: the street is a bit noisy.',
+ vi:'Tôi ở ghép với hai người bạn. Căn hộ của chúng tôi cũ nhưng rất sáng sủa. Trong phòng khách có rất nhiều cây cảnh. Vấn đề duy nhất: con đường hơi ồn ào.'},
+{u:3,k:'d',title:'Le nouveau prof',lines:[
+ ['A','Tu as vu le nouveau prof ? Il est grand, {chauve} et il a un beau {sourire}.'],
+ ['B','Oui, il a l’air {chaleureux}.'],
+ ['A','Et très {travailleur} : il corrige nos copies tout le week-end !'],
+ ['B','Mon ancien prof était {têtu} comme une mule…']],
+ en:'Have you seen the new teacher? He’s tall, bald and has a lovely smile. — Yes, he seems warm. — And very hard-working: he marks our papers all weekend! — My old teacher was as stubborn as a mule…',
+ vi:'Cậu thấy thầy mới chưa? Thầy cao, hói và có nụ cười rất đẹp. — Ừ, trông thầy rất ấm áp. — Và rất chăm chỉ: thầy chấm bài cả cuối tuần! — Thầy cũ của mình thì bướng như con la…'},
+{u:3,k:'p',title:'Ma meilleure amie',lines:[
+ ['','Ma meilleure amie s’appelle Inès. Elle est {jeune}, {musclée} parce qu’elle fait beaucoup de sport, et elle a une jolie {fossette}. Elle est {curieuse}, {honnête} et toujours {optimiste}.']],
+ en:'My best friend is called Inès. She is young, muscular because she does a lot of sport, and she has a pretty dimple. She is curious, honest and always optimistic.',
+ vi:'Bạn thân nhất của tôi tên là Inès. Cô ấy trẻ, cơ bắp vì chơi thể thao nhiều, và có một lúm đồng tiền rất xinh. Cô ấy tò mò, trung thực và luôn lạc quan.'},
+{u:4,k:'d',title:'Au téléphone',lines:[
+ ['A','Allô ? Tu m’entends ? Ma {batterie} est presque vide.'],
+ ['B','Je t’ai appelée trois fois, pourquoi tu n’as pas {décroché} ?'],
+ ['A','J’étais en réunion. Envoie-moi un {texto} ou un {courriel}.'],
+ ['B','D’accord. Et n’oublie pas de {télécharger} l’application pour la visio de demain !']],
+ en:'Hello? Can you hear me? My battery is almost dead. — I called you three times, why didn’t you pick up? — I was in a meeting. Send me a text or an email. — OK. And don’t forget to download the app for tomorrow’s video call!',
+ vi:'Alô? Cậu nghe được không? Pin của mình sắp hết rồi. — Mình gọi cậu ba lần, sao cậu không nghe máy? — Mình đang họp. Gửi tin nhắn hoặc email cho mình nhé. — Được. Và nhớ tải ứng dụng để gọi video ngày mai nhé!'},
+{u:4,k:'p',title:'Le futur',lines:[
+ ['','Dans le futur, les {robots} vont faire le ménage à notre place. Grâce à l’{intelligence artificielle}, les machines seront {autonomes}. Moi, je pense que la {technologie} est {utile}, mais elle peut aussi tomber en {panne} !']],
+ en:'In the future, robots will do the housework for us. Thanks to artificial intelligence, machines will be autonomous. I think technology is useful, but it can also break down!',
+ vi:'Trong tương lai, robot sẽ làm việc nhà thay chúng ta. Nhờ trí tuệ nhân tạo, máy móc sẽ tự vận hành. Tôi nghĩ công nghệ rất hữu ích, nhưng nó cũng có thể bị hỏng!'},
+{u:5,k:'d',title:'Au restaurant',lines:[
+ ['A','Bonsoir, vous avez choisi ?'],
+ ['B','Oui, je voudrais un steak {saignant}, avec une {purée}, s’il vous plaît.'],
+ ['A','Très bien. Et en dessert ?'],
+ ['B','Une {boule de glace} à la {framboise}. C’est {fait maison} ?'],
+ ['A','Oui, tout est préparé ici. Bon appétit !'],
+ ['B','Merci ! Je vais laisser un bon {pourboire}.']],
+ en:'Good evening, have you decided? — Yes, I’d like a rare steak with mashed potatoes, please. — Very good. And for dessert? — A scoop of raspberry ice cream. Is it homemade? — Yes, everything is made here. Enjoy your meal! — Thank you! I’ll leave a good tip.',
+ vi:'Chào anh, anh chọn món chưa ạ? — Rồi, cho tôi một phần bít tết tái, kèm khoai tây nghiền nhé. — Vâng. Còn món tráng miệng? — Một viên kem mâm xôi. Kem nhà làm phải không? — Vâng, mọi thứ đều làm tại đây. Chúc anh ngon miệng! — Cảm ơn! Tôi sẽ để lại tiền boa hậu hĩnh.'},
+{u:5,k:'p',title:'La soupe de grand-mère',lines:[
+ ['','Pour faire cette soupe, il faut {laver} et {couper en morceaux} les légumes : un {poireau}, deux {navets} et un {oignon}. Ajoutez un peu de {gingembre}. Faites {bouillir} pendant 30 minutes, puis servez chaud.']],
+ en:'To make this soup, wash and cut the vegetables into pieces: a leek, two turnips and an onion. Add a little ginger. Boil for 30 minutes, then serve hot.',
+ vi:'Để nấu món súp này, cần rửa và cắt rau thành miếng: một cây tỏi tây, hai củ cải và một củ hành. Thêm chút gừng. Đun sôi 30 phút rồi dọn ra ăn nóng.'},
+{u:6,k:'d',title:'Chez le médecin',lines:[
+ ['A','Bonjour docteur, je suis {patraque} depuis trois jours.'],
+ ['B','Qu’est-ce qui ne va pas ?'],
+ ['A','J’ai de la {fièvre}, je {tousse} beaucoup et j’ai un {mal de gorge}.'],
+ ['B','C’est un gros {rhume}. Prenez ce {sirop} et beaucoup de {repos}.']],
+ en:'Hello doctor, I’ve been feeling unwell for three days. — What’s wrong? — I have a fever, I’m coughing a lot and I have a sore throat. — It’s a bad cold. Take this syrup and get lots of rest.',
+ vi:'Chào bác sĩ, tôi thấy mệt trong người ba ngày nay rồi. — Anh bị sao? — Tôi bị sốt, ho nhiều và đau họng. — Anh bị cảm nặng. Uống siro này và nghỉ ngơi nhiều vào.'},
+{u:6,k:'p',title:'Rester en forme',lines:[
+ ['','Pour être en pleine forme, il ne faut pas {manquer de sommeil} : une petite {sieste} l’après-midi fait du bien. Le matin, on peut {s’étirer} pour se réveiller. Et un {massage} peut {soulager} les douleurs du {dos}.']],
+ en:'To be in great shape, you mustn’t lack sleep: a short nap in the afternoon does you good. In the morning, you can stretch to wake up. And a massage can relieve back pain.',
+ vi:'Để luôn khỏe mạnh, đừng để thiếu ngủ: một giấc ngủ trưa ngắn rất tốt. Buổi sáng có thể vươn vai cho tỉnh táo. Và mát-xa có thể làm dịu cơn đau lưng.'},
+{u:7,k:'d',title:'S’informer',lines:[
+ ['A','Tu suis l’{actualité} ?'],
+ ['B','Oui, je regarde le {journal télévisé} tous les soirs. Et toi ?'],
+ ['A','Moi, je préfère écouter des {podcasts} et lire la presse {en ligne}.'],
+ ['B','Attention aux {fausses nouvelles} sur les {réseaux sociaux} !']],
+ en:'Do you follow the news? — Yes, I watch the TV news every evening. And you? — I prefer listening to podcasts and reading the press online. — Watch out for fake news on social media!',
+ vi:'Cậu có theo dõi thời sự không? — Có, tối nào mình cũng xem bản tin thời sự. Còn cậu? — Mình thích nghe podcast và đọc báo mạng hơn. — Cẩn thận tin giả trên mạng xã hội nhé!'},
+{u:7,k:'p',title:'Ma sœur journaliste',lines:[
+ ['','Ma sœur est {journaliste}. Elle prépare un {reportage} sur l’écologie pour une {chaîne} de télévision. Elle fait aussi une {émission de radio} le samedi. Elle veut {sensibiliser} le public aux dangers du plastique.']],
+ en:'My sister is a journalist. She is preparing a report on ecology for a TV channel. She also hosts a radio programme on Saturdays. She wants to raise public awareness of the dangers of plastic.',
+ vi:'Chị tôi là nhà báo. Chị đang làm một phóng sự về sinh thái cho một kênh truyền hình. Chị còn làm một chương trình radio vào thứ Bảy. Chị muốn nâng cao nhận thức của mọi người về tác hại của nhựa.'},
+{u:8,k:'d',title:'Au marché aux puces',lines:[
+ ['A','Il est beau, ce fauteuil ! Il coûte combien ?'],
+ ['B','80 euros. C’est un meuble {d’occasion}, mais il n’est pas {abîmé}.'],
+ ['A','C’est un peu {cher}. On peut {négocier} ?'],
+ ['B','D’accord, 60 euros. Il est {en bois} et {en cuir}, c’est de la qualité !']],
+ en:'This armchair is lovely! How much is it? — 80 euros. It’s second-hand furniture, but it isn’t damaged. — It’s a bit expensive. Can we negotiate? — OK, 60 euros. It’s made of wood and leather, it’s good quality!',
+ vi:'Cái ghế bành này đẹp quá! Bao nhiêu tiền vậy? — 80 euro. Đồ cũ nhưng không bị hư. — Hơi đắt. Mình trả giá được không? — Thôi được, 60 euro. Ghế bằng gỗ và da, hàng tốt đấy!'},
+{u:8,k:'p',title:'Je répare moi-même',lines:[
+ ['','Ce week-end, j’ai voulu {réparer} ma chaise {cassée}. J’ai regardé un {tutoriel} sur Internet. J’ai pris une {scie} et une {ponceuse}. Résultat : la chaise est comme neuve et j’ai {économisé} de l’argent !']],
+ en:'This weekend I wanted to repair my broken chair. I watched a tutorial online. I took a saw and a sander. Result: the chair is as good as new and I saved money!',
+ vi:'Cuối tuần này, tôi muốn sửa cái ghế bị gãy. Tôi xem một video hướng dẫn trên mạng. Tôi lấy cái cưa và máy chà nhám. Kết quả: ghế như mới và tôi tiết kiệm được tiền!'},
+{u:9,k:'d',title:'À l’agence de voyages',lines:[
+ ['A','Je voudrais partir en Italie. Vous avez un {vol direct} pour Rome ?'],
+ ['B','Oui, départ à 8 h de l’{aéroport} de Lyon. Pour l’hôtel, vous préférez la {demi-pension} ou la {pension complète} ?'],
+ ['A','Le moins cher, s’il vous plaît. Le {petit déjeuner} est {compris} ?'],
+ ['B','Oui, bien sûr. Et je vous conseille la {visite guidée} du Colisée !']],
+ en:'I’d like to go to Italy. Do you have a direct flight to Rome? — Yes, leaving at 8 a.m. from Lyon airport. For the hotel, would you prefer half board or full board? — The cheapest, please. Is breakfast included? — Yes, of course. And I recommend the guided tour of the Colosseum!',
+ vi:'Tôi muốn đi Ý. Anh có chuyến bay thẳng đến Rome không? — Có, khởi hành lúc 8 giờ từ sân bay Lyon. Về khách sạn, chị muốn gói bao hai bữa hay bao ba bữa? — Gói rẻ nhất nhé. Có bao gồm bữa sáng không? — Có chứ. Và tôi gợi ý chị đi tham quan có hướng dẫn ở Đấu trường La Mã!'},
+{u:9,k:'p',title:'Voyage en Islande',lines:[
+ ['','Cet été, nous avons fait un {circuit} en Islande. Nous avons dormi au {camping} et parfois {chez l’habitant}. Nous avons vu un {volcan}, une immense {cascade} et une {grotte} de glace. C’était du tourisme lent, parfait pour découvrir le pays.']],
+ en:'This summer, we did a tour of Iceland. We slept at campsites and sometimes in local homes. We saw a volcano, a huge waterfall and an ice cave. It was slow tourism, perfect for discovering the country.',
+ vi:'Mùa hè này, chúng tôi đi một vòng Iceland. Chúng tôi ngủ ở khu cắm trại và đôi khi ở nhà dân. Chúng tôi đã thấy núi lửa, một thác nước khổng lồ và một hang băng. Đó là kiểu du lịch chậm, rất hợp để khám phá đất nước.'},
+{u:10,k:'d',title:'Un entretien d’embauche',lines:[
+ ['A','Bonjour, asseyez-vous. Parlez-moi de votre {parcours}.'],
+ ['B','J’ai fait une {licence} d’informatique, puis un {master} en alternance.'],
+ ['A','Vous aimez le {travail en équipe} ?'],
+ ['B','Oui, beaucoup ! Et je suis aussi intéressé par le {télétravail}.']],
+ en:'Hello, have a seat. Tell me about your background. — I did a bachelor’s degree in computer science, then a work-study master’s. — Do you like teamwork? — Yes, a lot! And I’m also interested in remote work.',
+ vi:'Chào anh, mời ngồi. Anh kể về quá trình học tập và làm việc của mình đi. — Tôi học cử nhân tin học, rồi học thạc sĩ vừa học vừa làm. — Anh có thích làm việc nhóm không? — Có, rất thích! Và tôi cũng quan tâm đến làm việc từ xa.'},
+{u:10,k:'p',title:'Le parcours d’Emma',lines:[
+ ['','Après le {lycée}, Emma a pris une {année de césure} pour voyager. Puis elle est entrée à l’{université}. Elle a eu son diplôme avec {mention} très bien. Aujourd’hui, elle cherche un {emploi} : elle a envoyé son {CV} à dix entreprises.']],
+ en:'After high school, Emma took a gap year to travel. Then she went to university. She graduated with the highest honours. Today, she is looking for a job: she has sent her CV to ten companies.',
+ vi:'Sau cấp ba, Emma nghỉ một năm để đi du lịch. Rồi cô vào đại học. Cô tốt nghiệp loại giỏi. Bây giờ cô đang tìm việc: cô đã gửi CV cho mười công ty.'},
+{u:11,k:'d',title:'Sauver les abeilles',lines:[
+ ['A','Tu sais que les {abeilles} sont {en danger} ?'],
+ ['B','Oui, à cause des {pesticides}. Il faut {préserver} la nature !'],
+ ['A','Chez moi, on {trie} les déchets et on évite le {plastique}.'],
+ ['B','Bravo ! Moi, j’ai peur des insectes, surtout des {araignées}…']],
+ en:'Did you know that bees are in danger? — Yes, because of pesticides. We must preserve nature! — At home, we sort our waste and avoid plastic. — Well done! I’m scared of insects, especially spiders…',
+ vi:'Cậu có biết loài ong đang gặp nguy hiểm không? — Có, vì thuốc trừ sâu. Phải bảo vệ thiên nhiên thôi! — Nhà mình phân loại rác và hạn chế đồ nhựa. — Giỏi quá! Còn mình sợ côn trùng, nhất là nhện…'},
+{u:11,k:'p',title:'Les îles Galápagos',lines:[
+ ['','L’{archipel} des Galápagos est un {site naturel} exceptionnel. On y trouve des {tortues} géantes, des {serpents} et beaucoup d’oiseaux. Pour sauver cette {biodiversité}, il faut lutter contre le {changement climatique} et le {gaspillage}.']],
+ en:'The Galápagos archipelago is an exceptional natural site. There you find giant tortoises, snakes and many birds. To save this biodiversity, we must fight climate change and waste.',
+ vi:'Quần đảo Galápagos là một khu thiên nhiên đặc biệt. Ở đó có rùa khổng lồ, rắn và rất nhiều loài chim. Để cứu sự đa dạng sinh học này, phải chống lại biến đổi khí hậu và sự lãng phí.'}
+];
+const SPEAKER={A:{n:'Léa',g:'f'},B:{n:'Hugo',g:'m'}};
+function sayLines(parts){try{speechSynthesis.cancel();loadVoice();
+  parts.forEach(([t,g])=>{const L=vList('fr'),v=(g&&L.find(x=>vGender(x)===g))||pickVoice('fr');if(!v&&voices.length)return;
+    const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'fr-FR';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)})}catch(e){}}
+function text(){
+  if(G.mode!=='text'){const u=state.topic==='all'?(Math.random()*12|0):Math.floor(+state.topic/2);G={mode:'text',u,k:G.k||'d'}}
+  const T=TEXTS.find(x=>x.u===G.u&&x.k===G.k);
+  if(!G.ans||G.tid!==T.title){
+    const gaps=[];T.lines.forEach(l=>l[1].replace(/\{([^}]+)\}/g,(_,w)=>gaps.push(w)));
+    const its=[...TOPICS[G.u*2].items,...TOPICS[G.u*2+1].items].map(x=>strip(x.fr.replace(/\s*\((m|f)\.\)/,'')).split(/\s*[,=]\s*/)[0]).filter(w=>w&&!gaps.some(g=>norm(g)===norm(w)));
+    G.tid=T.title;G.gaps=gaps;G.ans=gaps.map(()=>null);G.checked=false;G.bank=shuf([...new Set(gaps)].concat(shuf([...new Set(its)]).slice(0,3)))}
+  let gi=0;const body=T.lines.map(([sp,line])=>{const html=esc(line).replace(/\{([^}]+)\}/g,()=>{const i=gi++,a=G.ans[i],cls=G.checked?(a===G.gaps[i]?'ok':'no'):'';
+      return `<button class="tgap ${a?'full':''} ${cls}" data-g="${i}">${a?esc(a):'&nbsp;'}</button>${G.checked&&a!==G.gaps[i]?`<span class="tfix">${esc(G.gaps[i])}</span>`:''}`});
+    return sp?`<div class="tline ${sp==='A'?'a':'b'}"><b>${SPEAKER[sp].n}</b><p>${html}</p></div>`:`<p class="tpara">${html}</p>`}).join('');
+  const used=G.ans.filter(Boolean),score=G.ans.filter((a,i)=>a===G.gaps[i]).length;
+  stage.innerHTML=`<div class="top"><div><h2>${G.k==='d'?'Hội thoại':'Đoạn văn'}: ${esc(T.title)}</h2><p class="hint">Unité ${G.u+1}. Chạm một từ bên dưới để điền vào chỗ trống đầu tiên còn trống. Chạm vào chỗ đã điền để xoá.</p></div>${G.checked?`<div class="score">${score}/${G.gaps.length}</div>`:''}</div>
+   <div class="dir"><button class="chip" data-k="d" aria-pressed="${G.k==='d'}">Hội thoại</button><button class="chip" data-k="p" aria-pressed="${G.k==='p'}">Đoạn văn</button>
+    <select id="tUnit" aria-label="Chọn bài">${TEXTS.filter(x=>x.k===G.k).map(x=>`<option value="${x.u}" ${x.u===G.u?'selected':''}>Unité ${x.u+1} · ${esc(x.title)}</option>`).join('')}</select></div>
+   <div class="tbox">${body}</div>
+   ${G.checked?'':`<div class="bank">${G.bank.map(w=>{const n=G.gaps.filter(g=>g===w).length,u=used.filter(x=>x===w).length;return `<button class="bw" data-w="${esc(w)}" ${u>=Math.max(1,n)?'disabled':''}>${esc(w)}</button>`}).join('')}</div>`}
+   ${G.checked?`<div class="tr"><p><b>EN</b>${esc(T.en)}</p><p><b>VI</b>${esc(T.vi)}</p></div>`:''}
+   <div class="row"><button class="btn ghost" id="tListen">🔊 Nghe cả bài</button>${G.checked?`<button class="btn" id="tAgain">Làm lại</button><button class="btn red" id="tNext">Bài tiếp →</button>`:`<button class="btn red" id="tCheck" ${used.length<G.gaps.length?'disabled':''}>Kiểm tra</button>`}</div>`;
+  stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{G.k=b.dataset.k;G.ans=null;text()});
+  $('#tUnit').onchange=e=>{G.u=+e.target.value;G.ans=null;text()};
+  stage.querySelectorAll('.bw').forEach(b=>b.onclick=()=>{const i=G.ans.indexOf(null);if(i<0)return;G.ans[i]=b.dataset.w;text()});
+  stage.querySelectorAll('.tgap').forEach(b=>b.onclick=()=>{if(G.checked)return;G.ans[+b.dataset.g]=null;text()});
+  $('#tListen').onclick=()=>{let k=0;sayLines(T.lines.map(([sp,l])=>[l.replace(/\{([^}]+)\}/g,(_,w)=>w),sp?SPEAKER[sp].g:'']))};
+  if($('#tCheck'))$('#tCheck').onclick=()=>{G.checked=true;const ok=G.ans.filter((a,i)=>a===G.gaps[i]).length;
+    if(ok===G.gaps.length)beep('win');else beep(ok>=G.gaps.length/2?'good':'bad');text()};
+  if($('#tAgain'))$('#tAgain').onclick=()=>{G.ans=null;text()};
+  if($('#tNext'))$('#tNext').onclick=()=>{const L=TEXTS.filter(x=>x.k===G.k),i=L.findIndex(x=>x.u===G.u);G.u=L[(i+1)%L.length].u;G.ans=null;text()};
 }
 
 /* ---------- List ---------- */
