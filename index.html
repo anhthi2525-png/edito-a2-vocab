@@ -309,6 +309,18 @@ button{position:relative;overflow:hidden}
 .fx b{position:absolute;font:800 22px Sora,sans-serif;color:#2fb36b;white-space:nowrap;transform:translate(-50%,-50%);animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
 @keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
 .stage.oops{animation:sh .3s}
+.tline.mine{opacity:.95}.tline.cur{outline:2px solid #c9b3e6;outline-offset:3px;border-radius:12px}
+.sw-ok{color:#2b8a3e;font-weight:600}.sw-no{color:#c92a2a;text-decoration:underline wavy #c92a2a66}
+.tline:has(.sres){flex-wrap:wrap}.tline .sres{flex-basis:100%;order:9;text-align:center;
+color:var(--muted,#667);margin-top:4px}
+.btn.mic.on{animation:pulse 1s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #e5383b66}50%{box-shadow:0 0 0 10px #e5383b00}}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:8px 2px;margin:10px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.45}.msg p{margin:0}
+.msg.me{align-self:flex-end;background:#e3d7f1;color:#2a1f3d;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:#dff1f5;color:#15303a;border-bottom-left-radius:4px}
+.msg .mvi{font-size:.85rem;opacity:.75;margin-top:4px}.msg .mfix{font-size:.88rem;margin-top:6px;padding-top:6px;border-top:1px dashed #0002}
+.msg.typing{letter-spacing:3px;animation:blink 1s infinite}@keyframes blink{50%{opacity:.4}}
+.crow{display:flex;gap:8px;align-items:center}.crow .search{flex:1;margin:0}
 .fx .sob{position:absolute;font-size:64px;line-height:1;transform:translate(-50%,-50%);animation:sob 1.5s ease-out forwards;filter:drop-shadow(0 6px 10px #0003)}
 @keyframes sob{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-90%) scale(1.15);opacity:1}25%,45%,65%{transform:translate(-50%,-90%) scale(1) rotate(-8deg)}35%,55%{transform:translate(-50%,-90%) scale(1) rotate(8deg)}80%{opacity:1}100%{transform:translate(-50%,-150%) scale(.9);opacity:0}}
 .fx .tear{position:absolute;font-size:18px;opacity:0;animation:tear 1s ease-in forwards}
@@ -1324,7 +1336,7 @@ function say(t,l='fr'){try{speechSynthesis.cancel();const v=pickVoice(l,true);
   const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\s*(=|≠|\/)\s*/g,', '));u.lang=v?v.lang:LANGS[l].tag;if(v)u.voice=v;u.rate=l==='fr'?.9:1;speechSynthesis.speak(u)}catch(e){}}
 const spk=(t,l='fr')=>`<button class="speak" data-say="${esc(t)}" data-lang="${l}" aria-label="Nghe đọc ${LANGS[l].name}">🔊<small>${l.toUpperCase()}</small></button>`;
 
-const MODES=[["climb","⛰ Leo núi"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["text","Hội thoại & đoạn văn"],["list","Danh sách"]];
+const MODES=[["climb","⛰ Leo núi"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["text","Hội thoại & đoạn văn"],["speak","🎙 Luyện nói"],["list","Danh sách"]];
 let state={mode:'climb',topic:'all',dir:'fv'};
 
 const tabs=$('#tabs');
@@ -1430,7 +1442,7 @@ let G={};
 function render(){
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===state.mode));
   sel.value=state.topic; stats();
-  ({climb,flash,quiz,match,type:typing,gender,cloze,text,list})[state.mode]();
+  ({climb,flash,quiz,match,type:typing,gender,cloze,text,speak,list})[state.mode]();
   try{window.claude?.hot?.snapshot(()=>state)}catch(e){}
 }
 
@@ -1862,6 +1874,109 @@ function text(){
     if(ok===G.gaps.length)beep('win');else beep(ok>=G.gaps.length/2?'good':'bad');text()};
   if($('#tAgain'))$('#tAgain').onclick=()=>{G.ans=null;text()};
   if($('#tNext'))$('#tNext').onclick=()=>{const L=TEXTS.filter(x=>x.k===G.k),i=L.findIndex(x=>x.u===G.u);G.u=L[(i+1)%L.length].u;G.ans=null;text()};
+}
+
+/* ---------- Speaking practice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null,aiPromise=null;
+function getAI(){if(!aiPromise)aiPromise=(async()=>{try{return window.claude?.use?await window.claude.use('sample'):null}catch(e){return null}})();return aiPromise}
+const words=s=>norm(s).replace(/[^a-z0-9' -]/g,' ').split(/[\s-]+/).filter(Boolean);
+function scoreSpeech(target,heardList){let best={p:0,hit:[]};
+  for(const h of heardList){const hw=words(h),tw=words(target),bag={};hw.forEach(w=>bag[w]=(bag[w]||0)+1);
+    const hit=tw.map(w=>bag[w]?(bag[w]--,true):false),p=tw.length?hit.filter(Boolean).length/tw.length:0;if(p>=best.p)best={p,hit,h}}
+  return best}
+function listen(onPart,onDone){
+  if(!SR){onDone(null,'unsupported');return null}
+  try{speechSynthesis.cancel()}catch(e){}
+  const r=new SR();r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
+  let alts=[''],err=null;
+  r.onresult=e=>{const n=Math.max(...[...e.results].map(x=>x.length));alts=[];
+    for(let j=0;j<n;j++)alts.push([...e.results].map(x=>(x[j]||x[0]).transcript).join(' ').trim());onPart(alts[0])};
+  r.onerror=e=>err=e.error;r.onend=()=>{recog=null;onDone(alts.filter(Boolean),err)};
+  try{r.start()}catch(e){onDone(null,'start')}recog=r;return r}
+const micErr=e=>e==='not-allowed'||e==='service-not-allowed'?'Trình duyệt chưa cho dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ trang để cho phép dùng micro.':
+  e==='no-speech'?'Mình chưa nghe thấy gì, bạn thử nói to và gần micro hơn nhé.':e==='audio-capture'?'Không tìm thấy micro trên máy.':
+  e==='unsupported'?'Trình duyệt này không nhận giọng nói. Hãy dùng Chrome, Edge hoặc Safari.':'Không nghe được, bạn thử lại nhé.';
+
+function speak(){
+  if(G.mode!=='speak'){const u=state.topic==='all'?(Math.random()*12|0):Math.floor(+state.topic/2);G={mode:'speak',sub:G.sub||'role',u,role:'B',i:0,res:[],chat:[]}}
+  if(recog){try{recog.abort()}catch(e){}recog=null}
+  const head=`<div class="top"><div><h2>🎙 Luyện nói</h2><p class="hint">${G.sub==='role'?'Bạn đóng một vai trong đoạn hội thoại. Trang đọc lời của bạn diễn, đến lượt bạn thì bấm 🎙 và nói câu tiếng Pháp.':'Nói chuyện bằng tiếng Pháp với Claude về chủ đề của bài. Claude trả lời ngắn và sửa lỗi cho bạn bằng tiếng Việt.'}</p></div></div>
+   <div class="dir"><button class="chip" data-sub="role" aria-pressed="${G.sub==='role'}">Đóng vai hội thoại</button><button class="chip" data-sub="ai" aria-pressed="${G.sub==='ai'}">Trò chuyện với AI</button></div>`;
+  if(G.sub==='role')speakRole(head);else speakAI(head);
+  stage.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{G.sub=b.dataset.sub;speak()});
+}
+function speakRole(head){
+  const T=TEXTS.find(x=>x.u===G.u&&x.k==='d'),L=T.lines.map(([sp,l])=>[sp,l.replace(/\{([^}]+)\}/g,(_,w)=>w)]);
+  const me=G.role,other=me==='A'?'B':'A',done=G.i>=L.length;
+  const rows=L.slice(0,Math.min(G.i+1,L.length)).map(([sp,l],i)=>{const r=G.res[i],mine=sp===me;
+    let txt=esc(l);if(mine&&r){const tw=l.split(/\s+/);let k=0;txt=tw.map(w=>{const ws=words(w);if(!ws.length)return esc(w);const ok=ws.every(()=>r.hit[k++]);return `<span class="${ok?'sw-ok':'sw-no'}">${esc(w)}</span>`}).join(' ')}
+    return `<div class="tline ${sp==='A'?'a':'b'} ${mine?'mine':''} ${i===G.i&&!done?'cur':''}"><b>${SPEAKER[sp].n}${mine?' (bạn)':''}</b><p>${txt}</p>${mine&&r?`<div class="sres">${r.p>=.7?'👏':'💪'} ${Math.round(r.p*100)}% · Mình nghe được: “${esc(r.h||'…')}”</div>`:''}</div>`}).join('');
+  const curMine=!done&&L[G.i][0]===me;
+  stage.innerHTML=head+`<div class="dir"><select id="sUnit" aria-label="Chọn bài">${TEXTS.filter(x=>x.k==='d').map(x=>`<option value="${x.u}" ${x.u===G.u?'selected':''}>Unité ${x.u+1} · ${esc(x.title)}</option>`).join('')}</select>
+     <button class="chip" data-role="A" aria-pressed="${me==='A'}">Tôi là Léa</button><button class="chip" data-role="B" aria-pressed="${me==='B'}">Tôi là Hugo</button></div>
+   <div class="tbox">${rows}</div>
+   <p class="hint" id="sLive" aria-live="polite">${!SR?'⚠️ '+micErr('unsupported')+' Bạn vẫn có thể bấm "Nghe mẫu" và đọc theo.':''}</p>
+   ${done?`<div class="tr"><p><b>EN</b>${esc(T.en)}</p><p><b>VI</b>${esc(T.vi)}</p></div><div class="row"><span class="hint">Điểm trung bình: <b>${Math.round(100*avg(G.res.filter(Boolean).map(r=>r.p)))}%</b></span><button class="btn" id="sAgain">Làm lại</button><button class="btn red" id="sNext">Bài tiếp →</button></div>`:
+   curMine?`<div class="row"><button class="btn ghost" id="sModel">🔊 Nghe mẫu</button>${SR?`<button class="btn red mic" id="sMic">🎙 Nói</button>`:''}<button class="btn ghost" id="sSkip">Bỏ qua →</button>${G.res[G.i]?`<button class="btn" id="sGo">Câu tiếp →</button>`:''}</div>`:
+   `<div class="row"><button class="btn ghost" id="sReplay">🔊 Nghe lại</button><button class="btn" id="sGo">Đến lượt tôi →</button></div>`}`;
+  $('#sUnit').onchange=e=>{G.u=+e.target.value;G.i=0;G.res=[];speak()};
+  stage.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{G.role=b.dataset.role;G.i=0;G.res=[];speak()});
+  const sayLine=i=>sayLines([[L[i][1],SPEAKER[L[i][0]].g]]);
+  const adv=()=>{G.i++;if(G.i<L.length&&L[G.i][0]!==me)sayLine(G.i);speak()};
+  if(!done&&!curMine&&!G.spoke?.[G.i]){(G.spoke=G.spoke||{})[G.i]=1;sayLine(G.i)}
+  if($('#sReplay'))$('#sReplay').onclick=()=>sayLine(G.i);
+  if($('#sModel'))$('#sModel').onclick=()=>sayLine(G.i);
+  if($('#sGo'))$('#sGo').onclick=adv;
+  if($('#sSkip'))$('#sSkip').onclick=adv;
+  if($('#sAgain'))$('#sAgain').onclick=()=>{G.i=0;G.res=[];G.spoke={};speak()};
+  if($('#sNext'))$('#sNext').onclick=()=>{const D=TEXTS.filter(x=>x.k==='d'),i=D.findIndex(x=>x.u===G.u);G.u=D[(i+1)%D.length].u;G.i=0;G.res=[];G.spoke={};speak()};
+  if($('#sMic'))$('#sMic').onclick=()=>{const b=$('#sMic'),live=$('#sLive');
+    if(recog){recog.stop();return}
+    b.classList.add('on');b.textContent='⏹ Đang nghe…';live.textContent='Bạn nói đi…';
+    listen(t=>live.textContent='“'+t+'”',(alts,err)=>{b.classList.remove('on');
+      if(!alts||!alts.length){live.textContent='⚠️ '+micErr(err||'no-speech');b.textContent='🎙 Nói';return}
+      const r=scoreSpeech(L[G.i][1],alts);G.res[G.i]=r;beep(r.p>=.7?'good':'bad');
+      if(r.p>=.7){const el=stage.querySelector('.tline.cur');if(el)setTimeout(()=>burst(el,'Très bien !'),50)}
+      speak()})};
+}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+async function speakAI(head){
+  const T=TOPICS[G.u*2],T2=TOPICS[G.u*2+1];
+  const draw=(ai)=>{
+    stage.innerHTML=head+`<div class="dir"><select id="aUnit" aria-label="Chọn chủ đề">${Array.from({length:12},(_,u)=>`<option value="${u}" ${u===G.u?'selected':''}>Unité ${u+1} · ${esc(TOPICS[u*2].name.replace(/^.*?·\s*/,''))}</option>`).join('')}</select>
+      ${G.chat.length?`<button class="chip" id="aNew">Bắt đầu lại</button>`:''}</div>
+     ${ai===null?`<div class="tr"><p>🔒 Phần trò chuyện với AI chỉ dùng được khi mở trang này trong Claude (claude.ai), vì nó cần Claude trả lời. Trên trang GitHub, bạn hãy dùng phần <b>Đóng vai hội thoại</b>: trang chấm điểm phát âm của bạn mà không cần AI.</p></div>`:
+     `<div class="chat" id="chat">${G.chat.length?'':`<p class="hint">Bấm 🎙 rồi nói một câu tiếng Pháp, hoặc gõ vào ô bên dưới. Ví dụ: <i>Bonjour ! Je m’appelle…</i></p>`}${G.chat.map(m=>m.role==='user'?`<div class="msg me">${esc(m.content)}</div>`:
+       `<div class="msg ai"><p>${esc(m.fr||m.content)} <button class="speak" data-say="${esc(m.fr||m.content)}" aria-label="Nghe">🔊<small>FR</small></button></p>${m.vi?`<p class="mvi">${esc(m.vi)}</p>`:''}${m.fix?`<p class="mfix">💡 ${esc(m.fix)}</p>`:''}</div>`).join('')}
+       ${G.busy?'<div class="msg ai typing">…</div>':''}</div>
+     <form class="crow" id="aForm"><input class="search" id="aIn" placeholder="Viết bằng tiếng Pháp…" autocomplete="off" aria-label="Câu của bạn" ${G.busy?'disabled':''}>
+       ${SR?`<button type="button" class="btn red mic" id="aMic" ${G.busy?'disabled':''}>🎙</button>`:''}<button class="btn" ${G.busy?'disabled':''}>Gửi</button></form>
+     <p class="hint" id="aLive" aria-live="polite">${G.err?'⚠️ '+esc(G.err):''}</p>`}`;
+    $('#aUnit').onchange=e=>{G.u=+e.target.value;G.chat=[];G.err='';speak()};
+    if($('#aNew'))$('#aNew').onclick=()=>{G.chat=[];G.err='';speak()};
+    const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;
+    stage.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say,'fr'));
+    if(!ai)return;
+    const send=async txt=>{txt=txt.trim();if(!txt||G.busy)return;G.chat.push({role:'user',content:txt});G.busy=true;G.err='';draw(ai);
+      const vocab=[...T.items,...T2.items].slice(0,60).map(x=>x.fr).join(', ');
+      const prompt=`Tu es un partenaire de conversation bienveillant pour une étudiante vietnamienne de français, niveau A2 (manuel Édito A2, Unité ${G.u+1} : ${T.name} / ${T2.name}).
+Vocabulaire de l'unité : ${vocab}.
+Règles : réponds en français simple (A2), 1 à 3 phrases courtes, pose une question pour continuer la conversation, et réutilise si possible des mots du vocabulaire. Si le dernier message de l'étudiante contient des erreurs, explique la correction en vietnamien, brièvement (une phrase, avec la phrase corrigée en français). Sinon, laisse "fix" vide.
+Conversation jusqu'ici :
+${G.chat.map(m=>(m.role==='user'?'Étudiante: ':'Toi: ')+(m.fr||m.content)).join('\n')}
+Réponds uniquement en JSON : {"fr": "ta réponse en français", "vi": "traduction vietnamienne de ta réponse", "fix": "correction en vietnamien ou chaîne vide"}`;
+      try{const r=await ai.json(prompt,{modelTier:'default',cache:false});
+        G.chat.push({role:'assistant',fr:String(r?.fr||''),vi:String(r?.vi||''),fix:String(r?.fix||'')});G.busy=false;draw(ai);say(String(r?.fr||''),'fr')}
+      catch(e){G.busy=false;G.chat.pop();G.err=e?.code==='rate_limited'?'Claude đang bận, bạn đợi một chút rồi gửi lại nhé.':e?.code==='not_granted'?'Bạn chưa cho phép trang hỏi Claude.':'Không gửi được, bạn thử lại nhé.';draw(ai);if($('#aIn'))$('#aIn').value=txt}};
+    $('#aForm').onsubmit=e=>{e.preventDefault();const v=$('#aIn').value;$('#aIn').value='';send(v)};
+    if($('#aMic'))$('#aMic').onclick=()=>{const b=$('#aMic'),live=$('#aLive');if(recog){recog.stop();return}
+      b.classList.add('on');live.textContent='Bạn nói đi…';
+      listen(t=>{live.textContent='“'+t+'”';$('#aIn').value=t},(alts,err)=>{b.classList.remove('on');
+        if(!alts||!alts.length){live.textContent='⚠️ '+micErr(err||'no-speech');return}live.textContent='';send(alts[0])})};
+  };
+  draw(undefined);
+  const ai=await getAI();if(G.mode==='speak'&&G.sub==='ai')draw(ai);
 }
 
 /* ---------- List ---------- */
