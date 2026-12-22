@@ -225,6 +225,13 @@ footer{border-top:1px solid var(--line);padding-top:16px!important}
 .face .w{text-shadow:0 1px 0 #ffffff99}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fc::before{opacity:.45}}
 :root[data-theme=dark] .fc::before{opacity:.45}
+.emo.hasimg{display:flex;flex-direction:column;align-items:center;filter:none;animation:none}
+.emo.hasimg img{width:min(92%,320px);height:150px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px #0002}
+.credit{font:500 11px Inter,sans-serif;color:#5b5f7a;margin-top:4px;text-decoration:underline}
+.qemo.hasimg img{width:72px;height:72px;object-fit:cover;border-radius:14px;vertical-align:middle;box-shadow:0 3px 10px #0002}
+.qemo2.hasimg{animation:none;filter:none}.qemo2.hasimg img{height:130px;max-width:240px;width:auto;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px #0004}
+.li span.lemo.hasimg{width:48px}.lemo.hasimg img{width:48px;height:48px;object-fit:cover;border-radius:12px}
+.fc-in{height:360px}
 /* word class + review */
 .wt{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;vertical-align:middle;margin:2px 0}
 .li span.wt,.wt{font-size:12px}span.wt.wt-n{background:#dbe6ff;color:#1f3fa8}span.wt.wt-v{background:#d6f5e3;color:#14703d}span.wt.wt-adj{background:#ffe7cc;color:#9a4a00}span.wt.wt-adv{background:#efdcff;color:#6b2fa3}.li span.lemo{font-size:28px;color:inherit}
@@ -337,7 +344,7 @@ button{position:relative;overflow:hidden}
 .tabs button[data-mode=climb]{color:var(--red)}
 
 </style>
-<footer class="wrap">Từ vựng lấy từ các trang Vocabulaire trong file Édito A2 của bạn (bài 1–12). Một từ được tính là đã thuộc khi bạn bấm "Đã thuộc", đánh dấu ✓ trong danh sách, hoặc trả lời đúng trong trắc nghiệm, ghép cặp, gõ từ và le/la. Bấm 🔊 để nghe phát âm, nếu trình duyệt có giọng tiếng Pháp.</footer>
+<footer class="wrap">Từ vựng lấy từ các trang Vocabulaire trong file Édito A2 của bạn (bài 1–12). Một từ được tính là đã thuộc khi bạn bấm "Đã thuộc", đánh dấu ✓ trong danh sách, hoặc trả lời đúng trong trắc nghiệm, ghép cặp, gõ từ và le/la. Ảnh minh hoạ lấy từ Wikipedia và Wikimedia Commons (giấy phép tự do, bấm "Nguồn ảnh" trên thẻ để xem tác giả và giấy phép); khi không tải được ảnh, trang hiện biểu tượng thay thế. Bấm 🔊 để nghe phát âm, nếu trình duyệt có giọng tiếng Pháp.</footer>
 
 <script>
 {
@@ -1244,11 +1251,13 @@ function wclass(f){
   if(/^(se |s’|s')/.test(f)||/^\S+(er|ir|re|oir)\b/.test(f))return{k:'v',t:/ /.test(f.replace(/^(se |s’|s')/,''))?'cụm động từ':'động từ'};
   return{k:'adj',t:'tính từ'};
 }
+const pic=(x,cls)=>`<span class="${cls}" data-ph="${esc(x.ph||'')}">${x.em}</span>`;
 const wtag=x=>`<span class="wt wt-${x.wc.k}">${x.wc.t}</span>`;
+const PH = [["Love at first sight", "Childbirth", "Moving (relocating)", "Single person", "Couple", "Handshake", "Child development", "Infant", "Meeting", "Hug", "Friendship", "Wedding", "Divorce", "Moving (relocating)", "House", "Falling in love", "Pregnancy", "Spouse", "Couple", "Woman", "Husband", "Best friend", "Meeting", "Family", "Job hunting", "University", "Graduation", "Internship", "Diploma", "Office", "Actor", "Singing", "Composer", "Writer", "Interpreting", "Screenwriter", "Stand-up comedy", "Musician"], ["Castle", "Monument", "Circus", "Museum", "Theatre", "Town square", "Walking", "Promenade", "Tour guide", "Art exhibition", "Play (theatre)", "Performance", "Adventure park", "Hiking", "Climbing", "Gardening", "Standup paddleboarding", "Water sports", "Cycling", "Do it yourself", "Board game", "Video game", "Painting", "Do it yourself", "Amateur", "Gardening", "Painter", "Competition"], ["Memory", "Photo album", "Forgetting", "Storytelling", "Childhood", "Recall (memory)", "Nostalgia", "Childhood", "Youth", "Vacation", "Joy", "Celebration", "Laughter", "Sadness", "Happiness", "Crying", "Noise", "Bird vocalization", "Taste", "Tasting", "Odor", "Olfaction", "Perfume", "Flavor", "Flower", "Garbage", "Fatigue", "Holding hands", "Visual perception", "Gourmet"], ["Low tide", "High tide", "Coral reef", "Coast", "Dune", "Island", "Gull", "Beach", "Port", "Sand", "Field (agriculture)", "Farm", "Meadow", "Chalet", "Lake", "Summit", "Heat wave", "Heat", "Breeze", "Sky", "Climate", "Thunderstorm", "Rain", "Sunlight", "Thermometer", "Humidity", "Drought", "Wind"], ["Apartment", "House", "Dormitory", "Dormitory", "Studio apartment", "Apartment building", "Balcony", "Laundry room", "Bedroom", "Hallway", "Kitchen", "Dining room", "Bathroom", "Living room", "Veranda", "Stairs", "Elevator", "Attic", "Cellar", "Basement", "Garden", "Storey", "Ground floor", "Old house", "New construction", "Silence", "Noise pollution", "Daylighting", "Darkness", "Vacancy", "Furniture", "Renovation", "Floor plan", "Lease", "Insurance", "Utility bill", "Renting", "Central heating", "Housekeeping", "House sharing", "Roommate", "Tenant", "Landlord", "Living alone"], ["Desk", "Couch", "Sofa bed", "Chair", "Bookcase", "Bed", "Cupboard", "Wardrobe", "Closet", "Coffee table", "Nightstand", "Stool (seat)", "Television set", "Picture frame", "Cushion", "Clock", "Watch", "Lamp", "Houseplant", "Curtain", "Duvet", "Shower", "Sink", "Oven", "Sink", "Washing machine", "Dishwasher", "Refrigerator", "Mechanical fan", "Air conditioning", "Building", "Urban park", "Shopping", "Nightlife", "Haute couture", "Market (place)", "Tranquility", "Street party"], ["Beard", "Baldness", "Dimple", "Chin", "Smile", "Old age", "Youth", "Obesity", "Bodybuilding", "Human height", "Human height", "Muscle", "Thinness", "Facial expression", "Beauty", "Self-esteem", "Typecasting (acting)", "Look-alike", "Twin", "Fashion designer", "Runway (fashion)", "Model (person)", "Clothing", "Photo shoot"], ["Kindness", "Curiosity", "Introversion", "Gentleness", "Extraversion and introversion", "Loyalty", "Honesty", "Independence", "Optimism", "Tidiness", "Prudence", "Thought", "Spontaneity", "Work ethic", "Authoritarianism", "Cruelty", "Envy", "Anxiety", "Obsessive–compulsive disorder", "Lie", "Laziness", "Pessimism", "Fear", "Narcissism", "Rudeness", "Superficiality", "Stubbornness", "Indifference", "Lynx", "Elephant", "Mule"], ["Progress", "Scientist", "Discovery (observation)", "Solar energy", "Evolution", "Manufacturing", "Innovation", "Invention", "Inventor", "Invention", "Novelty", "Technology", "Holography", "3D printing", "Artificial intelligence", "Software", "Facial recognition system", "Tablet computer", "Flying saucer", "Teleportation", "Home appliance", "Space Shuttle", "Engine", "Robot", "Car breakdown", "Machine", "Automation", "Autonomous car", "Futurism", "Smartphone", "Swiss Army knife", "Industrial robot", "Tool", "Waste"], ["Telephone call", "Electric battery", "Text messaging", "Landline", "Mobile phone", "Contact list", "Telephone", "Telephone", "Light switch", "Light switch", "Mobile phone", "Telephone call", "Computer keyboard", "USB flash drive", "Computer monitor", "Printer (computing)", "Printing", "Laptop", "Computer mouse", "Mobile app", "Internet access", "Logout", "Unsubscribe", "Online shopping", "Email", "Social media", "Website", "Download", "Videotelephony"], ["Eggplant", "Avocado", "Beetroot", "Celery", "Squash (plant)", "Endive", "Turnip", "Onion", "Leek", "Radish", "Cucumber", "Flour", "Lentil", "Chickpea", "Rice", "Salmon", "Shrimp", "Crab", "Cinnamon", "Coriander", "Ginger", "Mentha", "Turmeric", "Saffron", "Salt", "Onion", "Ice cream", "Chocolate bar", "Almond", "Raspberry", "Blackberry", "Blueberry", "Pear", "Plum", "Raisin", "Cooking", "Knife", "Cooking", "Cooling", "Washing", "Mixing (process engineering)", "Oven", "Serving size", "Pouring", "Baking", "Sautéing", "Steaming", "Boiling", "Grilling", "Frying"], ["Bistro", "Michelin Guide", "Vegetarian cuisine", "Catering", "Take-out", "Restaurant", "Ambience (restaurant)", "Menu", "Home cooking", "Tablecloth", "Gratuity", "Waiting staff", "Apron", "Lemon", "Coffee", "Chili pepper", "Porridge", "Gourmet", "Butter", "Salt", "Sugar", "Wine tasting", "Snack", "Feast", "Broth", "Mashed potato", "Ratatouille", "Sausage", "Allergy", "Gluttony", "Gourmet", "Steak", "Steak", "Steak"], ["Arm", "Brain", "Ankle", "Vertebral column", "Neck", "Thigh", "Human back", "Shoulder", "Knee", "Leg", "Foot", "Head", "Abdomen", "Yawn", "Fatigue", "Sleep deprivation", "Rest (physics)", "Breathing", "Dream", "Alarm clock", "Heart rate", "Sleep", "Waking", "Nap", "Lying (position)", "Sitting", "Standing", "Stretching", "Waking", "Pain", "Delayed onset muscle soreness", "Massage", "Suffering", "Blood pressure", "Healthy diet", "Meditation", "Physical fitness", "Massage", "Recovery (sport)", "Relaxation technique", "Relaxation (psychology)", "Sleep", "Serenity"], ["Allergy", "Anxiety", "Asthma", "Fever", "Indigestion", "Infection", "Insomnia", "Sore throat", "Migraine", "Nasal congestion", "Common cold", "Cough", "Cough", "Antibiotic", "Antiseptic", "Analgesic", "Physician", "Eye drop", "Medication", "Syrup", "Therapy", "Traffic collision", "Ambulance", "Paramedic", "Injury", "Emergency telephone number", "Police officer", "Firefighter", "Victim", "Energy drink", "Malaise", "Well-being"], ["Live television", "Documentary film", "Investigative journalism", "News report", "Online newspaper", "Journalist", "Mass media", "Streaming media", "Opinion", "Article (publishing)", "Press review", "Subscription business model", "News", "Television news", "Subscription business model", "News", "Newspaper", "Cartoonist", "Newspaper", "Magazine", "Magazine", "Online newspaper", "Newspaper", "Headline", "Television channel", "Live television", "Television show", "Television news"], ["Radio", "Audio", "Listening", "Podcast", "Radio program", "Episode", "Storytelling", "Human voice", "Broadcasting", "Communication", "Awareness", "Teaching", "Comment (computer programming)", "Smartphone", "Communication", "Fake news", "Misinformation", "Internet", "Social media", "User (computing)", "Digital detox", "Selfie", "Follower"], ["Shopping", "Money", "Spending", "Gift", "Saving", "Loan", "Waste", "Renting", "Haggling", "Sharing", "Payment", "Sales", "Luxury goods", "Color", "Free of charge", "Brand", "New product", "Secondhand good", "Price", "Sales promotion", "Clothing sizes", "Customer", "Customer", "Consumer", "Person", "User (computing)", "Salesperson", "Grocery store", "Home appliance", "Sports equipment", "Furniture", "Cosmetics", "Clothing"], ["Workshop", "Sewing", "Creativity", "Interior design", "Mechanics", "Flat-pack furniture", "Knitting", "Tutorial", "Ladder", "Tool", "Sander", "Saw", "Lawn mower", "Wood", "Cardboard", "Cotton", "Leather", "Iron", "Wool", "Paper", "Plastic", "Textile", "Glass", "Wear", "Breakage", "Spare part", "Car breakdown", "Spare part", "Sanding", "Repair", "Technician"], ["Hostel", "Camping", "Homestay", "Hotel", "Hotel", "Road trip", "Cruise ship", "Departure (travel)", "Airport terminal", "Tourist destination", "Road sign", "Circumnavigation", "Map", "Tourism", "Airport", "Landing", "Takeoff", "Baggage", "Ticket (admission)", "Airline", "Airliner", "Hotel room", "Hotel room", "All-inclusive resort", "Half board", "Full board", "Breakfast", "Meal"], ["Audio guide", "Brochure", "Tour bus service", "Excursion", "Tour guide", "History", "Tourist information", "Tourist information", "Guided tour", "Waterfall", "Cliff", "Fountain", "Cave", "Bridge", "Ruins", "Volcano", "Local tourism", "Slow travel", "Sustainable tourism", "Guessing"], ["Primary school", "Middle school", "High school", "University", "Gap year", "Master's degree", "Student", "Dropping out", "Freshman", "Law school", "Literature", "Apprenticeship", "Grading in education", "Latin honors", "Grading in education", "Test (assessment)", "Academic failure", "Grade retention", "Graduation", "Baccalauréat", "Bachelor's degree", "Master's degree", "Learning", "Lecture", "Teacher", "Course (education)", "Classroom", "Pupil", "Student", "Teacher"], ["Beauty salon", "Wellness (alternative medicine)", "Communication", "Training", "Computer science", "Management", "Cleaning", "Digital technology", "Restaurant", "Janitor", "Business executive", "Hairdresser", "Cosmetology", "Trainer", "Engineer", "Massage", "Secretary", "Tattoo artist", "Workplace", "Coworking", "Telecommuting", "Employment", "Employment", "Employment", "Company", "Working time", "Office supplies", "Price", "Teamwork", "Self-employment", "Hobby", "Job interview", "Skill", "Résumé", "Job interview", "Experience", "Job fair", "Career", "Job hunting", "Recruitment"], ["Archipelago", "Desert", "Tropical rainforest", "Lagoon", "Natural environment", "Nature", "Ocean", "National park", "Earth", "River", "Nature reserve", "Biodiversity", "Ecology", "Sustainability", "Endangered species", "Demonstration (political)", "Conservation (ethic)", "Environmental protection", "Recycling", "Earth", "Waste sorting", "Upcycling", "Climate change", "Waste", "Deforestation", "Extinction", "Endangered species", "Food waste", "Pesticide", "Plastic", "Pollution", "Waste container", "Recycling", "Overexploitation"], ["Cat", "Horse", "Goat", "Dog", "Rabbit", "Sheep", "Fish", "Cattle", "Bee", "Spider", "Chameleon", "Snail", "Dragonfly", "Snake", "Turtle", "Dolphin", "Hippopotamus", "Leopard", "Rat", "Monkey", "Tiger", "Eagle", "Duck", "Domestic canary", "Owl", "Rooster", "Chicken", "Chicken", "Rabbit", "Tortoise"]];
 const ALL = [];
 const TOPICS = RAW.map(([name,txt],ti)=>{
   const items = txt.trim().split('\n').map(l=>{const i=l.lastIndexOf(' = ');const fr=l.slice(0,i).trim(), vi=l.slice(i+3).trim();return {fr,vi,t:ti,id:ti+':'+fr};});
-  items.forEach((x,i)=>{x.em=(EMO[ti]||[])[i]||'';x.wc=wclass(x.fr);ALL.push(x)});
+  items.forEach((x,i)=>{x.em=(EMO[ti]||[])[i]||'';x.wc=wclass(x.fr);x.ph=(PH[ti]||[])[i]||'';ALL.push(x)});
   return {name,items};
 });
 
@@ -1429,7 +1438,7 @@ function flash(){
   stage.innerHTML=`<div class="top"><div><h2>Thẻ ghi nhớ</h2><p class="hint">Chạm vào thẻ để lật. Phím cách: lật · → : đã thuộc · ← : chưa thuộc</p></div><div class="score">${G.i+1} / ${G.deck.length}</div></div>
   ${dirChips()}
   <div class="bar"><i style="width:${G.i/G.deck.length*100}%"></i></div>
-  <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="emo">${c.em}</div><div class="w">${esc(front)}</div><div class="fwt">${wtag(c)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="emo">${c.em}</div><div class="w">${esc(back)}</div></div></div></div></div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="face front"><div><div class="emo" data-ph="${esc(c.ph)}" data-credit="1">${c.em}</div><div class="w">${esc(front)}</div><div class="fwt">${wtag(c)}</div><small>${esc(TOPICS[c.t].name)}</small></div></div><div class="face back"><div><div class="emo" data-ph="${esc(c.ph)}" data-credit="1">${c.em}</div><div class="w">${esc(back)}</div></div></div></div></div>
   <div class="row">${spk(c.fr)}${spk(c.vi,'vi')}<button class="btn ghost" id="no">Chưa thuộc</button><button class="btn" id="yes">Đã thuộc ✓</button></div>`;
   bindDir();
   const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
@@ -1448,7 +1457,7 @@ function quiz(){
   const opts=shuf([c,...distract(c,3,x=>fv?x.vi:x.fr)]);
   stage.innerHTML=`<div class="top"><div><h2>Trắc nghiệm</h2><p class="hint">Chọn nghĩa đúng. 10 câu mỗi lượt.</p></div><div class="score">Điểm: ${G.score}</div></div>
   ${dirChips()}<div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="q"><span class="qemo">${c.em}</span>${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):spk(c.vi,'vi')}</div><div class="qwt">${wtag(c)}</div>
+  <div class="q">${pic(c,'qemo')}${esc(fv?c.fr:c.vi)} ${fv?spk(c.fr):spk(c.vi,'vi')}</div><div class="qwt">${wtag(c)}</div>
   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(fv?o.vi:o.fr)}</button>`).join('')}</div>`;
   bindDir();
   if(fv)say(c.fr);
@@ -1491,7 +1500,7 @@ function typing(){
   const core=strip(c.fr.split(/\s*(?:=|,)\s*/)[0]);
   stage.innerHTML=`<div class="top"><div><h2>Gõ từ</h2><p class="hint">Đọc nghĩa tiếng Việt, gõ từ tiếng Pháp. Không cần gõ le/la, thiếu dấu vẫn tính đúng.</p></div><div class="score">Điểm: ${G.score}</div></div>
   <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="q"><span class="qemo">${c.em}</span>${esc(c.vi)}</div><div class="qwt">${wtag(c)}</div>
+  <div class="q">${pic(c,'qemo')}${esc(c.vi)}</div><div class="qwt">${wtag(c)}</div>
   <form id="tf" class="tin"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Pháp…" aria-label="Câu trả lời"><button class="btn">Kiểm tra</button><button type="button" class="btn ghost" id="hb">Gợi ý</button></form>
   <div class="acc">${'é è ê à â ç ô î ù û ë ï œ ’'.split(' ').map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('')}</div>
   <div id="fb"></div>`;
@@ -1523,7 +1532,7 @@ function gender(){
   if(!o){endScreen(G.score,G.qs.length,G.missed,()=>{G={};gender()});return}
   stage.innerHTML=`<div class="top"><div><h2>Le ou la ?</h2><p class="hint">Danh từ này giống đực (le) hay giống cái (la)? Phím ← le · → la</p></div><div class="score">Điểm: ${G.score} · chuỗi ${G.streak}🔥</div></div>
   <div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
-  <div class="gw"><span class="qemo">${o.x.em}</span>${esc(o.g.w)}</div><div class="gv">${esc(o.x.vi)}</div>
+  <div class="gw">${pic(o.x,'qemo')}${esc(o.g.w)}</div><div class="gv">${esc(o.x.vi)}</div>
   <div class="gbtn"><button class="m" data-g="m">le</button><button class="f" data-g="f">la</button></div><div id="fb"></div>`;
   stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answerG(b.dataset.g));
 }
@@ -1633,7 +1642,7 @@ function climb(){
    <div class="qcard"><small>${q.label} · câu ${G.step+1}/${STEPS}</small>
     ${q.listen?`<div class="qprompt"><button class="bigspeak" id="replay" aria-label="Nghe lại">🔊</button></div>`:
       q.cloze?`<div class="qprompt cz">${esc(q.prompt).replace('___','<span class="gap">?</span>')}</div>`:
-      `${q.word&&q.word.em?`<div class="qemo2">${q.word.em}</div>`:''}<div class="qprompt">${esc(q.prompt)}</div>${q.word?`<div class="qwt">${wtag(q.word)}</div>`:''}${q.sub?`<div class="qsub">${esc(q.sub)}</div>`:''}`}
+      `${q.word&&q.word.em?`<div class="qemo2" data-ph="${esc(q.word.ph)}">${q.word.em}</div>`:''}<div class="qprompt">${esc(q.prompt)}</div>${q.word?`<div class="qwt">${wtag(q.word)}</div>`:''}${q.sub?`<div class="qsub">${esc(q.sub)}</div>`:''}`}
    </div>
    <div class="copts ${q.opts.length===2?'two':''}">${q.opts.map((o,i)=>`<button class="copt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   if(q.listen){say(q.speak);$('#replay').onclick=()=>say(q.speak)}
@@ -1669,7 +1678,7 @@ function list(){
   <div class="lst" id="lst"></div>`;
   $('#wf').onclick=e=>{const b=e.target.closest('[data-wf]');if(!b)return;G.wf=b.dataset.wf;$('#wf').querySelectorAll('[data-wf]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
   const draw=()=>{const q=norm($('#q').value);const p=pool().filter(x=>(!G.wf||x.wc.k===G.wf)&&(!q||norm(x.fr).includes(q)||norm(x.vi).includes(q)));
-    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><span class="lemo" aria-hidden="true">${x.em}</span><div><b>${esc(x.fr)}</b>${wtag(x)}<span>${esc(x.vi)}</span></div>${spk(x.fr)}${spk(x.vi,'vi')}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
+    $('#lst').innerHTML=p.map(x=>`<div class="li ${store.known[x.id]?'known':''}"><button class="tick" data-id="${esc(x.id)}" aria-label="Đánh dấu đã thuộc">✓</button><span class="lemo" aria-hidden="true" data-ph="${esc(x.ph)}">${x.em}</span><div><b>${esc(x.fr)}</b>${wtag(x)}<span>${esc(x.vi)}</span></div>${spk(x.fr)}${spk(x.vi,'vi')}</div>`).join('')||'<p class="hint">Không tìm thấy từ nào.</p>'};
   $('#q').oninput=draw;draw();
   $('#lst').onclick=e=>{const t=e.target.closest('.tick');if(!t)return;const id=t.dataset.id;if(store.known[id])delete store.known[id];else store.known[id]=1;save();t.parentElement.classList.toggle('known');stats()};
 }
@@ -1702,6 +1711,31 @@ addEventListener('keydown',e=>{
  const snowRO=new ResizeObserver(size);snowRO.observe(hd);size();
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else{fl.forEach(f=>{});cx.fillStyle='#fff';fl.forEach(f=>{cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})}
  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)draw()});}
+
+
+/* ---------- real photos from Wikipedia / Wikimedia Commons (loaded in the browser) ---------- */
+let photosOff=false,imgCache={};try{imgCache=JSON.parse(localStorage.getItem('editoImg')||'{}')}catch(e){}
+const saveImg=()=>{try{localStorage.setItem('editoImg',JSON.stringify(imgCache))}catch(e){}};
+const inflight={};let active=0;const queue=[];
+function getPhoto(t){if(t in imgCache)return Promise.resolve(imgCache[t]);if(inflight[t])return inflight[t];
+  return inflight[t]=new Promise(res=>{queue.push(async()=>{active++;let v=0;
+    try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.replace(/ /g,'_')));
+      if(r.ok){const d=await r.json(),src=d.thumbnail&&d.thumbnail.source||'';
+        if(/\/wikipedia\/commons\//.test(src)){const f=decodeURIComponent(((d.originalimage&&d.originalimage.source)||src).split('/').pop().replace(/^\d+px-/,''));
+          v=[src.replace(/\/\d+px-/,'/500px-'),'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f)]}
+        imgCache[t]=v;saveImg()}
+    }catch(e){photosOff=true}
+    active--;res(v);pump()});pump()})}
+function pump(){while(active<4&&queue.length)queue.shift()()}
+function hydrate(root){if(photosOff)return;
+  root.querySelectorAll('[data-ph]:not([data-done])').forEach(el=>{el.dataset.done=1;if(!el.dataset.ph)return;if(el.classList.contains('lemo'))lazyIO.observe(el);else loadPhoto(el)})}
+const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazyIO.unobserve(e.target);loadPhoto(e.target)}}),{rootMargin:'200px'});
+function loadPhoto(el){if(photosOff)return;const t=el.dataset.ph;{
+    getPhoto(t).then(v=>{if(!v||!el.isConnected)return;const im=new Image();im.alt='';im.referrerPolicy='no-referrer';
+      im.onload=()=>{el.classList.add('hasimg');el.innerHTML='';el.appendChild(im);
+        if(el.dataset.credit){const a=document.createElement('a');a.href=v[1];a.target='_blank';a.rel='noopener';a.className='credit';a.textContent='Nguồn ảnh';a.onclick=e=>e.stopPropagation();el.appendChild(a)}};
+      im.onerror=()=>{};im.src=v[0]})}}
+const photoIO=new MutationObserver(()=>hydrate(stage));photoIO.observe(stage,{childList:true,subtree:true});
 
 /* tap feedback: ripple on every button, highlight the answer just chosen */
 addEventListener('pointerdown',e=>{
