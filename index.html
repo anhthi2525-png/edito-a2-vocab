@@ -309,6 +309,10 @@ button{position:relative;overflow:hidden}
 .fx b{position:absolute;font:800 22px Sora,sans-serif;color:#2fb36b;white-space:nowrap;transform:translate(-50%,-50%);animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
 @keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
 .stage.oops{animation:sh .3s}
+.fx .sob{position:absolute;font-size:64px;line-height:1;transform:translate(-50%,-50%);animation:sob 1.5s ease-out forwards;filter:drop-shadow(0 6px 10px #0003)}
+@keyframes sob{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-90%) scale(1.15);opacity:1}25%,45%,65%{transform:translate(-50%,-90%) scale(1) rotate(-8deg)}35%,55%{transform:translate(-50%,-90%) scale(1) rotate(8deg)}80%{opacity:1}100%{transform:translate(-50%,-150%) scale(.9);opacity:0}}
+.fx .tear{position:absolute;font-size:18px;opacity:0;animation:tear 1s ease-in forwards}
+@keyframes tear{0%{opacity:0;transform:translateY(-20px)}20%{opacity:1}100%{opacity:0;transform:translateY(60px)}}
 .tabs button{position:relative}
 .tabs button::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:3px;border-radius:3px;background:var(--red);transform:scaleX(0);transition:transform .25s}
 .tabs button[aria-selected=true]::after{transform:scaleX(1)}
@@ -1946,15 +1950,24 @@ function burst(el,label){
   document.body.appendChild(fx);setTimeout(()=>fx.remove(),1100);
 }
 const goodSel='.opt.good,.copt.good,.tile.done,.fb.good';
-new MutationObserver(ms=>{if(Date.now()-lastAct>1500||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const badSel='.opt.bad,.copt.bad,.tile.bad,.fb.bad,.tgap.no';let lastCry=0,lastTgt=null;
+addEventListener('pointerdown',e=>lastTgt=e.target,true);addEventListener('keydown',e=>lastTgt=e.target,true);
+function cry(el){if(Date.now()-lastCry<700)return;lastCry=Date.now();
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,fx=document.createElement('div');fx.className='fx';
+  fx.innerHTML=`<span class="sob" style="left:${x}px;top:${y}px">😭</span>`+Array.from({length:6},(_,i)=>`<span class="tear" style="left:${x+(i%2?18:-18)+(Math.random()*10-5)}px;top:${y-6}px;animation-delay:${(i*0.12).toFixed(2)}s">💧</span>`).join('');
+  document.body.appendChild(fx);setTimeout(()=>fx.remove(),1700)}
+new MutationObserver(ms=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const fresh=Date.now()-lastAct<1500;
   const seen=new Set();
   for(const m of ms){
     const els=m.type==='attributes'?[m.target]:[...m.addedNodes].flatMap(n=>n.nodeType===1?[n,...n.querySelectorAll(goodSel)]:[]);
-    for(const el of els){if(seen.has(el)||!el.matches?.(goodSel))continue;seen.add(el);
+    for(const el of els){if(!fresh||seen.has(el)||!el.matches?.(goodSel))continue;seen.add(el);
       if(el.matches('.fb.good,.tile.done')&&!el.matches('.tile'))continue;
       const picked=el.matches('.tile')||document.querySelector('.opt.bad,.copt.bad')==null;
       if(picked){burst(el,state.mode==='climb'?'+1 bậc':'Đúng!');lastAct=0}}
     if(m.type==='attributes'&&m.target.matches?.('.opt.bad,.copt.bad')){stage.classList.remove('oops');void stage.offsetWidth;stage.classList.add('oops')}
+    if(!(lastTgt&&lastTgt.closest&&lastTgt.closest('#cprev,#cnext,[data-mode],.cp'))){
+      const bads=m.type==='attributes'?[m.target]:[...m.addedNodes].flatMap(n=>n.nodeType===1?[n,...n.querySelectorAll(badSel)]:[]);
+      const b=bads.find(e=>e.matches&&e.matches(badSel));if(b)cry(b)}
   }}).observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 
 addEventListener('claude:export',e=>e.detail.setRows('#stage',ALL.map(x=>({'Chủ đề':TOPICS[x.t].name,'Tiếng Pháp':x.fr,'Tiếng Việt':x.vi,'Đã thuộc':store.known[x.id]?'có':''}))));
