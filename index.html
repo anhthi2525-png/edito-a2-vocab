@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đường lên đỉnh Édito A2</title>
-<meta name="claude:search" content="Trang ôn từ vựng tiếng Pháp theo giáo trình Édito A2, thiết kế như một hành trình leo núi: 24 chủ đề của 12 bài là 24 trạm trên đường mòn lên đỉnh. Người học chọn trạm trên bản đồ núi rồi chơi thẻ ghi nhớ, trắc nghiệm, ghép cặp, gõ từ, đoán le/la và điền vào câu; mỗi từ thuộc làm người leo núi lên cao hơn và thuộc 80% một trạm thì cắm cờ.">
+<meta name="claude:search" content="Trang ôn từ vựng tiếng Pháp theo giáo trình Édito A2, thiết kế như một hành trình leo núi: 24 chủ đề của 12 bài là 24 trạm trên đường mòn lên đỉnh. Người học chọn trạm trên bản đồ núi rồi chơi thẻ ghi nhớ, trắc nghiệm, ghép cặp, gõ từ, đoán le/la và điền vào câu; mỗi từ thuộc làm người leo núi lên cao hơn và thuộc 80% một trạm thì cắm cờ. Giao diện tự đổi theo ngày: Tết từ tháng 1 đến rằm tháng Giêng, rồi xuân, hạ, thu, đông.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -53,18 +53,55 @@ header p{margin:6px 0 0;max-width:56ch;opacity:.85}
 .gain{color:var(--trail);font-weight:700}
 #mtn .bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
 </style>
+<script>
+/* ---------- theme by date: Tết from 1 January to the 15th lunar day, then the four seasons ---------- */
+const SEASON={pick:'auto',
+ // first day of the lunar year in Vietnam (month-day)
+ TET:{2026:'2-17',2027:'2-6',2028:'1-26',2029:'2-13',2030:'2-2',2031:'1-23',2032:'2-11',2033:'1-31',2034:'2-19',2035:'2-8',2036:'1-28',2037:'2-15',2038:'2-4',2039:'1-24',2040:'2-12',2041:'2-1',2042:'1-22',2043:'2-10',2044:'1-30',2045:'2-17'},
+ tetOf(y){const [m,d]=(this.TET[y]||'2-5').split('-');return new Date(y,m-1,+d)},
+ byDate(n=new Date()){const y=n.getFullYear(),m=n.getMonth()+1,t=this.tetOf(y);
+  if(n<new Date(y,t.getMonth(),t.getDate()+15))return 'tet';
+  return m<=4?'xuan':m<=7?'ha':m<=10?'thu':m===12&&this.noel?'noel':'dong'},
+ get now(){return this.pick==='auto'?this.byDate():this.pick},
+ label(s){if(s!=='tet')return {xuan:'Mùa xuân · Le printemps',ha:'Mùa hạ · L’été',thu:'Mùa thu · L’automne',dong:'Mùa đông · L’hiver',noel:'Giáng sinh · Noël'}[s];
+  const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let y=n.getFullYear(),t=this.tetOf(y);
+  if(d0>=new Date(y,t.getMonth(),t.getDate()+15))t=this.tetOf(++y);
+  const name=['Canh','Tân','Nhâm','Quý','Giáp','Ất','Bính','Đinh','Mậu','Kỷ'][y%10]+' '+['Thân','Dậu','Tuất','Hợi','Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi'][y%12],left=Math.round((t-d0)/864e5);
+  return left>0?`Đón Tết ${name} · còn ${left} ngày`:`Chúc mừng năm mới ${name}`}};
+SEASON.noel=true;
+document.documentElement.dataset.season=SEASON.now;
+</script>
+<style>
+/* ---------- seasons ---------- */
+.sline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.sline .badge{margin:0;display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:999px;font-weight:600;font-size:14px;background:light-dark(#ffffffc4,#ffffff24);border:1px solid light-dark(#fff,#ffffff40)}
+.sline select{min-height:36px;padding:4px 10px;border-radius:999px;font-size:14px;background:var(--card);border-color:transparent;color:var(--ink)}
+.sline select option{background:var(--card);color:var(--ink)}
+@media(pointer:coarse){.sline select{min-height:44px;font-size:16px}}
+[data-season=tet] .sline .badge{background:#c8202f;border-color:#ffd35c;color:#fff3cf}
+#fall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#hang{position:absolute;top:0;right:0;width:clamp(120px,25vw,330px);height:auto;pointer-events:none;z-index:1}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.sbob{animation:sbob 4s ease-in-out infinite}@keyframes sbob{50%{transform:translateY(-4px)}}
+header .stats>div{background:color-mix(in srgb,var(--card) 90%,transparent);opacity:1}
+:root{--ground:var(--snow);--sun:light-dark(#fff3c4,#f2f4ff)}
+[data-season=tet]{--sky1:light-dark(#ffbfa3,#3a0a20);--sky2:light-dark(#fff1d6,#7d2836);--far:light-dark(#f3b99f,#5c1c34);--rock:light-dark(#e3ecc0,#a9b98c);--rock2:light-dark(#94b87b,#4c6b52);--ground:light-dark(#9cc779,#3d6b48);--sun:light-dark(#ffdf7a,#ffe9b0)}
+[data-season=xuan]{--sky1:light-dark(#a9dcf5,#10243f);--sky2:light-dark(#fdeaf2,#3b3a63);--far:light-dark(#c3dfc0,#2b4a55);--rock:light-dark(#dcefc0,#9dbb8f);--rock2:light-dark(#86bd77,#436a55);--ground:light-dark(#93d07c,#35694a)}
+[data-season=ha]{--sky1:light-dark(#5cbcf0,#06203f);--sky2:light-dark(#d9f4fc,#17506b);--far:light-dark(#8fcbb0,#1d4a50);--rock:light-dark(#c4e196,#86ab74);--rock2:light-dark(#5da45a,#2f5f46);--ground:light-dark(#67b956,#2a6340);--sun:light-dark(#ffd84a,#fff0b8)}
+[data-season=thu]{--sky1:light-dark(#f5c48c,#26142e);--sky2:light-dark(#fdf1dc,#6b3a3a);--far:light-dark(#e3b48c,#4b2a3a);--rock:light-dark(#f2d79a,#b9925f);--rock2:light-dark(#c08345,#6a4636);--ground:light-dark(#d99c50,#7a4c2c);--sun:light-dark(#ff9d5c,#ffd9a0)}
+</style>
 <header>
- <canvas id="snow" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="hrow">
-   <div><span class="badge">❄ Édition de Noël</span><h1>Đường lên đỉnh Édito A2</h1>
+   <div><div class="sline"><span class="badge" id="sBadge"></span><select id="sSel" aria-label="Giao diện theo mùa"></select></div><h1>Đường lên đỉnh Édito A2</h1>
    <p>24 chủ đề của 12 bài là 24 trạm trên đường leo núi. Mỗi từ bạn thuộc đưa bạn lên cao hơn. Thuộc 80% một trạm để cắm cờ.</p></div>
    <div class="stats"><div class="alt"><strong id="sAlt">0 m</strong>độ cao / 4 806 m</div><div><strong id="sFlags">0/24</strong>trạm đã cắm cờ</div><div><strong id="sBest">0</strong>kỷ lục leo núi</div></div>
   </div>
   <div class="mapwrap" id="mapwrap"><svg id="mtn" viewBox="0 0 1000 600" role="group" aria-label="Bản đồ đường lên đỉnh núi, mỗi trạm là một chủ đề">
    <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rock)"/><stop offset="1" style="stop-color:var(--rock2)"/></linearGradient></defs>
    <g id="stars"></g>
-   <circle class="sun" cx="880" cy="90" r="38" style="fill:light-dark(#fff3c4,#f2f4ff)" opacity=".9"/>
+   <circle class="sun" cx="880" cy="90" r="38" style="fill:var(--sun)" opacity=".9"/>
    <g id="clouds"><g class="cloud" style="animation-duration:70s;animation-delay:-10s"><g transform="translate(150,110) scale(1)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g><g class="cloud" style="animation-duration:90s;animation-delay:-40s"><g transform="translate(600,60) scale(0.7)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g><g class="cloud" style="animation-duration:60s;animation-delay:-25s"><g transform="translate(380,180) scale(0.55)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g></g>
    <polygon points="0,600 0,330 120,250 230,340 330,230 420,330 470,300 520,600" style="fill:var(--far)" opacity=".7"/>
    <polygon points="560,600 700,300 760,350 840,220 930,320 1000,280 1000,600" style="fill:var(--far)" opacity=".7"/>
@@ -72,7 +109,7 @@ header p{margin:6px 0 0;max-width:56ch;opacity:.85}
    <g style="fill:light-dark(#9fb2ca,#5a6c94)" opacity=".22"><polygon points="540,60 520,140 548,110 560,170 575,95"/><polygon points="300,330 262,410 300,380 318,450 335,370"/><polygon points="760,360 735,430 770,400 790,470 800,390"/><polygon points="430,230 405,290 440,262 455,320"/><polygon points="660,240 645,300 675,275 690,330"/></g>
    <polygon points="540,60 431,178 470,170 495,195 525,165 560,190 590,165 625,180 637,179" style="fill:var(--snow)"/>
    <polygon points="540,60 637,179 625,180 590,165 560,190 560,90" style="fill:light-dark(#dce6f2,#b9c5ea)"/>
-   <path d="M0,600 L0,572 Q120,556 250,570 T500,566 T750,562 T1000,570 L1000,600 Z" style="fill:var(--snow)"/>
+   <path d="M0,600 L0,572 Q120,556 250,570 T500,566 T750,562 T1000,570 L1000,600 Z" style="fill:var(--ground)"/>
    <g id="pines"></g>
    <g id="xmas"></g>
    <path id="trailBg" fill="none" style="stroke:light-dark(#7d93b2,#c9d3f5aa)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -186,7 +223,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 30px}
 
 
 /* ---------- winter / polish ---------- */
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 header .wrap{position:relative;z-index:2}
 .badge{display:inline-block;font:600 13px Inter,sans-serif;padding:5px 12px;border-radius:999px;background:light-dark(#ffffffaa,#ffffff1f);border:1px solid light-dark(#ffffff,#ffffff33);margin-bottom:10px;backdrop-filter:blur(6px)}
 .stats>div{background:light-dark(#ffffff99,#ffffff14);border:1px solid light-dark(#ffffffcc,#ffffff26);backdrop-filter:blur(8px);padding:10px 16px;border-radius:16px;min-width:120px}
@@ -1384,6 +1420,7 @@ const knownN=()=>ALL.filter(x=>store.known[x.id]).length;
 const alt=n=>Math.round(n/ALL.length*PEAK);
 const fmt=n=>n.toLocaleString('vi-VN');
 
+const HAT=()=>['tet','ha'].includes(SEASON.now)?'<path d="M-7,-38 L3,-49 L13,-38z" fill="#f3dca2" stroke="#b98a45"/>':'<path d="M-3,-39 a6,6 0 0 1 12,0 z" fill="#1f3fa8"/>';
 function drawMap(){
   const cur=state.topic==='all'?-1:+state.topic, C=2*Math.PI*17;
   $('#camps').innerHTML=CAMPS.map((c,i)=>{const p=pct(i),won=p>=FLAG,sel=i===cur;
@@ -1409,7 +1446,7 @@ function drawMap(){
     <rect x="-9" y="-30" width="8" height="15" rx="3" fill="#ffb020"/>
     <rect x="-3" y="-31" width="11" height="18" rx="4" fill="#e5383b"/>
     <line x1="0" y1="-14" x2="-3" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="-14" x2="8" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="3" cy="-37" r="6" fill="#ffd2a8"/><path d="M-3,-39 a6,6 0 0 1 12,0 z" fill="#1f3fa8"/></g></g>`;
+    <circle cx="3" cy="-37" r="6" fill="#ffd2a8"/>${HAT()}</g></g>`;
 }
 function campPanel(){
   const cur=state.topic==='all'?-1:+state.topic;
@@ -2015,16 +2052,72 @@ addEventListener('keydown',e=>{
 
 
 
-/* ---------- snowfall ---------- */
-{const cv=$('#snow'),cx=cv.getContext('2d'),hd=cv.parentElement;let W=0,H=0,fl=[],raf=0;
- const size=()=>{const r=devicePixelRatio||1;W=hd.clientWidth;H=hd.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
-   const n=Math.round(Math.min(140,W*H/9000));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.6+.3,w:Math.random()*Math.PI*2}))};
- const draw=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.9)';cx.beginPath();
-   for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,7)}
-   cx.fill();raf=requestAnimationFrame(draw)};
- const snowRO=new ResizeObserver(size);snowRO.observe(hd);size();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else{fl.forEach(f=>{});cx.fillStyle='#fff';fl.forEach(f=>{cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})}
- document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)draw()});}
+const XMAS=$('#xmas').innerHTML,BULBS=$('#lights').innerHTML,PINES=$('#pines').innerHTML;
+function seasonScene(s){
+ const snowy=s==='dong'||s==='noel';let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ const COL={tet:['#ffc928','#f58fb0','#4f9a55'],xuan:['#f9a9c6','#fdd3e1','#6dbb62'],ha:['#2f9b55','#4fb865','#23824a'],thu:['#e2662c','#f0a030','#c23b2a']}[s];
+ const tree=(x,y,h,c)=>`<path d="M${x},${y}v${-h*.55}" stroke="#7a4a2c" stroke-width="${h*.12}"/><circle cx="${x}" cy="${y-h*.72}" r="${h*.34}" fill="${c}"/><circle cx="${x-h*.1}" cy="${y-h*.8}" r="${h*.14}" fill="#fff" opacity=".25"/>`;
+ $('#pines').innerHTML=snowy?PINES:Array.from({length:30},(_,i)=>tree((rnd()*1000)|0,562+((rnd()*38)|0),20+((rnd()*18)|0),COL[i%3])).join('');
+ const lamps=(step,f)=>{let o='';for(let l=20,i=0;l<TL-20;l+=step,i++){const p=trailBg.getPointAtLength(l);o+=f(p.x|0,p.y|0,i)}return o};
+ $('#lights').innerHTML=s==='noel'?BULBS:s==='tet'?lamps(58,(x,y)=>lantern(x,y+11,.3)):s==='xuan'?lamps(46,(x,y,i)=>blossom(x,y+(i%2?11:-9),5,['#f58fb0','#ffffff','#ffd23f'][i%3],'#e8752a')):s==='thu'?lamps(52,(x,y,i)=>leafS(x,y+9,.4,i*67,COL[i%3])):s==='ha'?lamps(60,(x,y,i)=>blossom(x,y+9,5,'#ffd23f','#7a4a1c')):'';
+ if(s==='noel'){$('#xmas').innerHTML=XMAS;return}
+ const roof=snowy?'<polygon points="890,561 924,528 958,561 950,563 924,538 898,563" style="fill:var(--snow)"/>':'';
+ const house=`<g class="chalet"><polygon points="900,556 948,556 948,596 900,596" fill="#8a5a3b"/><polygon points="892,560 924,530 956,560" fill="${s==='tet'?'#b3262f':'#5b3a26'}"/>${roof}<rect x="909" y="568" width="12" height="11" fill="#ffd66b" class="win"/><rect x="929" y="573" width="11" height="23" fill="#5b3a26"/>${s==='tet'?'<rect x="924" y="571" width="4" height="22" fill="#e5383b"/><rect x="941" y="571" width="4" height="22" fill="#e5383b"/>'+lantern(902,574,.38):''}${snowy?'<rect x="936" y="534" width="7" height="14" fill="#5b3a26"/><circle class="smoke" cx="940" cy="526" r="5"/><circle class="smoke" cx="944" cy="514" r="7" style="animation-delay:-1s"/>':''}</g>`;
+ const spots=[[61,508],[38,520],[84,520],[24,538],[50,534],[74,536],[98,538],[36,552],[88,552],[62,550]];
+ const big=c=>`<path d="M61,600 C60,580 62,566 61,540 M61,572 L38,546 M61,566 L86,542" fill="none" stroke="#6b4226" stroke-width="7" stroke-linecap="round"/>${spots.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c[i%c.length]}"/>`).join('')}`;
+ const red=(x,y)=>`<g class="sway"><path d="M${x},${y-8}v8" stroke="#8a4a1c"/><rect x="${x-4}" y="${y}" width="8" height="13" rx="1" fill="#d9232e"/><circle cx="${x}" cy="${y+6}" r="2.200" fill="#ffcf4a"/></g>`;
+ const chung=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-11" y="-20" width="22" height="20" rx="2" fill="#3f8a45"/><path d="M-4,-20V0M4,-20V0M-11,-13H11M-11,-6H11" stroke="#e9d9a0" stroke-width="1.500"/></g>`;
+ const stem=(x,y,f)=>`<path d="M${x},${y}v-20" stroke="#3c8a45" stroke-width="2.500"/>${f}`;
+ $('#xmas').innerHTML=house+({
+  tet:()=>big(['#7db45a','#8fc065'])+spots.flatMap(([x,y],i)=>[blossom(x-7,y-4,9,'#ffc928'),blossom(x+8,y+5,8,i%2?'#ffe27a':'#ffc928')]).join('')+red(40,560)+red(84,562)+red(62,564)+chung(868,597)+chung(884,600),
+  xuan:()=>big(['#f9a9c6','#fdd3e1','#f7bcd2'])+spots.map(([x,y])=>blossom(x+5,y-3,7,'#fff0f5','#d6457a')).join('')+[856,868,880,966,978].map((x,i)=>stem(x,599,`<path d="M${x-5},580 v-9 l3,4 l2,-5 l2,5 l3,-4 v9 q-5,6 -10,0z" fill="${['#e5383b','#ffc928','#f58fb0'][i%3]}"/>`)).join(''),
+  ha:()=>big(['#2f9b55','#4fb865','#23824a'])+[852,868,884,968,984].map((x,i)=>stem(x,599,blossom(x,574-i%2*6,11,'#ffc928','#6b3f1c'))).join(''),
+  thu:()=>big(['#e2662c','#f0a030','#c23b2a'])+[[860,594,11],[880,597,8],[972,595,10]].map(([x,y,q])=>`<g transform="translate(${x},${y})"><ellipse rx="${q}" ry="${q*.78}" fill="#ee7a22"/><ellipse rx="${q*.45}" ry="${q*.78}" fill="#ff9a3d"/><path d="M0,${-q*.7}q1,-5 4,-6" stroke="#3c7a3c" stroke-width="2.500" fill="none"/></g>`).join(''),
+  dong:()=>`<g><rect x="56" y="586" width="10" height="14" fill="#6b4226"/><polygon points="61,495 26,555 96,555" style="fill:var(--pine)"/><polygon points="61,515 18,580 104,580" style="fill:var(--pine)"/><polygon points="61,540 12,596 110,596" style="fill:var(--pine)"/><path d="M61,495 L46,521 Q61,514 76,521z M34,556 Q61,540 88,556 L80,542 Q61,532 42,542z" style="fill:var(--snow)"/></g><g transform="translate(866,598)"><circle cy="-10" r="12" fill="#fff" stroke="#b9cbe0"/><circle cy="-28" r="8" fill="#fff" stroke="#b9cbe0"/><path d="M0,-28l10,2l-10,2z" fill="#ff7a3d"/><circle cx="-3" cy="-31" r="1.200"/><circle cx="3" cy="-31" r="1.200"/><path d="M-8,-21H8" stroke="#e5383b" stroke-width="4" stroke-linecap="round"/></g>`}[s])();
+}
+
+/* ---------- seasons: shared drawings, falling petals / leaves / snow, picker ---------- */
+const blossom=(x,y,r,c,c2='#e8752a')=>`<g transform="translate(${x},${y}) rotate(${(x*7+y*3)%72|0})">${[0,72,144,216,288].map(a=>`<circle cx="0" cy="${-r*.62}" r="${r*.5}" transform="rotate(${a})" fill="${c}"/>`).join('')}<circle r="${r*.3}" fill="${c2}"/></g>`;
+const leafS=(x,y,s,a,c)=>`<path transform="translate(${x},${y}) rotate(${a}) scale(${s})" d="M0,0 C6,-9 18,-9 26,0 C18,9 6,9 0,0z M0,0H22" fill="${c}" stroke="#00000022"/>`;
+const lantern=(x,y,s,line=0)=>`<g transform="translate(${x},${y}) scale(${s})"><g class="sway" style="animation-delay:-${(x%5)*.8}s">${line?`<path d="M0,${-line}V-17" stroke="#8a4a1c" stroke-width="1.5"/>`:''}<rect x="-7" y="-18" width="14" height="5" rx="1.5" fill="#ffcf4a"/><ellipse rx="17" ry="14" fill="#d9232e"/><path d="M-8,-12.300 Q-13,0 -8,12.300 M8,-12.300 Q13,0 8,12.300 M0,-14V14" fill="none" stroke="#ff8a5c" stroke-width="1.500" opacity=".8"/><rect x="-7" y="13" width="14" height="5" rx="1.500" fill="#ffcf4a"/><path d="M-4,18V29M0,18V33M4,18V29" stroke="#ffcf4a" stroke-width="2" stroke-linecap="round"/></g></g>`;
+const hangArt=s=>{
+ const pts=[[372,22],[338,40],[318,22],[300,58],[282,40],[262,70],[246,52],[226,84],[204,74],[188,100],[345,72],[330,98],[316,122],[356,108],[284,88],[252,98]];
+ const wood=`<path d="M404,2 C350,34 290,48 180,104 M330,44 C336,76 322,104 312,132 M262,68 C270,84 262,98 250,108 M360,30 C366,66 362,92 354,116" fill="none" stroke="${s==='dong'||s==='noel'?'#6d5a50':'#7a4a2c'}" stroke-width="6" stroke-linecap="round"/>`;
+ const each=f=>pts.map(([x,y],i)=>f(x,y,i)).join('');
+ const art={tet:()=>wood+each((x,y,i)=>leafS(x,y,.45,i*50,'#7fb84f')+blossom(x,y,i%3?14:11,i%4===3?'#ffe27a':'#ffc928'))+lantern(236,150,1.1,62)+lantern(302,196,1.3,62),
+  xuan:()=>wood+each((x,y,i)=>leafS(x+4,y,.4,i*70,'#8fcf7a')+blossom(x,y,i%3?14:11,i%2?'#f9a9c6':'#fdd3e1','#d6457a')),
+  ha:()=>wood+each((x,y,i)=>leafS(x,y,1.05,i*47,i%2?'#2f9b55':'#5cbf62')+leafS(x,y,.95,i*47+120,'#3fae5c')),
+  thu:()=>wood+each((x,y,i)=>leafS(x,y,1,i*47,['#e2662c','#f0a030','#c23b2a'][i%3])+leafS(x,y,.85,i*47+130,['#f0a030','#c23b2a','#e2862c'][i%3])),
+  dong:()=>wood+`<path d="M404,-2 C350,30 290,44 180,100 M330,40 C334,60 330,72 326,86" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`+each((x,y,i)=>i%2?`<circle cx="${x}" cy="${y+6}" r="4.500" fill="#c8323a"/>`:'')};
+ return (art[s]||art.dong)()};
+{const hd=document.querySelector('header'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ hd.insertAdjacentHTML('afterbegin','<svg id="hang" viewBox="150 0 250 240" aria-hidden="true"></svg><canvas id="fall" aria-hidden="true"></canvas>');
+ const cv=$('#fall'),cx=cv.getContext('2d'),T=Math.PI*2;let W=0,H=0,fl=[],raf=0,kind='',fw=[],nextFw=0;
+ const COL={tet:['#ffc928','#ffdd66','#f58fb0'],xuan:['#f9a9c6','#fdd3e1','#f58fb0'],ha:['#fff2a0','#ffe066','#d8ff9a'],thu:['#e2662c','#f0a030','#c23b2a','#d98a2b']};
+ const seed=()=>{const snow=kind==='dong'||kind==='noel',n=Math.round(Math.min(snow?140:kind==='ha'?50:60,W*H/(snow?9000:15000)));
+  fl=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:snow?Math.random()*2.4+.8:kind==='ha'?Math.random()*2+1.2:kind==='thu'?Math.random()*4+6:Math.random()*3+4,s:Math.random()*.6+.3,w:Math.random()*T,a:Math.random()*T,c:(COL[kind]||['#fff'])[i%(COL[kind]||[1]).length]}))};
+ const size=()=>{const r=Math.min(2,devicePixelRatio||1);W=hd.clientWidth;H=hd.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);seed();if(still)draw(0)};
+ const draw=t=>{cx.clearRect(0,0,W,H);const snow=kind==='dong'||kind==='noel';
+  for(const f of fl){f.w+=.01;f.x+=Math.sin(f.w)*.4;f.y+=kind==='ha'?-f.s*.35:f.s;if(f.y>H+10){f.y=-9;f.x=Math.random()*W}else if(f.y<-10){f.y=H+9;f.x=Math.random()*W}
+   cx.fillStyle=f.c;cx.beginPath();
+   if(snow){cx.globalAlpha=.9;cx.arc(f.x,f.y,f.r,0,T);cx.fill();continue}
+   if(kind==='ha'){cx.globalAlpha=.25+.6*Math.abs(Math.sin(f.w*2+f.a));cx.arc(f.x,f.y,f.r,0,T);cx.fill();cx.globalAlpha*=.25;cx.beginPath();cx.arc(f.x,f.y,f.r*3,0,T);cx.fill();continue}
+   cx.globalAlpha=.9;cx.save();cx.translate(f.x,f.y);cx.rotate(f.a+f.w);cx.scale(1,.35+.65*Math.abs(Math.cos(f.w*1.7)));
+   if(kind==='thu'){cx.moveTo(-f.r,0);cx.quadraticCurveTo(0,-f.r,f.r,0);cx.quadraticCurveTo(0,f.r,-f.r,0)}else cx.ellipse(0,0,f.r,f.r*.62,0,0,T);
+   cx.fill();cx.restore()}
+  if(kind==='tet'&&!still){if(t>nextFw){nextFw=t+2200+Math.random()*1800;fw.push({x:W*(.08+Math.random()*.84),y:H*(.06+Math.random()*.3),t,c:['#ffcf4a','#ff5a4d','#ff8fb3'][Math.random()*3|0],n:18,R:46+Math.random()*34})}
+   fw=fw.filter(b=>t-b.t<1500);
+   for(const b of fw){const k=(t-b.t)/1500,e=1-(1-k)**3;cx.strokeStyle=b.c;cx.lineWidth=2;cx.lineCap='round';cx.globalAlpha=1-k;cx.beginPath();
+    for(let i=0;i<b.n;i++){const a=i/b.n*T,q=b.R*e*(i%2?1:.7),p=q*.72,g=k*k*26;cx.moveTo(b.x+Math.cos(a)*p,b.y+Math.sin(a)*p+g);cx.lineTo(b.x+Math.cos(a)*q,b.y+Math.sin(a)*q+g)}cx.stroke()}}
+  cx.globalAlpha=1};
+ const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};
+ const paint=()=>{const s=SEASON.now;kind=s;fw=[];document.documentElement.dataset.season=s;$('#sBadge').textContent=SEASON.label(s);$('#hang').innerHTML=hangArt(s);seasonScene(s);drawMap();size()};
+ const sel=$('#sSel');sel.innerHTML=`<option value="auto">Tự đổi theo ngày</option>`+[['tet','Tết'],['xuan','Mùa xuân'],['ha','Mùa hạ'],['thu','Mùa thu'],['dong','Mùa đông'],...(SEASON.noel?[['noel','Giáng sinh']]:[])].map(([v,n])=>`<option value="${v}">Xem thử: ${n}</option>`).join('');
+ sel.onchange=()=>{SEASON.pick=sel.value;paint()};
+ paint();const fallRO=new ResizeObserver(size);fallRO.observe(hd);
+ if(!still)raf=requestAnimationFrame(loop);
+ // a page left open overnight picks up the new date when it is looked at again
+ document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(document.hidden)return;if(SEASON.pick==='auto')paint();if(!still)raf=requestAnimationFrame(loop)});}
 
 
 /* ---------- real photos from Wikipedia / Wikimedia Commons (loaded in the browser) ---------- */
