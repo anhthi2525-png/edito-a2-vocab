@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đường lên đỉnh Édito A2</title>
-<meta name="claude:search" content="Trang ôn từ vựng tiếng Pháp theo giáo trình Édito A2, thiết kế như một hành trình leo núi: 24 chủ đề của 12 bài là 24 trạm trên đường mòn lên đỉnh. Người học chọn trạm trên bản đồ núi rồi chơi thẻ ghi nhớ, trắc nghiệm, ghép cặp, gõ từ, đoán le/la và điền vào câu, học ngữ pháp và phát âm, làm bài tập đọc, nghe, giao tiếp, viết; mỗi từ thuộc làm người leo núi lên cao hơn và thuộc 80% một trạm thì cắm cờ. Giao diện tự đổi theo ngày: Tết từ tháng 1 đến rằm tháng Giêng, rồi xuân, hạ, thu, đông. Có từ điển Pháp - Việt để tra từ ngay trên trang.">
+<title>Khu vườn Édito A2</title>
+<meta name="claude:search" content="Trang ôn từ vựng tiếng Pháp theo giáo trình Édito A2, thiết kế như một khu vườn: 24 chủ đề của 12 bài là 24 luống hoa trên lối đi tới nhà kính. Người học chọn luống hoa rồi chơi thẻ ghi nhớ, trắc nghiệm, ghép cặp, gõ từ, đoán le/la và điền vào câu, học ngữ pháp và phát âm, làm bài tập đọc, nghe, giao tiếp, viết; mỗi từ thuộc là thêm một bông hoa và thuộc 80% một luống thì cả luống nở rộ. Giao diện tự đổi theo ngày: Tết từ tháng 1 đến rằm tháng Giêng, rồi xuân, hạ, thu, đông. Có từ điển Pháp - Việt để tra từ ngay trên trang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0e1424);--card:light-dark(#fff,#182139);--ink:light-dark(#121a2e,#eef1f8);--mute:light-dark(#5b6479,#a3acc2);--blue:light-dark(#1f3fa8,#6f8cff);--deep:light-dark(#16307f,#111c3d);--red:#e5383b;--ok:light-dark(#1b8a4a,#4ccb7e);--line:light-dark(#dde2ee,#2a3553)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f8ee,#101c17);--card:light-dark(#fff,#1a2a22);--ink:light-dark(#16281d,#eef6ee);--mute:light-dark(#556558,#a9bcae);--blue:light-dark(#25734a,#2f8a5a);--deep:light-dark(#1b5a3a,#143524);--red:#e5383b;--ok:light-dark(#1b8a4a,#4ccb7e);--line:light-dark(#dbe6d6,#314539)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h1,h2,h3{font-family:'Baloo 2',Inter,sans-serif;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
@@ -24,21 +24,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <style>
-:root{--sky1:light-dark(#a9cdee,#081230);--sky2:light-dark(#eef6fd,#1a2a5a);--far:light-dark(#c4d5e8,#24345f);--rock:light-dark(#f8fbfe,#d4def0);--rock2:light-dark(#bccde2,#6d80a8);--snow:light-dark(#ffffff,#eef3ff);--pine:light-dark(#1f5a43,#18402f);--trail:#ff7a3d}
+:root{--sky1:light-dark(#a9cdee,#081230);--sky2:light-dark(#eef6fd,#1a2a5a);--far:light-dark(#c4d5e8,#24345f);--rock:light-dark(#f8fbfe,#d4def0);--rock2:light-dark(#bccde2,#6d80a8);--snow:light-dark(#ffffff,#eef3ff);--pine:light-dark(#1f5a43,#18402f);--trail:#d1416e;--leaf:light-dark(#57a84f,#5aa35a);--stem:light-dark(#3c8a45,#4c9a55);--soil:light-dark(#7a5238,#4c3527);--curb:light-dark(#c9a67c,#7d6249);--path:light-dark(#f2dfba,#8d7c62);--glass:light-dark(#e6f6f4dd,#2f5d63dd);--frame:light-dark(#ffffff,#b9d6cc);--door:light-dark(#a9d8cf,#1f4248)}
 header{background:linear-gradient(var(--sky1),var(--sky2));color:light-dark(#0f1f3d,#eef1f8);padding:22px 0 0;position:relative;overflow:hidden}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
 header h1{font-size:clamp(30px,5vw,48px);line-height:1.05}
 header p{margin:6px 0 0;max-width:56ch;opacity:.85}
 .stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
 .stats div{opacity:.9}
-.stats strong{display:block;font:700 26px Sora,sans-serif}
-.alt strong{color:light-dark(#c2410c,#ff9b6a)}
+.stats strong{display:block;font:700 26px 'Baloo 2',sans-serif}
+.alt strong{color:light-dark(#b5305c,#ff9dbb)}
 .mapwrap{overflow-x:auto;margin:10px -16px 0;scrollbar-width:thin}
 #mtn{display:block;width:100%;min-width:760px;height:auto;max-height:min(640px,66vh)}
 #mtn .cp{cursor:pointer}
 #mtn .cp:focus{outline:none}
 #mtn .cp:focus-visible .ring{stroke:var(--red);stroke-width:5}
-#mtn text{font:700 15px Sora,sans-serif;pointer-events:none}
+#mtn text{font:700 16px 'Baloo 2',sans-serif;pointer-events:none}
 .camp{background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;margin-top:-6px;padding:16px clamp(16px,3vw,26px) 6px;position:relative}
 .ctop{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:center}
 .camp small{color:var(--mute);font-weight:600;font-size:14px}
@@ -55,6 +55,11 @@ header p{margin:6px 0 0;max-width:56ch;opacity:.85}
 .toast[hidden]{display:none}
 .gain{color:var(--trail);font-weight:700}
 #mtn .bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.breeze{animation:breeze 3.6s ease-in-out infinite;transform-origin:0 0}@keyframes breeze{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.flit{animation:flit 6s ease-in-out infinite}@keyframes flit{25%{transform:translate(9px,-8px)}50%{transform:translate(18px,2px)}75%{transform:translate(6px,7px)}}
+.wings{animation:wings .35s ease-in-out infinite alternate}@keyframes wings{to{transform:scaleX(.45)}}
+@media(min-width:900px){.mapwrap,#mtn{overflow:visible}}
+.drops{animation:drops .5s linear infinite}@keyframes drops{to{transform:translateY(6px);opacity:.2}}
 </style>
 <script>
 /* ---------- theme by date: Tết from 1 January to the 15th lunar day, then the four seasons ---------- */
@@ -88,7 +93,7 @@ document.documentElement.dataset.season=SEASON.now;
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .sbob{animation:sbob 4s ease-in-out infinite}@keyframes sbob{50%{transform:translateY(-4px)}}
 header .stats>div{background:color-mix(in srgb,var(--card) 90%,transparent);opacity:1}
-:root{--ground:var(--snow);--sun:light-dark(#fff3c4,#f2f4ff)}
+:root{--ground:light-dark(#e9f1f7,#9fb2c9);--sun:light-dark(#fff3c4,#f2f4ff)}
 [data-season=tet]{--sky1:light-dark(#ffbfa3,#3a0a20);--sky2:light-dark(#fff1d6,#7d2836);--far:light-dark(#f3b99f,#5c1c34);--rock:light-dark(#e3ecc0,#a9b98c);--rock2:light-dark(#94b87b,#4c6b52);--ground:light-dark(#9cc779,#3d6b48);--sun:light-dark(#ffdf7a,#ffe9b0)}
 [data-season=xuan]{--sky1:light-dark(#a9dcf5,#10243f);--sky2:light-dark(#fdeaf2,#3b3a63);--far:light-dark(#c3dfc0,#2b4a55);--rock:light-dark(#dcefc0,#9dbb8f);--rock2:light-dark(#86bd77,#436a55);--ground:light-dark(#93d07c,#35694a)}
 [data-season=ha]{--sky1:light-dark(#5cbcf0,#06203f);--sky2:light-dark(#d9f4fc,#17506b);--far:light-dark(#8fcbb0,#1d4a50);--rock:light-dark(#c4e196,#86ab74);--rock2:light-dark(#5da45a,#2f5f46);--ground:light-dark(#67b956,#2a6340);--sun:light-dark(#ffd84a,#fff0b8)}
@@ -97,34 +102,31 @@ header .stats>div{background:color-mix(in srgb,var(--card) 90%,transparent);opac
 <header>
  <div class="wrap">
   <div class="hrow">
-   <div><div class="sline"><span class="badge" id="sBadge"></span><select id="sSel" aria-label="Giao diện theo mùa"></select></div><h1>Đường lên đỉnh Édito A2</h1>
-   <p>24 chủ đề của 12 bài là 24 trạm trên đường leo núi. Mỗi từ bạn thuộc đưa bạn lên cao hơn. Thuộc 80% một trạm để cắm cờ.</p></div>
-   <div class="stats"><div class="alt"><strong id="sAlt">0 m</strong>độ cao / 4 806 m</div><div><strong id="sFlags">0/24</strong>trạm đã cắm cờ</div><div><strong id="sBest">0</strong>kỷ lục leo núi</div></div>
+   <div><div class="sline"><span class="badge" id="sBadge"></span><select id="sSel" aria-label="Giao diện theo mùa"></select></div><h1>Khu vườn Édito A2</h1>
+   <p>24 chủ đề của 12 bài là 24 luống hoa trên lối đi tới nhà kính. Mỗi từ bạn thuộc là một bông hoa nở. Thuộc 80% một luống thì cả luống nở rộ.</p></div>
+   <div class="stats"><div class="alt"><strong id="sAlt">0</strong><span id="sAltOf">bông hoa</span></div><div><strong id="sFlags">0/24</strong>luống đã nở rộ</div><div><strong id="sBest">0</strong>kỷ lục làm vườn</div></div>
   </div>
-  <div class="mapwrap" id="mapwrap"><svg id="mtn" viewBox="0 0 1000 600" role="group" aria-label="Bản đồ đường lên đỉnh núi, mỗi trạm là một chủ đề">
-   <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rock)"/><stop offset="1" style="stop-color:var(--rock2)"/></linearGradient></defs>
+  <div class="mapwrap" id="mapwrap"><svg id="mtn" viewBox="0 0 1000 600" role="group" aria-label="Bản đồ khu vườn, mỗi luống hoa là một chủ đề">
    <g id="stars"></g>
    <circle class="sun" cx="880" cy="90" r="38" style="fill:var(--sun)" opacity=".9"/>
    <g id="clouds"><g class="cloud" style="animation-duration:70s;animation-delay:-10s"><g transform="translate(150,110) scale(1)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g><g class="cloud" style="animation-duration:90s;animation-delay:-40s"><g transform="translate(600,60) scale(0.7)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g><g class="cloud" style="animation-duration:60s;animation-delay:-25s"><g transform="translate(380,180) scale(0.55)"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-30" cy="-12" rx="30" ry="22"/><ellipse cx="22" cy="-18" rx="36" ry="28"/></g></g></g>
-   <polygon points="0,600 0,330 120,250 230,340 330,230 420,330 470,300 520,600" style="fill:var(--far)" opacity=".7"/>
-   <polygon points="560,600 700,300 760,350 840,220 930,320 1000,280 1000,600" style="fill:var(--far)" opacity=".7"/>
-   <polygon points="40,600 540,60 980,600" style="fill:url(#gm)"/>
-   <g style="fill:light-dark(#9fb2ca,#5a6c94)" opacity=".22"><polygon points="540,60 520,140 548,110 560,170 575,95"/><polygon points="300,330 262,410 300,380 318,450 335,370"/><polygon points="760,360 735,430 770,400 790,470 800,390"/><polygon points="430,230 405,290 440,262 455,320"/><polygon points="660,240 645,300 675,275 690,330"/></g>
-   <polygon points="540,60 431,178 470,170 495,195 525,165 560,190 590,165 625,180 637,179" style="fill:var(--snow)"/>
-   <polygon points="540,60 637,179 625,180 590,165 560,190 560,90" style="fill:light-dark(#dce6f2,#b9c5ea)"/>
-   <path d="M0,600 L0,572 Q120,556 250,570 T500,566 T750,562 T1000,570 L1000,600 Z" style="fill:var(--ground)"/>
+   <path d="M-1200,200 V120 H0 Q110,70 230,112 T470,104 T720,110 T1000,92 H2200 V200z" style="fill:var(--far)" opacity=".75"/>
    <g id="pines"></g>
+   <g id="fence" style="fill:light-dark(#fffdf6,#8fa39a)" opacity=".92"></g>
+   <path d="M-1200,194 H2200 V1400 H-1200z" style="fill:var(--ground)"/>
+   <g id="grass" fill="none" style="stroke:var(--leaf)" stroke-width="1.600" stroke-linecap="round" opacity=".4"></g>
+   <path id="trailEdge" fill="none" style="stroke:var(--curb)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+   <path id="trailBg" fill="none" style="stroke:var(--path)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+   <path id="trailDone" fill="none" style="stroke:var(--trail)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
    <g id="xmas"></g>
-   <path id="trailBg" fill="none" style="stroke:light-dark(#7d93b2,#c9d3f5aa)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>
-   <path id="trailDone" fill="none" style="stroke:var(--trail)" stroke-width="6" stroke-linecap="butt" stroke-linejoin="round"/>
    <g id="lights"></g>
    <g id="camps"></g>
    <g id="climber"></g>
   </svg></div>
   <section class="camp" id="campInfo">
-   <div class="ctop"><div><small id="cKicker">Trạm 1 / 24</small><h2 id="cName">…</h2></div>
-    <div class="cnav"><button class="btn ghost" id="prevC" aria-label="Trạm trước">← Trạm trước</button><button class="btn ghost" id="nextC" aria-label="Trạm sau">Trạm sau →</button><select id="topic" aria-label="Chọn trạm"></select></div></div>
-   <div class="cbar"><i id="cBar"></i><b title="Mốc cắm cờ 80%"></b></div>
+   <div class="ctop"><div><small id="cKicker">Luống 1 / 24</small><h2 id="cName">…</h2></div>
+    <div class="cnav"><button class="btn ghost" id="prevC" aria-label="Luống trước">← Luống trước</button><button class="btn ghost" id="nextC" aria-label="Luống sau">Luống sau →</button><select id="topic" aria-label="Chọn luống hoa"></select></div></div>
+   <div class="cbar"><i id="cBar"></i><b title="Mốc nở rộ 80%"></b></div>
    <p class="cnote" id="cNote"></p>
   </section>
  </div>
@@ -143,7 +145,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 18px}
 .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.score{font:700 18px Sora,sans-serif;color:var(--blue)}
+.score{font:700 18px 'Baloo 2',sans-serif;color:light-dark(#25734a,#7fd6a3)}
 .tools{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:14px}.vsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vsel label{font-size:14px;font-weight:600;color:var(--mute)}.vsel select{max-width:230px}.vtip{font-size:13px;color:var(--mute);margin:6px 0 0;text-align:right}.vtip:empty{display:none}
 .speak small{font:700 10px Inter,sans-serif;margin-left:1px}.speak{width:auto;min-width:56px;padding:0 10px;height:44px;border-radius:22px;display:inline-flex;gap:2px;align-items:center;justify-content:center;border:1px solid var(--line);font-size:18px;flex:none}
 </style>
@@ -167,11 +169,11 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .face{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .front{background:var(--deep);color:#fff}
 .back{background:var(--red);color:#fff;transform:rotateY(180deg)}
-.face .w{font:700 clamp(24px,5vw,36px) Sora,sans-serif;line-height:1.15}
+.face .w{font:700 clamp(24px,5vw,36px) 'Baloo 2',sans-serif;line-height:1.15}
 .face small{display:block;margin-top:10px;opacity:.8;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 /* quiz */
-.q{font:700 clamp(24px,4.5vw,34px) Sora,sans-serif;margin:10px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.q{font:700 clamp(24px,4.5vw,34px) 'Baloo 2',sans-serif;margin:10px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
 .opt{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:56px;font-size:16px}
 .opt:hover{border-color:var(--blue)}
@@ -197,10 +199,10 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .fb.good{background:color-mix(in srgb,var(--ok) 16%,transparent)}
 .fb.bad{background:color-mix(in srgb,var(--red) 14%,transparent)}
 /* gender */
-.gw{font:700 clamp(30px,6vw,48px) Sora,sans-serif;text-align:center;margin:24px 0 6px}
+.gw{font:700 clamp(30px,6vw,48px) 'Baloo 2',sans-serif;text-align:center;margin:24px 0 6px}
 .gv{text-align:center;color:var(--mute);margin-bottom:20px}
 .gbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:0 auto}
-.gbtn button{padding:22px;border-radius:16px;font:700 26px Sora,sans-serif;color:#fff;min-height:80px}
+.gbtn button{padding:22px;border-radius:16px;font:700 26px 'Baloo 2',sans-serif;color:#fff;min-height:80px}
 .gbtn .m{background:var(--blue)}.gbtn .f{background:var(--red)}
 /* cloze */
 .cs{font-size:clamp(19px,3.4vw,24px);line-height:1.5;margin:10px 0 18px;font-weight:500}
@@ -216,7 +218,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .tick{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);flex:none}
 .li.known .tick{background:var(--ok);color:#fff;border-color:var(--ok)}
 .end{text-align:center;padding:30px 0}
-.end .big{font:700 56px Sora,sans-serif;color:var(--red)}
+.end .big{font:700 56px 'Baloo 2',sans-serif;color:var(--red)}
 .miss{max-width:560px;margin:16px auto 0;text-align:left}
 .miss li{margin:4px 0}
 footer{color:var(--mute);font-size:13px;padding:0 0 30px}
@@ -274,7 +276,7 @@ footer{border-top:1px solid var(--line);padding-top:16px!important}
 /* dialogue & paragraph exercises */
 .tbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,3vw,22px);margin:6px 0 14px}
 .tline{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.tline.b{flex-direction:row-reverse}
-.tline b{flex:none;font:700 13px Sora,sans-serif;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fde6d4;color:#7a3e12}
+.tline b{flex:none;font:700 13px 'Baloo 2',sans-serif;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fde6d4;color:#7a3e12}
 .tline.b b{background:#e3f2f4;color:#1d5560}
 .tline p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;max-width:80%;line-height:1.9;font-size:17px}
 .tline.a p{border-top-left-radius:4px}.tline.b p{border-top-right-radius:4px}
@@ -345,7 +347,7 @@ button{position:relative;overflow:hidden}
 .fx{position:fixed;pointer-events:none;z-index:20;left:0;top:0}
 .fx i{position:absolute;width:8px;height:8px;border-radius:50%;animation:boom .8s ease-out forwards}
 @keyframes boom{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-.fx b{position:absolute;font:800 22px Sora,sans-serif;color:#2fb36b;white-space:nowrap;transform:translate(-50%,-50%);animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+.fx b{position:absolute;font:800 22px 'Baloo 2',sans-serif;color:#2fb36b;white-space:nowrap;transform:translate(-50%,-50%);animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
 @keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
 .stage.oops{animation:sh .3s}
 .forvo{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);font:600 13px Inter,sans-serif;color:inherit;text-decoration:none;flex:none}.forvo:hover{background:#e3d7f1}.li .forvo{height:34px;font-size:12px}
@@ -371,8 +373,8 @@ color:var(--muted,#667);margin-top:4px}
 .toast{animation:toastin .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes toastin{from{transform:translate(-50%,40px);opacity:0}}
 
-.tr{margin:14px auto 0;max-width:640px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}.tr p{margin:4px 0;display:flex;gap:10px}.tr b{flex:none;font:700 12px Sora,sans-serif;background:var(--blue);color:#fff;border-radius:6px;padding:3px 6px;height:fit-content;margin-top:2px}
-.cmap{display:block;width:100%;height:auto;max-height:170px;color:var(--ink)}
+.tr{margin:14px auto 0;max-width:640px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}.tr p{margin:4px 0;display:flex;gap:10px}.tr b{flex:none;font:700 12px 'Baloo 2',sans-serif;background:var(--blue);color:#fff;border-radius:6px;padding:3px 6px;height:fit-content;margin-top:2px}
+.cmap{border-radius:16px;background:linear-gradient(var(--sky1),var(--sky2));display:block;width:100%;height:auto;max-height:170px;color:var(--ink)}
 .cm-far{fill:color-mix(in srgb,var(--blue) 18%,transparent)}
 .cm-hill{fill:color-mix(in srgb,var(--blue) 30%,var(--card))}
 .cm-path{fill:none;stroke:var(--card);stroke-width:5;stroke-dasharray:2 9;stroke-linecap:round}
@@ -385,17 +387,17 @@ color:var(--muted,#667);margin-top:4px}
 .cl-intro h2,.cl-end h2{font-size:clamp(26px,4vw,36px);margin:10px 0}
 .btn.big{font-size:18px;padding:14px 28px;border-radius:16px;box-shadow:0 6px 0 #a3191c;transform:translateY(-3px)}
 .btn.big:active{box-shadow:0 2px 0 #a3191c;transform:translateY(0)}
-.cl-end .pts{font:700 64px Sora,sans-serif;color:var(--red);line-height:1}
+.cl-end .pts{font:700 64px 'Baloo 2',sans-serif;color:var(--red);line-height:1}
 .cl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .hearts span{font-size:26px;color:var(--line);margin-right:2px}.hearts span.on{color:var(--red)}
-.cl-score{font:600 16px Inter,sans-serif}.cl-score b{font:700 26px Sora,sans-serif;color:var(--blue)}
+.cl-score{font:600 16px Inter,sans-serif}.cl-score b{font:700 26px 'Baloo 2',sans-serif;color:light-dark(#25734a,#7fd6a3)}
 .combo{display:inline-block;background:#ffb020;color:#3b2500;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;animation:pop .3s}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 .timer{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:6px 0 14px}
 .timer i{display:block;height:100%;width:100%;background:#2fb36b;transition:width .1s linear}.timer i.low{background:var(--red)}
-.qcard{background:linear-gradient(135deg,var(--deep),#2b4fc4);color:#fff;border-radius:20px;padding:22px clamp(16px,3vw,30px);text-align:center;margin-bottom:14px;box-shadow:0 10px 24px #16307f33}
+.qcard{background:linear-gradient(135deg,var(--deep),#2f7f55);color:#fff;border-radius:20px;padding:22px clamp(16px,3vw,30px);text-align:center;margin-bottom:14px;box-shadow:0 10px 24px #16307f33}
 .qcard small{opacity:.8;font-weight:600}
-.qprompt{font:700 clamp(26px,5vw,40px) Sora,sans-serif;line-height:1.15;margin-top:8px}
+.qprompt{font:700 clamp(26px,5vw,40px) 'Baloo 2',sans-serif;line-height:1.15;margin-top:8px}
 .qprompt.cz{font:500 clamp(19px,3.4vw,24px) Inter,sans-serif;line-height:1.5}
 .qprompt .gap{display:inline-block;min-width:80px;border-bottom:3px solid #ffb020;color:#ffb020;font-weight:700}
 .qsub{opacity:.85;margin-top:6px}
@@ -405,8 +407,8 @@ color:var(--muted,#667);margin-top:4px}
 .copts.two{grid-template-columns:1fr 1fr;max-width:520px;margin:0 auto}
 .copt{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;background:var(--bg);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);min-height:60px;font-size:17px;font-weight:500;transition:transform .1s}
 .copt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
-.copt kbd{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 14px Sora,sans-serif}
-.copts.two .copt{justify-content:center;font:700 26px Sora,sans-serif;min-height:80px}
+.copt kbd{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 14px 'Baloo 2',sans-serif}
+.copts.two .copt{justify-content:center;font:700 26px 'Baloo 2',sans-serif;min-height:80px}
 .copt.good{border-color:#2fb36b;background:color-mix(in srgb,#2fb36b 20%,var(--bg));box-shadow:0 4px 0 #2fb36b}
 .copt.good kbd{background:#2fb36b}
 .copt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--bg));animation:sh .3s}
@@ -414,7 +416,7 @@ color:var(--muted,#667);margin-top:4px}
 .confetti{position:absolute;inset:-20px 0 auto;height:0;pointer-events:none}
 .confetti i{position:absolute;top:0;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
-.tabs button[data-mode=climb]{color:var(--red)}
+.tabs button[data-mode=climb]{color:light-dark(#b5305c,#ff9dbb)}.tabs button[aria-selected=true][data-mode=climb]{color:#8f1f4a}
 
 /* grammar */
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
@@ -2101,13 +2103,13 @@ function say(t,l='fr'){try{speechSynthesis.cancel();const v=pickVoice(l,true);
   const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\s*(=|≠|\/)\s*/g,', '));u.lang=v?v.lang:LANGS[l].tag;if(v)u.voice=v;u.rate=l==='fr'?.9:1;speechSynthesis.speak(u)}catch(e){}}
 const spk=(t,l='fr')=>`<button class="speak" data-say="${esc(t)}" data-lang="${l}" aria-label="Nghe đọc ${LANGS[l].name}">🔊<small>${l.toUpperCase()}</small></button>`;
 
-const MODES=[["climb","⛰ Leo núi"],["grammar","📘 Ngữ pháp"],["exo","📝 Bài tập"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["text","Hội thoại & đoạn văn"],["speak","🎙 Luyện nói"],["list","Danh sách"]];
+const MODES=[["climb","🌷 Làm vườn"],["grammar","📘 Ngữ pháp"],["exo","📝 Bài tập"],["flash","Thẻ ghi nhớ"],["quiz","Trắc nghiệm"],["match","Ghép cặp"],["type","Gõ từ"],["gender","Le ou la ?"],["cloze","Điền vào câu"],["text","Hội thoại & đoạn văn"],["speak","🎙 Luyện nói"],["list","Danh sách"]];
 let state={mode:'climb',topic:'all',dir:'fv'};
 
 const tabs=$('#tabs');
 tabs.innerHTML=MODES.map(([k,n])=>`<button role="tab" data-mode="${k}">${n}</button>`).join('');
 const sel=$('#topic');
-sel.innerHTML=`<option value="all">Đỉnh · toàn bộ ${ALL.length} từ</option>`+TOPICS.map((t,i)=>`<option value="${i}">Trạm ${i+1} · ${esc(t.name)}</option>`).join('');
+sel.innerHTML=`<option value="all">Nhà kính · toàn bộ ${ALL.length} từ</option>`+TOPICS.map((t,i)=>`<option value="${i}">Luống ${i+1} · ${esc(t.name)}</option>`).join('');
 
 const DELAY_OK=2500,DELAY_BAD=4000;
 let practice=null;
@@ -2115,75 +2117,93 @@ const UNIQ=ALL.filter((x,i,a)=>a.findIndex(y=>norm(y.fr)===norm(x.fr))===i);
 const pool=()=>practice&&practice.length?practice:state.topic==='all'?UNIQ:TOPICS[+state.topic].items;
 // pick n distractors whose shown text differs from the answer and from each other
 function distract(c,n,show){const seen=new Set([norm(show(c))]),out=[];for(const x of [...shuf(TOPICS[c.t].items),...shuf(ALL)]){const k=norm(show(x));if(x===c||seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=n)break}return out}
-function stats(){const k=knownN();$('#sAlt').textContent=fmt(alt(k))+' m';$('#sFlags').textContent=TOPICS.filter((t,i)=>pct(i)>=FLAG).length+'/'+TOPICS.length;$('#sBest').textContent=store.climbBest||0;drawMap();campPanel()}
+function stats(){const k=knownN();$('#sAlt').textContent=fmt(k);$('#sAltOf').textContent='/ '+fmt(ALL.length)+' bông hoa';$('#sFlags').textContent=TOPICS.filter((t,i)=>pct(i)>=FLAG).length+'/'+TOPICS.length;$('#sBest').textContent=store.climbBest||0;drawMap();campPanel()}
 function setBest(n){if(n>(store.best||0)){store.best=n;save()}stats()}
 
-/* ---------- Mountain map ---------- */
-const PEAK=4806, NS='http://www.w3.org/2000/svg', FLAG=.8;
+/* ---------- Garden map: 24 flower beds on the way to the greenhouse ---------- */
+const FLAG=.8;
 const svg=$('#mtn'), trailBg=$('#trailBg'), trailDone=$('#trailDone');
-const TRAIL=[[100,578],[900,572],[860,505],[170,505],[230,435],[800,435],[740,365],[300,365],[360,295],[690,295],[640,225],[420,225],[470,160],[590,160],[540,64]];
-const tpath=TRAIL.map((p,i)=>{if(!i||i===TRAIL.length-1)return (i?'L':'M')+p.join(',');const a=TRAIL[i-1],b=TRAIL[i+1],r=26,u=(q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy),k=Math.min(r,d/2)/d;return[p[0]+dx*k,p[1]+dy*k]},s1=u(a),s2=u(b);return `L${s1} Q${p} ${s2}`}).join(' ');
-trailBg.setAttribute('d',tpath);trailDone.setAttribute('d',tpath);
+// shape, petal colour, second colour, height, French name, Vietnamese name
+const FLOWERS=[
+['cup','#e8483f','#ff7f6e',34,'la tulipe','hoa tulip'],['daisy','#ffffff','#ffc928',30,'la marguerite','cúc hoạ mi'],['spike','#8d6fd1','#b39be6',36,'la lavande','oải hương'],['rose','#f0679a','#c93f76',32,'la rose','hoa hồng'],['sun','#ffc61a','#6b3f1c',42,'le tournesol','hướng dương'],['poppy','#e8322f','#3a1720',32,'le coquelicot','mỹ nhân đỏ'],
+['star','#ffe169','#f59324',32,'la jonquille','thuỷ tiên vàng'],['bell','#ffffff','#dff3df',30,'le muguet','linh lan'],['ball','#7fa9ee','#a9c8fa',30,'l’hortensia (m.)','cẩm tú cầu'],['spike','#4f7fe0','#86aaf2',32,'la jacinthe','dạ lan hương'],['rose','#f7a3c4','#e0679a',32,'la pivoine','mẫu đơn'],['daisy','#f58fc0','#ffd23f',38,'le cosmos','sao nhái'],
+['cup','#9a6be0','#c3a2f2',24,'le crocus','nghệ tây'],['daisy','#ff8a3d','#7a3b1c',32,'le gerbera','đồng tiền'],['bell','#8f79e0','#b7a6f2',34,'la campanule','hoa chuông'],['spike','#f07fb0','#ffb3cf',42,'le lupin','hoa lupin'],['star','#ffffff','#f2b632',38,'le lys','hoa ly'],['poppy','#6f86ee','#232a5c',30,'l’anémone (f.)','hoa cỏ chân ngỗng'],
+['rose','#c9356a','#8f1f4a',34,'le dahlia','thược dược'],['ball','#6fc3f0','#fff2a8',24,'le myosotis','lưu ly'],['rose','#f2564f','#b3262f',34,'le camélia','trà my'],['daisy','#ffe45c','#f0a52b',24,'la primevère','anh thảo'],['spike','#ff7d5c','#ffb199',44,'le glaïeul','lay ơn'],['star','#7d63d6','#ffd23f',36,'l’iris (m.)','diên vĩ']];
+const petals=(n,rx,ry,d,c)=>Array.from({length:n},(_,i)=>`<ellipse cy="${-d}" rx="${rx}" ry="${ry}" transform="rotate(${i*360/n})" fill="${c}"/>`).join('');
+const HEADS={
+ cup:(c,d)=>`<path d="M-7,-5 Q-9,7 0,8 Q9,7 7,-5 L3.500,0 L0,-8 L-3.500,0z" fill="${c}"/><path d="M0,-8 L3.500,0 L2,7.500 H-2 L-3.500,0z" fill="${d}"/>`,
+ daisy:(c,d)=>petals(9,2.3,4.6,6,c)+`<circle r="3.600" fill="${d}"/>`,
+ sun:(c,d)=>petals(12,2.6,5,9,c)+`<circle r="6.500" fill="${d}"/><circle r="3.500" fill="#8a5527"/>`,
+ spike:(c,d)=>[[0,-15,2.6],[-3,-10,3],[3,-8,3],[-3.5,-4,3.3],[3.5,-1,3.4],[-3.5,3,3.5],[3,6,3.3]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?d:c}"/>`).join(''),
+ rose:(c,d)=>`<circle r="9" fill="${c}"/><path d="M-6,1 a6,6 0 0 1 11,-4 M5,3 a6,6 0 0 1 -10,2 M-2.500,0 a2.800,2.800 0 1 1 3,2.500" fill="none" stroke="${d}" stroke-width="1.800" stroke-linecap="round"/>`,
+ poppy:(c,d)=>petals(4,6,5.5,4.5,c)+`<circle r="3.200" fill="${d}"/>`,
+ star:(c,d)=>petals(6,2.9,5.2,5.5,c)+`<circle r="3.600" fill="${d}"/><circle r="1.600" fill="#00000030"/>`,
+ bell:(c,d)=>`<path d="M0,12 Q2,-6 9,-8" fill="none" stroke="#3c8a45" stroke-width="1.600"/>`+[[9,-5],[4,-1],[-2,5]].map(([x,y])=>`<path d="M${x-3.5},${y+5} Q${x-3},${y-3} ${x},${y-3} Q${x+3},${y-3} ${x+3.5},${y+5} L${x+1.5},${y+3.5} L${x},${y+5.5} L${x-1.5},${y+3.500}z" fill="${c}" stroke="#00000026" stroke-width=".6"/>`).join(''),
+ ball:(c,d)=>[[0,-6],[-6,-2],[6,-2],[-4,4],[4,4],[0,0]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.200" fill="${i%2?d:c}"/>`).join('')};
+// one plant standing at (x,y); stage 0 = seedling, 1 = bud, 2 = in bloom
+function plant(i,x,y,stage,k=1,lag=0){const [s,c,d,h]=FLOWERS[i%FLOWERS.length],H=stage===2?h:stage===1?h*.72:10;
+  const leaf=(ly,q)=>`<path d="M0,${ly} q-${q},-${q*.9} -${q*1.15},-${q*.15} q${q*.5},${q*.5} ${q*1.15},${q*.15} M0,${ly} q${q},-${q*.9} ${q*1.15},-${q*.15} q-${q*.5},${q*.5} -${q*1.15},${q*.15}" fill="var(--leaf)"/>`;
+  return `<g transform="translate(${x},${y}) scale(${k})"><g ${stage?`class="breeze" style="animation-delay:-${lag}s"`:''}><path d="M0,0V${-H}" stroke="var(--stem)" stroke-width="2.200" stroke-linecap="round"/>${stage?leaf(-3,8):leaf(-H+1,5)}
+  ${stage===2?`<g transform="translate(0,${-H})">${HEADS[s](c,d)}</g>`:stage===1?`<ellipse cy="${-H-2}" rx="3.600" ry="5" fill="${c}"/><path d="M-3.600,${-H} q3.600,6 7.200,0z" fill="var(--stem)"/>`:''}</g></g>`}
+const butterfly=(x,y,c,lag)=>`<g transform="translate(${x},${y})"><g class="flit" style="animation-delay:-${lag}s"><g class="wings"><path d="M0,0 C-4,-10 -13,-8 -9,0 C-13,6 -4,8 0,0 C4,-10 13,-8 9,0 C13,6 4,8 0,0z" fill="${c}" stroke="#00000030"/></g><path d="M0,-4V5" stroke="#3a2b2b" stroke-width="1.800" stroke-linecap="round"/></g></g>`;
+// four rows, walked from the gate at the bottom up to the greenhouse, left to right and back
+const ROWS=[[540,82,167.2,1.06],[441,114,154.4,.98],[346,146,141.6,.9],[256,178,128.8,.82]];
+const CAMPS=TOPICS.map((t,i)=>{const r=i/6|0,[y,x0,dx,k]=ROWS[r],c=r%2?5-i%6:i%6;return{x:x0+c*dx,y,k}});
+const SUMMIT={x:500,y:188};
+const PATHY=ROWS.map(([y,,,k])=>y+27*k);
+const tpath=`M-1200,${PATHY[0]} H930 C985,${PATHY[0]} 985,${PATHY[1]} 905,${PATHY[1]} H92 C30,${PATHY[1]} 40,${PATHY[2]} 122,${PATHY[2]} H876 C945,${PATHY[2]} 935,${PATHY[3]} 850,${PATHY[3]} H160 C96,${PATHY[3]} 110,202 190,202 H512`;
+trailBg.setAttribute('d',tpath);$('#trailEdge').setAttribute('d',tpath);trailDone.setAttribute('d',tpath);
 const TL=trailBg.getTotalLength();
-const CAMPS=TOPICS.map((t,i)=>{const p=trailBg.getPointAtLength(TL*(i+1)/(TOPICS.length+1.2));return{x:p.x,y:p.y}});
-const SUMMIT={x:540,y:62};
-{const bulbs=[],cols=['#ff3b3b','#ffd23f','#3ddc84','#5ab4ff'];for(let l=20,i=0;l<TL-20;l+=38,i++){const p=trailBg.getPointAtLength(l);bulbs.push(`<circle cx="${p.x.toFixed(1)}" cy="${(p.y-7).toFixed(1)}" r="3.2" fill="${cols[i%4]}" style="animation-delay:-${(i%7)*.4}s"/>`)}
- $('#lights').innerHTML=bulbs.join('');
- const orn=[[52,520,'#ff3b3b'],[70,540,'#ffd23f'],[44,556,'#5ab4ff'],[78,566,'#ff3b3b'],[58,578,'#3ddc84'],[90,585,'#ffd23f'],[34,584,'#ff3b3b']];
- $('#xmas').innerHTML=`<g class="tree"><rect x="56" y="586" width="10" height="14" fill="#6b4226"/>
-  <polygon points="61,495 26,555 96,555" style="fill:var(--pine)"/><polygon points="61,515 18,580 104,580" style="fill:var(--pine)"/><polygon points="61,540 12,596 110,596" style="fill:var(--pine)"/>
-  <path d="M40,540 Q61,552 84,536 M30,566 Q61,580 94,560" stroke="#ffd23f" stroke-width="2" fill="none" opacity=".8"/>
-  ${orn.map(([x,y,c],i)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" class="orn" style="animation-delay:-${i*.3}s"/>`).join('')}
-  <polygon class="star" points="61,480 65,490 76,490 67,497 70,508 61,501 52,508 55,497 46,490 57,490" fill="#ffd23f"/></g>
-  <g class="chalet"><polygon points="900,556 948,556 948,596 900,596" fill="#8a5a3b"/><polygon points="892,560 924,530 956,560" fill="#5b3a26"/><polygon points="890,561 924,528 958,561 950,563 924,538 898,563" style="fill:var(--snow)"/>
-  <rect x="910" y="568" width="12" height="11" fill="#ffd66b" class="win"/><rect x="930" y="574" width="10" height="22" fill="#5b3a26"/>
-  <rect x="936" y="534" width="7" height="14" fill="#5b3a26"/><circle class="smoke" cx="940" cy="526" r="5"/><circle class="smoke" cx="944" cy="514" r="7" style="animation-delay:-1s"/></g>`;}
-// scenery
+// how far along the path each bed lies, found by walking it once
+const LEN=(()=>{const out=CAMPS.map(()=>[1e9,0]);for(let l=0;l<=TL;l+=6){const p=trailBg.getPointAtLength(l);CAMPS.forEach((c,i)=>{const d=Math.hypot(p.x-c.x,p.y-(c.y+27*c.k));if(d<out[i][0])out[i]=[d,l]})}return out.map(o=>o[1])})();
 {let r=7,rnd=()=>(r=(r*9301+49297)%233280)/233280;
- $('#stars').innerHTML=Array.from({length:40},()=>`<circle cx="${(rnd()*1000)|0}" cy="${(rnd()*260)|0}" r="${(rnd()*1.6+.5).toFixed(1)}" style="fill:light-dark(transparent,#fff)" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
- $('#pines').innerHTML=Array.from({length:34},()=>{const x=(rnd()*1000)|0,y=560+((rnd()*40)|0),h=18+((rnd()*16)|0);return `<polygon points="${x},${y-h} ${x-h*.35},${y} ${x+h*.35},${y}" style="fill:var(--pine)"/><polygon points="${x},${y-h} ${x-h*.16},${y-h*.55} ${x},${y-h*.62} ${x+h*.16},${y-h*.55}" style="fill:var(--snow)"/>`}).join('');}
+ $('#stars').innerHTML=Array.from({length:40},()=>`<circle cx="${(rnd()*1000)|0}" cy="${(rnd()*130)|0}" r="${(rnd()*1.6+.5).toFixed(1)}" style="fill:light-dark(transparent,#fff)" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+ $('#grass').innerHTML=Array.from({length:110},()=>{const x=(rnd()*1000)|0,y=(200+rnd()*395)|0;return `<path d="M${x-4},${y} q0,-6 -2,-8 M${x},${y} v-9 M${x+4},${y} q0,-6 2,-8"/>`}).join('');
+ $('#fence').innerHTML=Array.from({length:142},(_,i)=>`<path d="M${i*24-1198},196 v-24 l5,-6 l5,6 v24z"/>`).join('')+'<path d="M-1200,178H2200v4H-1200zM-1200,189H2200v4H-1200z"/>';}
 
 const pct=i=>{const it=TOPICS[i].items;return it.filter(x=>store.known[x.id]).length/it.length};
 const knownN=()=>ALL.filter(x=>store.known[x.id]).length;
-const alt=n=>Math.round(n/ALL.length*PEAK);
 const fmt=n=>n.toLocaleString('vi-VN');
 
-const HAT=()=>['tet','ha'].includes(SEASON.now)?'<path d="M-7,-38 L3,-49 L13,-38z" fill="#f3dca2" stroke="#b98a45"/>':'<path d="M-3,-39 a6,6 0 0 1 12,0 z" fill="#1f3fa8"/>';
+const HAT=()=>SEASON.now==='noel'?'<path d="M-9,-43 L11,-43 L4,-58z" fill="#d9232e"/><circle cx="4" cy="-58" r="3" fill="#fff"/><rect x="-10" y="-45" width="22" height="4.500" rx="2" fill="#fff"/>':SEASON.now==='tet'?'<path d="M-12,-41 L1,-54 L14,-41z" fill="#f3dca2" stroke="#b98a45"/>':'<ellipse cx="1" cy="-43" rx="14" ry="4" fill="#efcf86" stroke="#b98a45"/><path d="M-6,-44 Q-5,-54 1,-54 Q7,-54 8,-44z" fill="#f6dd9f" stroke="#b98a45"/><path d="M-6,-45 Q1,-42 8,-45" stroke="#e0567f" stroke-width="2.500" fill="none"/>';
+const gardener=(pour)=>`<path d="M-3,-14V0M5,-14V0" stroke="#34507f" stroke-width="5" stroke-linecap="round"/><path d="M-6,1h6M3,1h6" stroke="#3d6b3f" stroke-width="5" stroke-linecap="round"/><path d="M-7,-14 Q-7,-31 1,-31 Q9,-31 9,-14z" fill="#e0567f"/><path d="M-4,-14V-24H6V-14z" fill="#4f74b3"/>
+  <g ${pour?'transform="rotate(16 18 -18)"':''}><path d="M14,-24h13v12h-13z" fill="#5fa8c9"/><path d="M27,-15 l9,-8 M14,-22 q-6,4 0,9" stroke="#3f86a8" stroke-width="2.800" fill="none" stroke-linecap="round"/><path d="M33,-26l6,5" stroke="#3f86a8" stroke-width="3" stroke-linecap="round"/></g>${pour?'<path class="drops" d="M38,-10v4M42,-7v5M40,0v4M45,2v4" stroke="#5fb8e8" stroke-width="2" stroke-linecap="round"/>':''}
+  <path d="M5,-26 L16,-20" stroke="#ffd2a8" stroke-width="4" stroke-linecap="round"/><circle cx="1" cy="-37" r="6.500" fill="#ffd2a8"/>${HAT()}`;
 function drawMap(){
-  const cur=state.topic==='all'?-1:+state.topic, C=2*Math.PI*17;
-  $('#camps').innerHTML=CAMPS.map((c,i)=>{const p=pct(i),won=p>=FLAG,sel=i===cur;
-    return `<g class="cp" tabindex="0" role="button" data-c="${i}" aria-label="Trạm ${i+1}: ${esc(TOPICS[i].name)}, đã thuộc ${Math.round(p*100)}%${won?', đã cắm cờ':''}" aria-pressed="${sel}">
-    <circle cx="${c.x}" cy="${c.y}" r="25" fill="transparent"/>
-    ${won?`<line x1="${c.x}" y1="${c.y-16}" x2="${c.x}" y2="${c.y-46}" stroke="#fff" stroke-width="2.5"/><polygon points="${c.x},${c.y-46} ${c.x+20},${c.y-40} ${c.x},${c.y-33}" fill="#e5383b" class="flag"/>`:''}
-    <circle class="ring" cx="${c.x}" cy="${c.y}" r="17" style="fill:${won?'var(--trail)':'var(--card)'};stroke:${sel?'var(--ink)':'#7b8ca6'}" stroke-width="${sel?4:2}"/>
-    ${!won&&p>0?`<circle cx="${c.x}" cy="${c.y}" r="17" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 ${c.x} ${c.y})"/>`:''}
-    <text x="${c.x}" y="${c.y+5}" text-anchor="middle" style="fill:${won?'#fff':'var(--ink)'}">${i+1}</text></g>`}).join('')+
-   `<g class="cp" tabindex="0" role="button" data-c="all" aria-label="Đỉnh núi: ôn toàn bộ ${ALL.length} từ" aria-pressed="${cur<0}">
-    <circle cx="${SUMMIT.x}" cy="${SUMMIT.y-10}" r="28" fill="transparent"/>
-    <line x1="${SUMMIT.x}" y1="${SUMMIT.y}" x2="${SUMMIT.x}" y2="${SUMMIT.y-44}" stroke="#13233f" stroke-width="3"/>
-    <polygon points="${SUMMIT.x},${SUMMIT.y-44} ${SUMMIT.x+30},${SUMMIT.y-36} ${SUMMIT.x},${SUMMIT.y-27}" fill="${cur<0?'#e5383b':'#ff7a3d'}"/>
-    <text x="${SUMMIT.x-10}" y="${SUMMIT.y-50}" text-anchor="end" style="fill:light-dark(#13233f,#fff)">Đỉnh · ${fmt(PEAK)} m</text></g>`;
-  const k=knownN();
-  const at_=i=>i<0?0:i>=CAMPS.length?TL:TL*(i+1)/(TOPICS.length+1.2);let da=[0],pos=0;
-  CAMPS.forEach((c,i)=>{if(pct(i)>=FLAG){const a=at_(i-1),b=at_(i);da.push(a-pos,b-a);pos=b}});
-  if(CAMPS.every((c,i)=>pct(i)>=FLAG)){da.push(0,TL-pos);pos=TL}
+  const cur=state.topic==='all'?-1:+state.topic,all=CAMPS.every((c,i)=>pct(i)>=FLAG);
+  // rows further away are drawn first so that nearer flowers overlap them
+  $('#camps').innerHTML=`<g class="cp" tabindex="0" role="button" data-c="all" aria-label="Nhà kính: ôn toàn bộ ${ALL.length} từ" aria-pressed="${cur<0}">
+    <path d="M400,190V120Q400,58 500,46Q600,58 600,120V190z" style="fill:var(--glass);stroke:var(--frame)" stroke-width="5"/>
+    ${[418,436,566,584].map((x,i)=>plant([3,4,10,16][i],x,188,all?2:1,.8,i)).join('')}
+    <path d="M400,120H600M433,80V190M467,58V190M533,58V190M567,80V190M433,80Q500,58 567,80" fill="none" style="stroke:var(--frame)" stroke-width="2.500"/>
+    <path d="M478,190V136Q478,118 500,118Q522,118 522,136V190z" style="fill:var(--door);stroke:var(--frame)" stroke-width="3"/><circle cx="515" cy="157" r="2.500" fill="#ffd23f"/>
+    <path d="M500,46V32" style="stroke:var(--frame)" stroke-width="3"/><circle cx="500" cy="29" r="5" fill="${all?'#ffd23f':'#e0567f'}"/>
+    <rect class="ring" x="403" y="88" width="194" height="26" rx="13" style="fill:var(--card);stroke:${cur<0?'var(--ink)':'#8aa58c'}" stroke-width="${cur<0?3.5:1.5}"/><text x="500" y="106" text-anchor="middle" style="fill:var(--ink)">Nhà kính · tất cả từ</text></g>`+
+   CAMPS.map((c,i)=>({c,i})).sort((a,b)=>a.c.y-b.c.y||a.i-b.i).map(({c,i})=>{const p=pct(i),won=p>=FLAG,sel=i===cur,n=7,open=won?n:p>0?Math.max(1,Math.floor(p/FLAG*n)):0;
+    const spots=[[-30,-5],[-10,-7],[11,-7],[31,-5],[-20,4],[1,5],[22,4]],order=[5,1,2,4,6,0,3];
+    return `<g class="cp" tabindex="0" role="button" data-c="${i}" aria-label="Luống ${i+1}: ${esc(TOPICS[i].name)}, đã thuộc ${Math.round(p*100)}%${won?', đã nở rộ':''}" aria-pressed="${sel}"><g transform="translate(${c.x},${c.y}) scale(${c.k})">
+    <rect x="-58" y="-48" width="116" height="74" fill="transparent"/>
+    ${sel?'<ellipse class="halo" cy="1" rx="59" ry="21" fill="none" style="stroke:var(--ink)" stroke-width="2.500" stroke-dasharray="5 5"/>':''}
+    <ellipse cy="3" rx="52" ry="16" style="fill:var(--curb)"/><ellipse cy="0" rx="50" ry="14.500" style="fill:var(--soil)"/>
+    ${spots.map(([x,y],j)=>plant(i,x,y,order.indexOf(j)<open?2:order.indexOf(j)<open+3?1:0,.86,j*.7+i*.3)).join('')}
+    ${won?butterfly(-34,-46,['#ffb020','#7fb2f5','#f58fc0'][i%3],i)+butterfly(38,-38,['#f58fc0','#ffd23f','#b39be6'][i%3],i+1.5):''}
+    <rect class="ring" x="-16" y="8" width="32" height="21" rx="10.500" style="fill:${won?'var(--trail)':'var(--card)'};stroke:${sel?'var(--ink)':'#8a7a5a'}" stroke-width="${sel?3:1.5}"/>
+    <text y="23.500" text-anchor="middle" style="fill:${won?'#fff':'var(--ink)'}">${i+1}</text></g></g>`}).join('');
+  let da=[0],pos=0;
+  CAMPS.forEach((c,i)=>{if(pct(i)>=FLAG){const a=i?LEN[i-1]:0,b=LEN[i];da.push(a-pos,b-a);pos=b}});
+  if(all){da.push(0,TL-pos);pos=TL}
   trailDone.setAttribute('stroke-dasharray',da.length>1?[...da,TL].map(v=>v.toFixed(1)).join(' '):`0 ${TL}`);
-  const at=cur<0?{x:SUMMIT.x+4,y:SUMMIT.y+6}:CAMPS[cur];
-  $('#climber').innerHTML=`<g transform="translate(${at.x-30},${at.y+2})"><g class="bob">
-    <line x1="9" y1="-30" x2="14" y2="2" stroke="#13233f" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="-9" y="-30" width="8" height="15" rx="3" fill="#ffb020"/>
-    <rect x="-3" y="-31" width="11" height="18" rx="4" fill="#e5383b"/>
-    <line x1="0" y1="-14" x2="-3" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="-14" x2="8" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="3" cy="-37" r="6" fill="#ffd2a8"/>${HAT()}</g></g>`;
+  const at=cur<0?{x:SUMMIT.x-62,y:SUMMIT.y+16,k:.85}:{x:CAMPS[cur].x-62*CAMPS[cur].k,y:CAMPS[cur].y+24*CAMPS[cur].k,k:CAMPS[cur].k};
+  $('#climber').innerHTML=`<g style="transform:translate(${at.x}px,${at.y}px) scale(${at.k})" pointer-events="none"><g class="bob">${gardener(false)}</g></g>`;
 }
 function campPanel(){
   const cur=state.topic==='all'?-1:+state.topic;
-  if(cur<0){const k=knownN();$('#cKicker').textContent='Đỉnh núi';$('#cName').textContent=`Toàn bộ ngọn núi · ${ALL.length} từ`;
-    $('#cBar').style.width=k/ALL.length*100+'%';$('#cNote').textContent=`Đã thuộc ${k}/${ALL.length} từ. Các trò chơi sẽ lấy từ của cả 24 trạm.`}
-  else{const it=TOPICS[cur].items,k=it.filter(x=>store.known[x.id]).length,need=Math.ceil(it.length*FLAG);
-    $('#cKicker').textContent=`Trạm ${cur+1} / ${TOPICS.length}`;$('#cName').textContent=TOPICS[cur].name;
+  if(cur<0){const k=knownN();$('#cKicker').textContent='Nhà kính';$('#cName').textContent=`Toàn bộ khu vườn · ${fmt(ALL.length)} từ`;
+    $('#cBar').style.width=k/ALL.length*100+'%';$('#cNote').textContent=`Đã thuộc ${fmt(k)}/${fmt(ALL.length)} từ. Các trò chơi sẽ lấy từ của cả 24 luống hoa.`}
+  else{const it=TOPICS[cur].items,k=it.filter(x=>store.known[x.id]).length,need=Math.ceil(it.length*FLAG),f=FLOWERS[cur%FLOWERS.length];
+    $('#cKicker').textContent=`Luống ${cur+1} / ${TOPICS.length} · ${f[4]} (${f[5]})`;$('#cName').textContent=TOPICS[cur].name;
     $('#cBar').style.width=k/it.length*100+'%';
-    $('#cNote').textContent=k>=need?`Đã cắm cờ! Thuộc ${k}/${it.length} từ.`:`Đã thuộc ${k}/${it.length} từ. Thuộc thêm ${need-k} từ để cắm cờ ở trạm này.`}
+    $('#cNote').textContent=k>=need?`Luống hoa đã nở rộ! Thuộc ${k}/${it.length} từ.`:`Đã thuộc ${k}/${it.length} từ. Thuộc thêm ${need-k} từ để luống hoa nở rộ.`}
   $('#prevC').disabled=cur===0;$('#nextC').disabled=cur<0;
 }
 let toastT;
@@ -2191,7 +2211,7 @@ function toast(msg,ms=3200){const t=$('#toast');t.textContent=msg;t.hidden=false
 function learn(x){
   if(store.known[x.id])return;
   const before=pct(x.t);store.known[x.id]=1;save();G.gain=(G.gain||0)+1;
-  if(before<FLAG&&pct(x.t)>=FLAG)toast(`Đã cắm cờ ở trạm ${x.t+1}: ${TOPICS[x.t].name}!`);
+  if(before<FLAG&&pct(x.t)>=FLAG)toast(`Luống hoa ${x.t+1} đã nở rộ: ${TOPICS[x.t].name}!`);
   stats();
 }
 function centerCamp(){const w=$('#mapwrap');if(w.scrollWidth<=w.clientWidth)return;const cur=state.topic==='all'?SUMMIT:CAMPS[+state.topic];w.scrollLeft=cur.x/1000*w.scrollWidth-w.clientWidth/2}
@@ -2223,7 +2243,7 @@ function bindReview(){const h=G.hist||[];
   const pb=$('#prBtn');if(pb)pb.onclick=()=>{practice=[...new Set(h.filter(r=>!r.ok&&r.x&&r.x.fr).map(r=>r.x))];state.mode='quiz';G={};render();toast('Đang luyện lại các từ bạn đã sai')}}
 function endScreen(score,total,missed,again){
   setBest(score);
-  stage.innerHTML=`<div class="end"><h2>Xong rồi!</h2><div class="big">${score}/${total}</div><p class="hint">${score===total?'Tuyệt vời, không sai câu nào.':'Ôn lại những từ dưới đây nhé.'}</p>${G.gain?`<p class="gain">Bạn đã leo thêm ${fmt(Math.round(G.gain/ALL.length*PEAK))} m với ${G.gain} từ mới thuộc.</p>`:''}
+  stage.innerHTML=`<div class="end"><h2>Xong rồi!</h2><div class="big">${score}/${total}</div><p class="hint">${score===total?'Tuyệt vời, không sai câu nào.':'Ôn lại những từ dưới đây nhé.'}</p>${G.gain?`<p class="gain">Vườn có thêm ${G.gain} bông hoa từ ${G.gain} từ mới thuộc.</p>`:''}
   ${missed.length?`<ul class="miss">${missed.map(x=>`<li><b>${esc(x.fr)}</b> — ${esc(x.vi)}</li>`).join('')}</ul>`:''}
   <div class="row"><button class="btn red" id="again">Chơi lượt mới</button>${reviewButtons()}</div><div id="rvBox"></div></div>`;
   $('#again').onclick=again;bindReview();if(total&&score===total)cheer();
@@ -2411,28 +2431,24 @@ function makeQ(){
   return{k,label:'Chọn nghĩa tiếng Việt',prompt:c.fr,opts:o.map(x=>x.vi),ans:c.vi,word:c,speak:c.fr};
 }
 function climbMap(){
-  const W=600,H=150,pts=Array.from({length:STEPS+1},(_,i)=>[30+i*(W-60)/STEPS,H-18-i*(H-46)/STEPS+(i%2?8:-4)]);
-  const me=pts[G.step];
-  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" aria-label="Bạn đang ở bậc ${G.step} trên ${STEPS}">
-   <polygon points="0,${H} ${W*.55},20 ${W*.72},60 ${W*.86},14 ${W},${H}" class="cm-far"/>
-   <polygon points="0,${H} 0,${H-10} ${W-40},${H-128} ${W},${H-110} ${W},${H}" class="cm-hill"/>
-   <polyline points="${pts.map(p=>p.join(',')).join(' ')}" class="cm-path"/>
-   <polyline points="${pts.slice(0,G.step+1).map(p=>p.join(',')).join(' ')}" class="cm-done"/>
-   ${pts.map((p,i)=>i?`<circle cx="${p[0]}" cy="${p[1]}" r="${i===STEPS?9:5}" class="${i<=G.step?'cm-on':'cm-off'}"/>`:'').join('')}
-   <g transform="translate(${pts[STEPS][0]},${pts[STEPS][1]})"><line y1="0" y2="-30" stroke="currentColor" stroke-width="2.5"/><polygon points="0,-30 22,-24 0,-17" fill="#e5383b"/></g>
-   <g class="cm-me" style="transform:translate(${me[0]}px,${me[1]}px)"><g class="${G.anim||''}">
-    <rect x="-9" y="-28" width="8" height="14" rx="3" fill="#ffb020"/><rect x="-3" y="-30" width="11" height="17" rx="4" fill="#e5383b"/>
-    <line x1="0" y1="-13" x2="-3" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="-13" x2="8" y2="0" stroke="#13233f" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="3" cy="-36" r="6" fill="#ffd2a8"/><path d="M-3,-38 a6,6 0 0 1 12,0 z" fill="#1f3fa8"/></g></g></svg>`;
+  const W=stage.clientWidth>700?1000:600,H=170,fi=state.topic==='all'?-1:+state.topic,sx=i=>70+i*(W-150)/STEPS,k=W>700?1.25:1;
+  const won=G.step>=STEPS,mx=G.step?sx(G.step)-34*k:24;
+  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Đã có ${G.step} trên ${STEPS} bông hoa nở">
+   <circle cx="${W-70}" cy="38" r="20" style="fill:var(--sun)"/>
+   <path d="M0,96 Q${W*.2},60 ${W*.42},92 T${W*.8},84 T${W},92 V${H}H0z" style="fill:var(--far)" opacity=".8"/>
+   <path d="M0,${H-52}H${W}V${H}H0z" style="fill:var(--ground)"/><rect x="40" y="${H-46}" width="${W-64}" height="26" rx="13" style="fill:var(--curb)"/><rect x="43" y="${H-44}" width="${W-70}" height="21" rx="10.500" style="fill:var(--soil)"/>
+   ${Array.from({length:STEPS},(_,i)=>plant(fi<0?i*5+3:fi,sx(i+1),H-32,i<G.step?2:i===G.step?1:0,k,i*.4)).join('')}
+   ${won?butterfly(W*.35,52,'#ffb020',0)+butterfly(W*.62,44,'#f58fc0',1)+butterfly(W*.5,70,'#7fb2f5',2):''}
+   <g class="cm-me" style="transform:translate(${mx}px,${H-12}px)"><g class="${G.anim||''}"><g transform="scale(${k})">${gardener(G.anim==='hop')}</g></g></g></svg>`;
 }
 function climb(){
   if(G.mode!=='climb'){G={mode:'climb',phase:'intro',step:0,hearts:HEARTS,score:0,streak:0,best:0,missed:[],gain:0}}
   clearInterval(G.tick);
   if(G.phase==='intro'){
-    stage.innerHTML=`<div class="cl-intro">${climbMap()}<h2>Thử thách leo núi</h2>
-     <p>Trả lời đúng ${STEPS} câu để lên tới đỉnh. Mỗi câu có ${QTIME} giây. Sai hoặc hết giờ là mất một trái tim, mất hết ${HEARTS} tim là phải xuống núi.</p>
+    stage.innerHTML=`<div class="cl-intro">${climbMap()}<h2>Thử thách làm vườn</h2>
+     <p>Trả lời đúng ${STEPS} câu để cả luống hoa nở. Mỗi câu có ${QTIME} giây. Sai hoặc hết giờ là mất một trái tim, mất hết ${HEARTS} tim là hết nước tưới.</p>
      <p class="hint">Câu hỏi trộn nhiều kiểu: chọn nghĩa, chọn từ tiếng Pháp, nghe và chọn, le ou la, điền vào câu. Trả lời nhanh và đúng liên tiếp để được thêm điểm. Phím 1–4 để chọn đáp án.</p>
-     <div class="row"><button class="btn red big" id="go">Bắt đầu leo</button><button class="chip" id="mute" aria-pressed="${!store.mute}">Hiệu ứng âm thanh: ${store.mute?'tắt':'bật'}</button></div>
+     <div class="row"><button class="btn red big" id="go">Bắt đầu trồng</button><button class="chip" id="mute" aria-pressed="${!store.mute}">Hiệu ứng âm thanh: ${store.mute?'tắt':'bật'}</button></div>
      <p class="hint">Kỷ lục của bạn: <b>${store.climbBest||0}</b> điểm</p></div>`;
     $('#go').onclick=()=>{G.phase='q';G.q=makeQ();climb()};
     $('#mute').onclick=()=>{store.mute=!store.mute;save();climb()};
@@ -2441,10 +2457,10 @@ function climb(){
   if(G.phase==='end'){
     const win=G.step>=STEPS;if(G.score>(store.climbBest||0)){store.climbBest=G.score;save();G.record=true}
     stage.innerHTML=`<div class="cl-end ${win?'win':''}">${win?'<div class="confetti">'+Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s;background:${['#e5383b','#ffb020','#1f3fa8','#2fb36b','#ff7a3d'][i%5]}"></i>`).join('')+'</div>':''}
-     ${climbMap()}<h2>${win?'Lên tới đỉnh rồi!':'Phải xuống núi nghỉ chút!'}</h2>
+     ${climbMap()}<h2>${win?'Cả luống hoa đã nở!':'Hết nước tưới, nghỉ chút nhé!'}</h2>
      <div class="pts">${G.score}</div><p class="hint">điểm${G.record?' · kỷ lục mới!':''} · chuỗi đúng dài nhất ${G.best}${G.gain?` · thuộc thêm ${G.gain} từ`:''}</p>
      ${G.missed.length?`<p><b>Ôn lại:</b></p><ul class="miss">${G.missed.map(x=>`<li><b>${esc(x.fr)}</b> — ${esc(x.vi)}</li>`).join('')}</ul>`:''}
-     <div class="row"><button class="btn red big" id="again">Leo lại</button>${reviewButtons()}</div><div id="rvBox"></div></div>`;
+     <div class="row"><button class="btn red big" id="again">Trồng lại</button>${reviewButtons()}</div><div id="rvBox"></div></div>`;
     $('#again').onclick=()=>{G={};climb()};bindReview();
     if(win){if((G.hist||[]).every(h=>h.ok))cheer();else beep('win')}return;
   }
@@ -5407,9 +5423,9 @@ function eWrite(){const {u,s}=G,W=EXO[u].wr,k='w'+u;
 stage.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say,s.dataset.lang||'fr')}},true);
 tabs.onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;state.mode=b.dataset.mode;G={};render()};
 sel.onchange=()=>pickCamp(sel.value);
-[['fr','#vFr','#tFr','Bonjour ! On monte ensemble jusqu’au sommet ?'],['vi','#vVi','#tVi','Xin chào, chúc bạn học tiếng Pháp thật vui.']].forEach(([l,s_,t,demo])=>{
+[['fr','#vFr','#tFr','Bonjour ! On fait pousser des fleurs ensemble ?'],['vi','#vVi','#tVi','Xin chào, chúc bạn học tiếng Pháp thật vui.']].forEach(([l,s_,t,demo])=>{
   $(s_).onchange=()=>{store.voice=Object.assign({},store.voice,{[l]:$(s_).value});store.vg='auto';saveVoice();voiceUI();say(demo,l)};$(t).onclick=()=>say(demo,l)});
-$('#vGen').onchange=()=>{store.vg=$('#vGen').value;saveVoice();voiceUI();say('Bonjour ! On monte ensemble jusqu’au sommet ?','fr')};
+$('#vGen').onchange=()=>{store.vg=$('#vGen').value;saveVoice();voiceUI();say('Bonjour ! On fait pousser des fleurs ensemble ?','fr')};
 voiceUI();
 $('#restart').onclick=()=>{G={};render()};
 addEventListener('keydown',e=>{
@@ -5423,28 +5439,30 @@ addEventListener('keydown',e=>{
 
 
 
-const XMAS=$('#xmas').innerHTML,BULBS=$('#lights').innerHTML,PINES=$('#pines').innerHTML;
+const GARLAND=(()=>{const P=[[8,118],[135,150],[262,138],[392,104],[608,104],[738,138],[865,150],[992,118]],out=[];for(let i=0;i<P.length-1;i++){if(i===3)continue;const [a,b]=[P[i],P[i+1]];for(let j=0;j<6;j++){const t=j/6,u=1-t;out.push([u*a[0]+t*b[0],u*a[1]+t*b[1]+t*u*44])}}return{pts:out,d:P.map((p,i)=>!i?`M${p}`:i===4?`M${p}`:`Q${(P[i-1][0]+p[0])/2},${(P[i-1][1]+p[1])/2+22} ${p}`).join(' ')}})();
 function seasonScene(s){
  const snowy=s==='dong'||s==='noel';let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
  const COL={tet:['#ffc928','#f58fb0','#4f9a55'],xuan:['#f9a9c6','#fdd3e1','#6dbb62'],ha:['#2f9b55','#4fb865','#23824a'],thu:['#e2662c','#f0a030','#c23b2a']}[s];
  const tree=(x,y,h,c)=>`<path d="M${x},${y}v${-h*.55}" stroke="#7a4a2c" stroke-width="${h*.12}"/><circle cx="${x}" cy="${y-h*.72}" r="${h*.34}" fill="${c}"/><circle cx="${x-h*.1}" cy="${y-h*.8}" r="${h*.14}" fill="#fff" opacity=".25"/>`;
- $('#pines').innerHTML=snowy?PINES:Array.from({length:30},(_,i)=>tree((rnd()*1000)|0,562+((rnd()*38)|0),20+((rnd()*18)|0),COL[i%3])).join('');
- const lamps=(step,f)=>{let o='';for(let l=20,i=0;l<TL-20;l+=step,i++){const p=trailBg.getPointAtLength(l);o+=f(p.x|0,p.y|0,i)}return o};
- $('#lights').innerHTML=s==='noel'?BULBS:s==='tet'?lamps(58,(x,y)=>lantern(x,y+11,.3)):s==='xuan'?lamps(46,(x,y,i)=>blossom(x,y+(i%2?11:-9),5,['#f58fb0','#ffffff','#ffd23f'][i%3],'#e8752a')):s==='thu'?lamps(52,(x,y,i)=>leafS(x,y+9,.4,i*67,COL[i%3])):s==='ha'?lamps(60,(x,y,i)=>blossom(x,y+9,5,'#ffd23f','#7a4a1c')):'';
- if(s==='noel'){$('#xmas').innerHTML=XMAS;return}
- const roof=snowy?'<polygon points="890,561 924,528 958,561 950,563 924,538 898,563" style="fill:var(--snow)"/>':'';
- const house=`<g class="chalet"><polygon points="900,556 948,556 948,596 900,596" fill="#8a5a3b"/><polygon points="892,560 924,530 956,560" fill="${s==='tet'?'#b3262f':'#5b3a26'}"/>${roof}<rect x="909" y="568" width="12" height="11" fill="#ffd66b" class="win"/><rect x="929" y="573" width="11" height="23" fill="#5b3a26"/>${s==='tet'?'<rect x="924" y="571" width="4" height="22" fill="#e5383b"/><rect x="941" y="571" width="4" height="22" fill="#e5383b"/>'+lantern(902,574,.38):''}${snowy?'<rect x="936" y="534" width="7" height="14" fill="#5b3a26"/><circle class="smoke" cx="940" cy="526" r="5"/><circle class="smoke" cx="944" cy="514" r="7" style="animation-delay:-1s"/>':''}</g>`;
+ const pine=(x,y,h)=>`<polygon points="${x},${y-h} ${x-h*.35},${y} ${x+h*.35},${y}" style="fill:var(--pine)"/><polygon points="${x},${y-h} ${x-h*.16},${y-h*.55} ${x},${y-h*.62} ${x+h*.16},${y-h*.55}" style="fill:var(--snow)"/>`;
+ $('#pines').innerHTML=Array.from({length:30},(_,i)=>{const x=(i*34+rnd()*14)|0,h=34+((rnd()*26)|0);return x>385&&x<615?'':snowy?pine(x,186,h):tree(x,186,h,COL[i%3])}).join('');
+ const hang=f=>`<path d="${GARLAND.d}" fill="none" stroke="#7a5a3c" stroke-width="1.500"/>`+GARLAND.pts.map(([x,y],i)=>f(x|0,y|0,i)).join('');
+ const bulb=(x,y,i)=>`<circle cx="${x}" cy="${y+4}" r="4" fill="${['#ff3b3b','#ffd23f','#3ddc84','#5ab4ff'][i%4]}" style="animation-delay:-${(i%7)*.4}s"/>`;
+ $('#lights').innerHTML=hang({tet:(x,y,i)=>i%2?'':lantern(x,y+12,.5),xuan:(x,y,i)=>blossom(x,y,7,['#f58fb0','#ffffff','#ffd23f'][i%3],'#e8752a'),ha:(x,y,i)=>`<path d="M${x-7},${y}h14l-7,13z" fill="${['#ffd23f','#ff7d5c','#5fc3e8'][i%3]}"/>`,thu:(x,y,i)=>leafS(x,y+2,.55,40+i*67,COL[i%3]),dong:bulb,noel:bulb}[s]);
+ const red=(x,y)=>`<g class="sway"><path d="M${x},${y-8}v8" stroke="#8a4a1c"/><rect x="${x-4}" y="${y}" width="8" height="13" rx="1" fill="#d9232e"/><circle cx="${x}" cy="${y+6}" r="2.200" fill="#ffcf4a"/></g>`;
  const spots=[[61,508],[38,520],[84,520],[24,538],[50,534],[74,536],[98,538],[36,552],[88,552],[62,550]];
  const big=c=>`<path d="M61,600 C60,580 62,566 61,540 M61,572 L38,546 M61,566 L86,542" fill="none" stroke="#6b4226" stroke-width="7" stroke-linecap="round"/>${spots.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c[i%c.length]}"/>`).join('')}`;
- const red=(x,y)=>`<g class="sway"><path d="M${x},${y-8}v8" stroke="#8a4a1c"/><rect x="${x-4}" y="${y}" width="8" height="13" rx="1" fill="#d9232e"/><circle cx="${x}" cy="${y+6}" r="2.200" fill="#ffcf4a"/></g>`;
- const chung=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-11" y="-20" width="22" height="20" rx="2" fill="#3f8a45"/><path d="M-4,-20V0M4,-20V0M-11,-13H11M-11,-6H11" stroke="#e9d9a0" stroke-width="1.500"/></g>`;
- const stem=(x,y,f)=>`<path d="M${x},${y}v-20" stroke="#3c8a45" stroke-width="2.500"/>${f}`;
- $('#xmas').innerHTML=house+({
-  tet:()=>big(['#7db45a','#8fc065'])+spots.flatMap(([x,y],i)=>[blossom(x-7,y-4,9,'#ffc928'),blossom(x+8,y+5,8,i%2?'#ffe27a':'#ffc928')]).join('')+red(40,560)+red(84,562)+red(62,564)+chung(868,597)+chung(884,600),
-  xuan:()=>big(['#f9a9c6','#fdd3e1','#f7bcd2'])+spots.map(([x,y])=>blossom(x+5,y-3,7,'#fff0f5','#d6457a')).join('')+[856,868,880,966,978].map((x,i)=>stem(x,599,`<path d="M${x-5},580 v-9 l3,4 l2,-5 l2,5 l3,-4 v9 q-5,6 -10,0z" fill="${['#e5383b','#ffc928','#f58fb0'][i%3]}"/>`)).join(''),
-  ha:()=>big(['#2f9b55','#4fb865','#23824a'])+[852,868,884,968,984].map((x,i)=>stem(x,599,blossom(x,574-i%2*6,11,'#ffc928','#6b3f1c'))).join(''),
-  thu:()=>big(['#e2662c','#f0a030','#c23b2a'])+[[860,594,11],[880,597,8],[972,595,10]].map(([x,y,q])=>`<g transform="translate(${x},${y})"><ellipse rx="${q}" ry="${q*.78}" fill="#ee7a22"/><ellipse rx="${q*.45}" ry="${q*.78}" fill="#ff9a3d"/><path d="M0,${-q*.7}q1,-5 4,-6" stroke="#3c7a3c" stroke-width="2.500" fill="none"/></g>`).join(''),
-  dong:()=>`<g><rect x="56" y="586" width="10" height="14" fill="#6b4226"/><polygon points="61,495 26,555 96,555" style="fill:var(--pine)"/><polygon points="61,515 18,580 104,580" style="fill:var(--pine)"/><polygon points="61,540 12,596 110,596" style="fill:var(--pine)"/><path d="M61,495 L46,521 Q61,514 76,521z M34,556 Q61,540 88,556 L80,542 Q61,532 42,542z" style="fill:var(--snow)"/></g><g transform="translate(866,598)"><circle cy="-10" r="12" fill="#fff" stroke="#b9cbe0"/><circle cy="-28" r="8" fill="#fff" stroke="#b9cbe0"/><path d="M0,-28l10,2l-10,2z" fill="#ff7a3d"/><circle cx="-3" cy="-31" r="1.200"/><circle cx="3" cy="-31" r="1.200"/><path d="M-8,-21H8" stroke="#e5383b" stroke-width="4" stroke-linecap="round"/></g>`}[s])();
+ const pot=(x,f)=>`${f}<path d="M${x-13},196h26l-4,20h-18z" fill="#c9713f"/><rect x="${x-15}" y="193" width="30" height="6" rx="2" fill="#dd8a55"/>`;
+ const fir=`<rect x="56" y="586" width="10" height="14" fill="#6b4226"/><polygon points="61,495 26,555 96,555" style="fill:var(--pine)"/><polygon points="61,515 18,580 104,580" style="fill:var(--pine)"/><polygon points="61,540 12,596 110,596" style="fill:var(--pine)"/><path d="M61,495 L46,521 Q61,514 76,521z" style="fill:var(--snow)"/>`;
+ const snowman=`<g transform="translate(935,216)"><circle cy="-10" r="13" fill="#fff" stroke="#b9cbe0"/><circle cy="-29" r="8.500" fill="#fff" stroke="#b9cbe0"/><path d="M0,-29l10,2l-10,2z" fill="#ff7a3d"/><circle cx="-3" cy="-32" r="1.200"/><circle cx="3" cy="-32" r="1.200"/><path d="M-8,-21H8" stroke="#e5383b" stroke-width="4" stroke-linecap="round"/></g>`;
+ const left=g=>`<g transform="translate(2,-384)">${g}</g>`;
+ $('#xmas').innerHTML=({
+  tet:()=>left(big(['#7db45a','#8fc065'])+spots.flatMap(([x,y],i)=>[blossom(x-7,y-4,9,'#ffc928'),blossom(x+8,y+5,8,i%2?'#ffe27a':'#ffc928')]).join('')+red(40,560)+red(84,562)+red(62,564))+[905,950].map((x,k)=>pot(x,`<path d="M${x},196v-34" stroke="#6b4226" stroke-width="4"/>`+[[0,-44],[-12,-30],[12,-30],[-7,-16],[8,-15],[0,-28]].map(([a,b],i)=>`<circle cx="${x+a}" cy="${196+b}" r="9" fill="#4f9a55"/>`+(k?`<circle cx="${x+a+3}" cy="${196+b+2}" r="4.500" fill="#ff9a2e"/>`:blossom(x+a,196+b,8,'#f58fb0','#ffd23f'))).join(''))).join(''),
+  xuan:()=>left(big(['#f9a9c6','#fdd3e1','#f7bcd2'])+spots.map(([x,y])=>blossom(x+5,y-3,7,'#fff0f5','#d6457a')).join(''))+pot(910,plant(0,905,196,2)+plant(6,918,196,2))+pot(955,plant(9,949,196,2)+plant(3,961,196,2)),
+  ha:()=>left(big(['#2f9b55','#4fb865','#23824a'])+spots.filter((_,i)=>i%2).map(([x,y])=>`<circle cx="${x+4}" cy="${y+4}" r="4.500" fill="#e5383b"/>`).join(''))+[890,920,950,978].map((x,i)=>plant(4,x,214,2,1.15,i)).join(''),
+  thu:()=>left(big(['#e2662c','#f0a030','#c23b2a']))+[[895,212,15],[926,216,11],[955,211,17]].map(([x,y,q])=>`<g transform="translate(${x},${y})"><ellipse rx="${q}" ry="${q*.78}" fill="#ee7a22"/><ellipse rx="${q*.45}" ry="${q*.78}" fill="#ff9a3d"/><path d="M0,${-q*.7}q1,-5 4,-6" stroke="#3c7a3c" stroke-width="2.500" fill="none"/></g>`).join(''),
+  dong:()=>left(fir)+snowman,
+  noel:()=>left(fir+[[52,530],[72,545],[44,566],[80,570],[60,578],[92,586],[32,588]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.500" fill="${['#ff3b3b','#ffd23f','#5ab4ff'][i%3]}" class="orn" style="animation-delay:-${i*.3}s"/>`).join('')+'<polygon class="star" points="61,480 65,490 76,490 67,497 70,508 61,501 52,508 55,497 46,490 57,490" fill="#ffd23f"/>')+snowman}[s])();
 }
 
 /* ---------- seasons: shared drawings, falling petals / leaves / snow, picker ---------- */
@@ -5546,7 +5564,7 @@ new MutationObserver(ms=>{if(matchMedia('(prefers-reduced-motion: reduce)').matc
     for(const el of els){if(!fresh||seen.has(el)||!el.matches?.(goodSel))continue;seen.add(el);
       if(el.matches('.fb.good,.tile.done')&&!el.matches('.tile'))continue;
       const picked=el.matches('.tile')||document.querySelector('.opt.bad,.copt.bad')==null;
-      if(picked){burst(el,state.mode==='climb'?'+1 bậc':'Đúng!');lastAct=0}}
+      if(picked){burst(el,state.mode==='climb'?'+1 bông':'Đúng!');lastAct=0}}
     if(m.type==='attributes'&&m.target.matches?.('.opt.bad,.copt.bad')){stage.classList.remove('oops');void stage.offsetWidth;stage.classList.add('oops')}
     if(!(lastTgt&&lastTgt.closest&&lastTgt.closest('#cprev,#cnext,[data-mode],.cp'))){
       const bads=m.type==='attributes'?[m.target]:[...m.addedNodes].flatMap(n=>n.nodeType===1?[n,...n.querySelectorAll(badSel)]:[]);
